@@ -368,31 +368,57 @@
         }
         .result-box.ready { color: var(--green); border-color: rgba(0, 230, 118, 0.6); }
 
-        /* Link Item Row */
-        .link-field {
+        /* Single Vault Link Box */
+        .vault-box {
             background: var(--surface-2);
-            border: 1px solid var(--line);
-            border-radius: 9px;
-            padding: 10px 12px;
-            margin-bottom: 10px;
+            border: 1px solid var(--line-strong);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
         }
-        .link-field-top {
+        .vault-head {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
-        .link-field-top span { font-size: 12px; font-weight: 700; color: var(--fg); }
-        .badge-pct {
+        .vault-head span {
+            font-size: 13px;
+            font-weight: 800;
+            color: #fff;
+        }
+        .badge-vault {
             font-family: var(--font-mono);
             font-size: 11px;
-            padding: 2px 7px;
-            border-radius: 4px;
-            background: rgba(0, 136, 255, 0.15);
-            color: var(--accent-bright);
-            border: 1px solid rgba(0, 136, 255, 0.35);
+            padding: 3px 8px;
+            border-radius: 5px;
+            background: rgba(0, 230, 118, 0.14);
+            color: var(--green);
+            border: 1px solid rgba(0, 230, 118, 0.35);
         }
-        .link-field input { margin-bottom: 0; padding: 9px 11px; font-size: 12px; }
+        .vault-desc {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .vault-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid var(--line);
+        }
+        .v-tag {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            padding: 3px 7px;
+            border-radius: 4px;
+            background: rgba(0, 136, 255, 0.12);
+            color: var(--accent-bright);
+            border: 1px solid rgba(0, 136, 255, 0.28);
+        }
 
         /* Maintenance Status */
         .maint-banner {
@@ -607,7 +633,7 @@
         </button>
         <button class="nav-btn" data-tab="links" onclick="switchTab('links')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            <span>الروابط</span>
+            <span>الخزانة</span>
         </button>
         <button class="nav-btn" data-tab="sys" onclick="switchTab('sys')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -666,53 +692,38 @@
         </div>
     </div>
 
-    <!-- ==================== تبويب 3: روابط الميزات ==================== -->
+    <!-- ==================== تبويب 3: خزانة الاشتراك الموحدة ==================== -->
     <div class="tab-pane" id="pane-links">
         <div class="card">
             <div class="card-head">
                 <h2 class="card-title">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
-                    <span>روابط Happ Configs</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span>خزانة رابط الاشتراك الموحد</span>
                 </h2>
             </div>
 
-            <div class="link-field">
-                <div class="link-field-top"><span>AIMBOT — Head</span><span class="badge-pct">100%</span></div>
-                <input type="text" class="mono" id="link_aim_head" placeholder="happ://crypt/...">
+            <div class="vault-box">
+                <div class="vault-head">
+                    <span>رابط الاشتراك الشامل (Master Link)</span>
+                    <span class="badge-vault">ALL-IN-ONE VAULT</span>
+                </div>
+                <div class="vault-desc">
+                    ضع رابط الاشتراك هنا مرة واحدة فقط، وسيتم توزيعه وتفعيله تلقائياً على جميع الاختصاصات في الواجهة دون الحاجة لإدخاله 7 مرات.
+                </div>
+                <input type="text" class="mono" id="master_vault_link" placeholder="happ://crypt/...">
+                <div class="vault-tags">
+                    <span class="v-tag">Head 100%</span>
+                    <span class="v-tag">Neck 90%</span>
+                    <span class="v-tag">Shoulder 73%</span>
+                    <span class="v-tag">Upper Chest 50%</span>
+                    <span class="v-tag">Lower Chest 30%</span>
+                    <span class="v-tag">Pelvis 0%</span>
+                    <span class="v-tag">VIP Pack</span>
+                </div>
             </div>
 
-            <div class="link-field">
-                <div class="link-field-top"><span>AIMBOT — Neck</span><span class="badge-pct">90%</span></div>
-                <input type="text" class="mono" id="link_aim_neck" placeholder="happ://crypt/...">
-            </div>
-
-            <div class="link-field">
-                <div class="link-field-top"><span>AIMBOT — Shoulder</span><span class="badge-pct">73%</span></div>
-                <input type="text" class="mono" id="link_aim_shoulder" placeholder="happ://crypt/...">
-            </div>
-
-            <div class="link-field">
-                <div class="link-field-top"><span>AIMBOT — Upper Chest</span><span class="badge-pct">50%</span></div>
-                <input type="text" class="mono" id="link_aim_upperchest" placeholder="happ://crypt/...">
-            </div>
-
-            <div class="link-field">
-                <div class="link-field-top"><span>AIMBOT — Lower Chest</span><span class="badge-pct">30%</span></div>
-                <input type="text" class="mono" id="link_aim_lowerchest" placeholder="happ://crypt/...">
-            </div>
-
-            <div class="link-field">
-                <div class="link-field-top"><span>AIMBOT — Pelvis</span><span class="badge-pct">0%</span></div>
-                <input type="text" class="mono" id="link_aim_pelvis" placeholder="happ://crypt/...">
-            </div>
-
-            <div class="link-field">
-                <div class="link-field-top"><span>AIM NECK + DRONE + Revive + Wall</span><span class="badge-pct">VIP</span></div>
-                <input type="text" class="mono" id="link_Neck" placeholder="happ://crypt/...">
-            </div>
-
-            <button class="btn btn-primary" onclick="saveLinks()" style="margin-top: 8px;">
-                <span>حفظ جميع الروابط</span>
+            <button class="btn btn-primary" onclick="saveLinks()">
+                <span>حفظ وتحديث الخزانة</span>
             </button>
         </div>
     </div>
@@ -838,10 +849,9 @@
             updateMaintenanceUI();
 
             if (data.links) {
-                LINK_KEYS.forEach(k => {
-                    const el = document.getElementById('link_' + k);
-                    if (el) el.value = data.links[k] || '';
-                });
+                const firstVal = data.links.master || LINK_KEYS.map(k => data.links[k]).find(v => v && v.trim()) || '';
+                const masterInput = document.getElementById('master_vault_link');
+                if (masterInput) masterInput.value = firstVal;
             }
             allKeysCache = data.keys || [];
             updateStats(allKeysCache);
@@ -895,9 +905,10 @@
     }
 
     async function saveLinks() {
-        const links = {};
+        const singleUrl = document.getElementById('master_vault_link').value.trim();
+        const links = { master: singleUrl };
         LINK_KEYS.forEach(k => {
-            links[k] = document.getElementById('link_' + k).value.trim();
+            links[k] = singleUrl;
         });
         const res = await fetch('/api/admin/links', {
             method: 'POST',
@@ -906,7 +917,7 @@
         });
         const data = await res.json();
         if (data.success) {
-            showToast('تم حفظ جميع روابط Happ بنجاح');
+            showToast('تم حفظ الرابط الموحد في الخزانة بنجاح');
         }
     }
 

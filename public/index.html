@@ -1,951 +1,965 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
-.verify-box{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:3px;cursor:pointer;transition:border-color .15s,background .15s}
-.verify-box:hover{border-color:var(--line-strong);background:var(--surface-2)}
-.verify-box.checked{border-color:var(--accent);background:rgba(0,136,255,.08)}
-.verify-box input[type="checkbox"]{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border:1.5px solid var(--line-strong);border-radius:3px;background:#020408;display:grid;place-content:center;cursor:pointer;flex:none;transition:all .15s}
-.verify-box input[type="checkbox"]:checked{background:var(--accent);border-color:var(--accent);box-shadow:0 0 10px rgba(0,136,255,.5)}
-.verify-box input[type="checkbox"]::before{content:"";width:10px;height:10px;transform:scale(0);transition:transform .12s ease-in-out;box-shadow:inset 1em 1em #fff;clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0%,43% 62%)}
-.verify-box input[type="checkbox"]:checked::before{transform:scale(1)}
-.verify-label{font-size:11px;color:var(--muted);letter-spacing:.06em;cursor:pointer;flex:1}
-.verify-box.checked .verify-label{color:var(--fg)}
-</style></head><body>
-<title>CR7 RONALDO</title>
-<meta content="cover" name="claude:viewport-fit-sides"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Cairo:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#030407">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CR7 RONALDO">
+<title>CR7 RONALDO - Elite Edition</title>
+<link id="dynamicManifest" rel="manifest" href="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <style>
-/* Layout: one narrow mobile column (login -> tabbed console), centered on wide screens.
-   Look: near-black with a red undertone, mono type, crimson accent taken from the scorpion art. */
-:root {
-  --bg: #03060c;
-  --surface: #070d17;
-  --surface-2: #0b1424;
-  --line: #15253d;
-  --line-strong: #1d3963;
-  --fg: #e2eaf5;
-  --muted: #7388a8;
-  --faint: #3f526e;
-  --accent: #0088ff;
-  --accent-deep: #063970;
-  --accent-ink: #041024;
-  --warn: #f0b13c;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-ar: "Cairo", "Segoe UI", Tahoma, sans-serif;
-  color-scheme: dark;
+:root{
+  --blue: #1E88E5;
+  --blue-lite: #42A5F5;
+  --blue-dark: #1565C0;
+  --bg: #030407;
+  --card-bg: rgba(10, 13, 20, 0.9);
+  --border: rgba(30, 136, 229, 0.35);
+  --muted: #90A4AE;
+  --text: #FFFFFF;
+  --success: #00E676;
+  --error: #FF1744;
+  --warning: #FF9800;
+  --neon-glow: 0 0 20px rgba(30, 136, 229, 0.5), inset 0 0 10px rgba(30, 136, 229, 0.2);
+  --neon-card-glow: 0 8px 32px rgba(0, 0, 0, 0.8), 0 0 15px rgba(30, 136, 229, 0.15);
 }
-*, *::before, *::after { box-sizing: border-box; }
-html, body { height: 100%; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.5;
-  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 0;
-  background-image: radial-gradient(ellipse 70% 38% at 50% 0%, rgba(0,136,255,.13), transparent 70%);
-  background-repeat: no-repeat;
-}
-button, input { font: inherit; color: inherit; }
-button { cursor: pointer; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:'Cairo',sans-serif;-webkit-user-select:none;user-select:none;}
+input{-webkit-user-select:text;user-select:text;}
+html,body{height:100%;}
+body{background:radial-gradient(circle at center, #0b1936 0%, var(--bg) 100%);color:var(--text);display:flex;justify-content:center;align-items:center;min-height:100dvh;overflow-x:hidden;position:relative;}
+body::before {content: ""; position: absolute; inset: 0;background-image: linear-gradient(rgba(30, 136, 229, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(30, 136, 229, 0.04) 1px, transparent 1px);background-size: 35px 35px; pointer-events: none; z-index: 0;}
+#cyberParticles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;}
 
-.shell { width: 100%; max-width: 460px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; }
-.shell.ar { font-family: var(--font-ar); }
-.shell.ar * { letter-spacing: 0 !important; text-transform: none !important; }
-.shell.ar .mono { font-family: var(--font-mono); }
+/* Boot Splash */
+#bootSplash{position:fixed;inset:0;background:radial-gradient(circle at center, #09152e 0%, #020306 100%);z-index:99998;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.45s ease, visibility 0.45s ease;}
+#bootSplash.fade-out{opacity:0;visibility:hidden;}
+.boot-logo{font-family:'Orbitron',sans-serif;font-weight:900;font-size:2rem;letter-spacing:4px;color:#fff;text-shadow:0 0 25px rgba(30,136,229,0.9);margin-bottom:16px;}
+.boot-logo span{color:var(--blue-lite);}
+.boot-bar-wrap{width:210px;height:5px;background:rgba(255,255,255,0.08);border-radius:10px;overflow:hidden;border:1px solid var(--border);}
+.boot-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--blue-dark),var(--blue-lite));box-shadow:0 0 12px var(--blue-lite);animation:bootLoad 0.85s ease forwards;}
+@keyframes bootLoad{0%{width:0%;}60%{width:72%;}100%{width:100%;}}
+.boot-sub{margin-top:10px;font-family:'Orbitron',sans-serif;font-size:0.66rem;color:var(--muted);letter-spacing:2px;}
 
-/* ---------- Login ---------- */
-.screen { flex: 1; display: flex; flex-direction: column; min-height: 100%; padding-block: 18px 28px; }
-.topline { display: flex; justify-content: space-between; align-items: center; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
-.topline .tag { display: inline-flex; align-items: center; gap: 8px; }
-.topline .tag i { width: 5px; height: 5px; background: var(--accent); display: block; box-shadow: 0 0 8px var(--accent); }
-.topline .locked { color: var(--accent); }
+.app-container{position:relative;z-index:1;width:100%;max-width:420px;height:100dvh;padding:16px;display:flex;flex-direction:column;justify-content:space-between;}
+.view{display:none;flex-direction:column;height:100%;min-height:0;}
+.view.active{display:flex;}
+.top-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.status-pill{display:inline-flex;align-items:center;gap:6px;font-size:0.76rem;font-weight:800;color:var(--success);text-shadow:0 0 8px var(--success);}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 12px var(--success);animation:pulseDot 1.8s infinite;}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.45;transform:scale(0.8);}}
+.ping-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(30,136,229,0.12);border:1px solid var(--border);padding:5px 10px;border-radius:10px;font-size:0.7rem;font-weight:800;color:var(--blue-lite);font-family:'Orbitron',sans-serif;}
+.header-actions{display:flex;gap:6px;align-items:center;}
+.lang-btn,.logout-btn,.mini-icon-btn{background:rgba(30, 136, 229, 0.15);border:1px solid var(--border);color:#fff;padding:6px 10px;border-radius:10px;font-size:0.74rem;font-weight:800;cursor:pointer;transition:0.25s;}
+.lang-btn:hover,.logout-btn:hover,.mini-icon-btn:hover{background:rgba(30, 136, 229, 0.3);box-shadow:var(--neon-glow);}
+.logout-btn{background:rgba(255, 23, 68, 0.15);border-color:rgba(255, 23, 68, 0.4);color:var(--error);}
 
-.hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding-block: 28px; min-height: 250px; }
-.logo { will-change: transform; width: min(64%, 250px); height: auto; display: block; filter: drop-shadow(0 0 26px rgba(0,136,255,.38)); animation: float 6s ease-in-out infinite; }
-.wordmark { font-weight: 700; font-size: 15px; letter-spacing: .5em; padding-inline-start: .5em; color: var(--fg); text-transform: uppercase; }
-.wordmark b { color: var(--accent); font-weight: 700; }
-@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+/* CR7 Logo & Brand */
+.brand{text-align:center;margin-bottom:20px;display:flex;flex-direction:column;align-items:center;}
+.cr7-emblem{width:84px;height:84px;margin-bottom:10px;filter:drop-shadow(0 0 16px rgba(30,136,229,0.65));animation:floatEmblem 4s ease-in-out infinite;}
+@keyframes floatEmblem{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+.logo-title{font-family:'Orbitron',sans-serif;font-weight:900;line-height:1.1;text-transform:uppercase;}
+.logo-title .l1{display:block;font-size:2.2rem;letter-spacing:3px;color:#FFFFFF;text-shadow:0 0 20px rgba(255,255,255,0.4);}
+.logo-title .l2{display:block;font-size:1.65rem;letter-spacing:4px;color:var(--blue-lite);text-shadow:0 0 25px rgba(30, 136, 229, 0.8);margin-top:4px;}
+.brand-sub{font-size:0.82rem;color:var(--muted);margin-top:8px;font-weight:700;letter-spacing:1px;}
 
-.field-label { display: block; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-.input {
-  width: 100%; height: 52px; padding: 0 16px; background: #000; border: 1px solid var(--line-strong);
-  border-radius: 3px; color: var(--fg); font-size: 15px; letter-spacing: .14em; outline: none;
-  transition: border-color .15s, box-shadow .15s;
-}
-.input::placeholder { color: var(--faint); }
-.input:focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 18px rgba(0,136,255,.28); }
-.input.bad { border-color: var(--accent); animation: shake .3s; }
-@keyframes shake { 25% { transform: translateX(-4px) } 75% { transform: translateX(4px) } }
+.form-section{width:100%;margin:auto 0;}
+.input-label{display:flex;align-items:center;gap:6px;font-size:0.82rem;font-weight:700;color:var(--blue-lite);margin-bottom:10px;}
+.cyber-input-wrapper{position:relative;background:var(--card-bg);border:1px solid var(--border);display:flex;align-items:center;padding:8px;margin-bottom:16px;border-radius:14px;box-shadow:inset 0 0 12px rgba(0,0,0,0.9), 0 0 10px rgba(30,136,229,0.1);backdrop-filter:blur(6px);}
+.input-field{width:100%;background:transparent;border:none;outline:none;color:#fff;font-family:'Orbitron',sans-serif;font-size:0.92rem;padding:12px;text-align:center;letter-spacing:2px;}
+.action-btn-group{display:flex;align-items:center;gap:6px;}
+.icon-btn,.paste-btn{background:rgba(30,136,229,0.15);border:1px solid var(--border);color:#fff;padding:9px 12px;border-radius:10px;font-size:0.76rem;font-weight:800;cursor:pointer;transition:0.25s;}
+.icon-btn:hover,.paste-btn:hover{background:rgba(30,136,229,0.35);border-color:var(--blue-lite);box-shadow:var(--neon-glow);}
+.btn-primary{width:100%;padding:17px;background:linear-gradient(135deg, var(--blue-dark), var(--blue));border:1px solid var(--blue-lite);color:#fff;font-size:1.05rem;font-weight:900;cursor:pointer;border-radius:14px;box-shadow:var(--neon-glow);text-transform:uppercase;letter-spacing:2px;transition:0.25s;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(30,136,229,0.9);}
+.btn-primary:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+.footer-contact{text-align:center;margin-top:20px;font-size:0.78rem;color:var(--muted);font-weight:700;}
+.footer-contact span.brand-foot{color:var(--blue-lite);font-family:'Orbitron',sans-serif;font-weight:900;letter-spacing:1.5px;}
 
-.btn {
-  width: 100%; height: 52px; margin-top: 14px; background: linear-gradient(180deg, #071930, #040e1c);
-  border: 1px solid var(--accent); border-radius: 3px; color: var(--fg);
-  font-weight: 700; font-size: 12px; letter-spacing: .38em; text-transform: uppercase;
-  display: flex; align-items: center; justify-content: center; gap: 12px;
-  transition: background .15s, box-shadow .15s, color .15s;
-}
-.btn:hover { background: var(--accent-deep); box-shadow: 0 0 20px rgba(0,136,255,.3); }
-.btn:disabled { opacity: .75; cursor: progress; }
-.spin { width: 14px; height: 14px; border: 2px solid var(--faint); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg) } }
-.err { min-height: 18px; margin: 10px 0 0; color: var(--accent); font-size: 11px; }
-.note { margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; max-width: 38ch; }
+/* Expiry Banner */
+.expiry-warning-banner{display:none;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,152,0,0.12);border:1px solid rgba(255,152,0,0.45);border-radius:12px;padding:9px 12px;margin-bottom:9px;box-shadow:0 0 15px rgba(255,152,0,0.15);}
+.expiry-warning-banner.show{display:flex;}
+.expiry-warning-text{font-size:0.73rem;font-weight:800;color:var(--warning);line-height:1.4;}
 
-/* ---------- Tabs ---------- */
-.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); display: flex; align-items: center; gap: 4px; border-bottom: 1px solid var(--line); padding-block: 6px 0; }
-.tabs nav { display: flex; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-.tabs nav::-webkit-scrollbar { display: none; }
-.tab { background: none; border: 0; padding: 18px 14px 14px; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
-.tab:first-child { padding-inline-start: 0; }
-.tab:hover { color: var(--fg); }
-.tab[aria-selected="true"] { color: var(--fg); font-weight: 700; border-bottom-color: var(--accent); }
-.lang { margin-inline-start: auto; background: none; border: 1px solid var(--line-strong); border-radius: 2px; width: 44px; height: 30px; font-size: 10px; letter-spacing: .15em; color: var(--muted); }
-.lang:hover { color: var(--fg); border-color: var(--accent); }
+/* Dashboard Hero & Progress Ring */
+.dash-hero-container{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:4px 0 12px;}
+.dashed-circle-outer{position:relative;width:180px;height:180px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at center, rgba(30, 136, 229, 0.14) 0%, transparent 75%);box-shadow:0 0 30px rgba(30,136,229,0.15), inset 0 0 20px rgba(30,136,229,0.1);}
+.dashed-svg-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);animation:rotateRing 24s linear infinite;}
+@keyframes rotateRing { 100% { transform: rotate(270deg); } }
+.dashed-svg-ring circle{fill:none;stroke:rgba(30,136,229,0.25);stroke-width:4;stroke-dasharray:6, 6;}
+.progress-svg-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);}
+.progress-svg-ring circle{fill:none;stroke:var(--blue-lite);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:276.46;stroke-dashoffset:0;transition:stroke-dashoffset 0.8s ease, stroke 0.4s ease;filter:drop-shadow(0 0 6px var(--blue));}
+.circle-content{z-index:2;text-align:center;}
+.circle-logo-title{font-family:'Orbitron',sans-serif;font-weight:900;line-height:1;margin-bottom:6px;}
+.circle-logo-title .c1{font-size:1.05rem;color:#FFF;display:block;text-shadow:0 0 10px rgba(255,255,255,0.5);}
+.circle-logo-title .c2{font-size:0.72rem;color:var(--blue-lite);display:block;letter-spacing:2px;text-shadow:0 0 10px var(--blue-lite);}
+.circle-timer-box{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.15rem;color:#FFF;display:flex;align-items:baseline;justify-content:center;gap:3px;text-shadow:0 0 12px rgba(255,255,255,0.6);}
+.timer-unit{font-size:0.64rem;color:var(--blue-lite);font-weight:800;}
+.circle-timer-label{font-size:0.63rem;color:var(--muted);font-weight:800;margin-top:3px;letter-spacing:0.5px;}
 
-.panel { padding-block: 22px 40px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
-.panel[hidden] { display: none; }
+/* Cards & Grids */
+.cyber-card{background:var(--card-bg);border:1px solid var(--border);padding:11px 14px;margin-bottom:9px;border-radius:14px;box-shadow:var(--neon-card-glow);transition:0.25s;backdrop-filter:blur(6px);}
+.cyber-card:hover{border-color:var(--blue-lite);}
+.key-box-content{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.key-title-sm{font-size:0.71rem;color:var(--muted);font-weight:800;margin-bottom:3px;}
+.key-value-txt{font-family:'Orbitron',sans-serif;font-weight:800;font-size:0.81rem;color:var(--blue-lite);text-shadow:0 0 10px rgba(66,165,245,0.4);transition:filter 0.2s;}
+.key-value-txt.blurred{filter:blur(6px);}
+.info-grid-2{display:grid;grid-template-columns:repeat(2, 1fr);gap:8px;margin-bottom:9px;}
+.info-sub-card{background:var(--card-bg);border:1px solid var(--border);padding:9px 8px;text-align:center;border-radius:12px;box-shadow:var(--neon-card-glow);backdrop-filter:blur(6px);}
+.info-sub-card .lbl{font-size:0.63rem;color:var(--muted);font-weight:800;margin-bottom:3px;}
+.info-sub-card .val{font-size:0.72rem;font-weight:900;color:#FFF;word-break:break-word;font-family:'Orbitron',sans-serif;}
+.val-active{color:var(--success)!important;text-shadow:0 0 8px rgba(0,230,118,0.4);}
+.val-warning{color:var(--warning)!important;text-shadow:0 0 8px rgba(255,152,0,0.4);}
 
-/* ---------- Control ---------- */
-.control { justify-content: space-between; min-height: calc(100vh - 80px); gap: 24px; }
-.control .hero { min-height: 0; padding-block: 10px; }
-.rows { display: flex; flex-direction: column; gap: 14px; font-size: 11px; }
-.row { display: flex; align-items: center; gap: 14px; }
-.row dt { margin: 0; flex: none; width: 82px; color: var(--muted); text-transform: uppercase; letter-spacing: .18em; font-size: 10px; }
-.row .rule { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent 120%); }
-.row dd { margin: 0; color: var(--fg); display: inline-flex; align-items: center; gap: 8px; }
-.dot { width: 6px; height: 6px; background: var(--accent); box-shadow: 0 0 8px var(--accent); display: inline-block; }
-dl { margin: 0; }
+/* Preset Selector inside Luxen Design */
+.preset-box{background:var(--card-bg);border:1px solid var(--border);padding:10px 12px;border-radius:14px;margin-bottom:9px;box-shadow:var(--neon-card-glow);}
+.preset-lbl{font-size:0.72rem;color:var(--blue-lite);font-weight:800;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;}
+.preset-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:6px;}
+.preset-chip{background:rgba(30,136,229,0.1);border:1px solid var(--border);color:var(--muted);padding:7px 4px;border-radius:9px;font-size:0.68rem;font-weight:800;font-family:'Orbitron',sans-serif;cursor:pointer;text-align:center;transition:0.2s;}
+.preset-chip.active{background:linear-gradient(135deg, var(--blue-dark), var(--blue));border-color:var(--blue-lite);color:#fff;box-shadow:0 0 12px rgba(30,136,229,0.5);}
 
-/* ---------- Modules ---------- */
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.card.off .sub { opacity: .5; pointer-events: none; }
-.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.title { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; min-width: 0; }
-.title svg { width: 14px; height: 14px; flex: none; color: var(--muted); }
-.risk { font-size: 9px; letter-spacing: .12em; color: var(--warn); background: rgba(240,177,60,.14); padding: 2px 7px; border-radius: 2px; font-weight: 700; }
-#p-modules .card { position: relative; border-color: rgba(0,136,255,.7); box-shadow: 0 0 14px rgba(0,136,255,.28); }
-#p-modules .card::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; box-shadow: 0 0 26px rgba(0,136,255,.55), inset 0 0 18px rgba(0,136,255,.14); opacity: 0; animation: edgeGlow 2.8s ease-in-out infinite alternate; will-change: opacity; }
-@keyframes edgeGlow { to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { #p-modules .card::after { animation: none; opacity: .6; } }
-.subscribe { display: flex; gap: 8px; align-items: stretch; }
-.subscribe[hidden] { display: none; }
-.subscribe .btn { flex: 1; margin-top: 0; text-decoration: none; display: flex; align-items: center; justify-content: center; }
-.ghost-btn { background: transparent; color: var(--fg); border: 1px solid var(--line-strong); border-radius: 3px; padding: 0 14px; font: inherit; font-size: 12px; cursor: pointer; }
-.ghost-btn:active { background: var(--surface-2); }
-* { -webkit-tap-highlight-color: transparent; }
-button, a, .tab { touch-action: manipulation; }
-/* main screen sizing (login screen keeps the original look) */
-#app .logo { filter: drop-shadow(0 0 22px rgba(0,136,255,.38)); }
-#app .wordmark { font-size: 16px; }
-#app .control { min-height: calc(100vh - 90px); min-height: calc(100dvh - 90px); justify-content: space-between; gap: 20px; }
-#app .control .hero { flex: 1; justify-content: center; gap: 16px; padding-block: 8px; min-height: 0; }
-#app .rows { gap: 20px; font-size: 13px; }
-#app .row dt { width: 104px; font-size: 12px; }
-#app .row dd { font-size: 14px; }
-#app .btn { height: 58px; font-size: 13px; }
-#app .panel { padding-block: 18px 28px; }
-#p-modules { gap: 14px; }
-#p-modules .card { padding: 16px 16px; gap: 14px; border-radius: 8px; background: linear-gradient(180deg, #070e1a, #050912); transition: background .2s; }
-#p-modules .card:not(.off) { background: linear-gradient(180deg, #091b33, #050d1a); }
-#p-modules .title { font-size: 16px; font-weight: 700; letter-spacing: .1em; gap: 12px; color: var(--fg); }
-#p-modules .title svg { width: 38px; height: 38px; padding: 9px; color: var(--accent); border: 1px solid rgba(0,136,255,.55); border-radius: 10px; background: rgba(0,136,255,.1); box-shadow: 0 0 14px rgba(0,136,255,.25); }
-#p-modules .switch { width: 52px; height: 30px; border-radius: 15px; }
-#p-modules .switch::after { top: 3px; inset-inline-start: 3px; width: 24px; height: 24px; }
-#p-modules .switch[aria-checked="true"]::after { transform: translateX(22px); }
-.shell.ar #p-modules .switch[aria-checked="true"]::after { transform: translateX(-22px); }
-.meta-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.desc.safe { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 16px; border: 1px solid rgba(61,220,132,.55); background: rgba(61,220,132,.12); color: #3ddc84; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: none; line-height: 1; }
-.desc.safe::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 8px #3ddc84; }
-.desc.risk-bl { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 16px; border: 1px solid rgba(240,70,70,.55); background: rgba(240,70,70,.12); color: #f04646; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: none; line-height: 1; }
-.desc.risk-bl::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #f04646; box-shadow: 0 0 8px #f04646; }
-.state { font-size: 13px; font-weight: 600; color: var(--muted); }
-.card:not(.off) .state { color: var(--fg); }
-.desc { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.inject-banner-btn{width:100%;background:linear-gradient(135deg, var(--blue-dark), var(--blue));color:#FFF;padding:15px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;border-radius:14px;border:1px solid var(--blue-lite);margin-bottom:9px;box-shadow:var(--neon-glow);transition:0.25s;}
+.inject-banner-btn:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(30,136,229,0.8);}
+.inject-main-txt{font-weight:900;font-size:1.05rem;letter-spacing:0.5px;}
+.inject-sub-txt{font-size:0.7rem;opacity:0.95;font-weight:700;}
 
-.switch { flex: none; width: 46px; height: 26px; padding: 0; border: 0; border-radius: 13px; background: #1b2638; position: relative; transition: background .18s; }
-.switch::after { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 20px; height: 20px; border-radius: 50%; background: #8da0bd; transition: transform .18s, background .18s; }
-.switch[aria-checked="true"] { background: var(--accent); }
-.switch[aria-checked="true"]::after { background: #fff; transform: translateX(20px); }
-.ar .switch[aria-checked="true"]::after { transform: translateX(-20px); }
-.switch[disabled] { opacity: .45; cursor: not-allowed; }
-.switch.small { width: 40px; height: 22px; border-radius: 11px; }
-.switch.small::after { width: 16px; height: 16px; }
-.switch.small[aria-checked="true"]::after { transform: translateX(18px); }
-.ar .switch.small[aria-checked="true"]::after { transform: translateX(-18px); }
+/* Settings & Guide */
+.section-title-group{font-size:0.75rem;color:var(--blue-lite);font-weight:800;margin:9px 0 7px;letter-spacing:0.5px;text-shadow:0 0 8px rgba(66,165,245,0.3);}
+.menu-card-item{background:var(--card-bg);border:1px solid var(--border);padding:11px 13px;margin-bottom:8px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:0.25s;box-shadow:var(--neon-card-glow);backdrop-filter:blur(6px);}
+.menu-card-item:hover{border-color:var(--blue-lite);background:rgba(30,136,229,0.08);transform:translateY(-1px);}
+.menu-item-info .title{font-size:0.83rem;font-weight:900;color:#fff;margin-bottom:2px;}
+.menu-item-info .sub{font-size:0.7rem;color:var(--muted);font-weight:700;}
+.menu-item-icon{width:35px;height:35px;border-radius:10px;background:rgba(30,136,229,0.15);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--blue-lite);font-size:0.95rem;box-shadow:0 0 10px rgba(30,136,229,0.2);flex-shrink:0;}
+.guide-card{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:11px 13px;margin-bottom:9px;box-shadow:var(--neon-card-glow);backdrop-filter:blur(6px);}
+.guide-step{display:flex;align-items:flex-start;gap:9px;font-size:0.73rem;color:var(--muted);font-weight:700;line-height:1.5;margin-bottom:7px;}
+.guide-step:last-child{margin-bottom:0;}
+.step-num{min-width:20px;height:20px;border-radius:50%;background:rgba(30,136,229,0.2);border:1px solid var(--blue-lite);color:var(--blue-lite);font-family:'Orbitron',sans-serif;font-size:0.67rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:2px;}
 
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { background: var(--surface-2); border: 1px solid transparent; border-radius: 999px; padding: 7px 14px; font-size: 11px; color: var(--muted); transition: background .15s, color .15s; }
-.chip:hover { color: var(--fg); }
-.chip[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 700; }
-
-.subrow { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; font-size: 11px; color: var(--muted); }
-.subs { display: flex; flex-direction: column; gap: 10px; }
-
-.slider { display: flex; flex-direction: column; gap: 8px; transition: opacity .15s; }
-.slider.dim { opacity: .4; pointer-events: none; }
-.slider .meta { display: flex; justify-content: space-between; font-size: 9px; letter-spacing: .24em; text-transform: uppercase; color: var(--faint); }
-.slider .meta b { color: var(--muted); font-weight: 500; letter-spacing: .05em; font-size: 11px; }
-input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 18px; background: transparent; margin: 0; direction: ltr; }
-input[type="range"]::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(90deg, var(--accent) var(--p, 100%), #1b2638 var(--p, 100%)); border-radius: 2px; }
-input[type="range"]::-moz-range-track { height: 3px; background: #1b2638; border-radius: 2px; }
-input[type="range"]::-moz-range-progress { height: 3px; background: var(--accent); border-radius: 2px; }
-input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 4px solid var(--accent); margin-top: -6.5px; }
-input[type="range"]::-moz-range-thumb { width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 4px solid var(--accent); }
-
-/* ---------- System ---------- */
-.list { display: flex; flex-direction: column; }
-.item { display: flex; align-items: flex-start; gap: 14px; width: 100%; text-align: start; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 18px 2px; }
-.item:hover .arrow { color: var(--accent); }
-.item .n { color: var(--accent); font-size: 10px; font-weight: 700; padding-top: 4px; }
-.item .t { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.item .t b { font-size: 14px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; }
-.item .t span { color: var(--muted); font-size: 12px; }
-.arrow { color: var(--faint); padding-top: 2px; }
-.ar .arrow { transform: scaleX(-1); }
-.foot { margin-top: auto; padding-top: 28px; text-align: center; font-size: 10px; letter-spacing: .3em; color: var(--faint); text-transform: uppercase; }
-.foot b { color: var(--accent); }
-
-.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); max-width: calc(100% - 32px); background: var(--surface-2); border: 1px solid var(--accent); padding: 12px 18px; font-size: 11px; border-radius: 3px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 20; text-align: center; }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-@media (prefers-reduced-motion: reduce) {
-  .logo, .spin, .input.bad { animation: none; }
-  * { transition: none !important; }
-}
-
-/* ---------- Maintenance banner ---------- */
-.mbar{position:fixed;top:0;left:0;right:0;z-index:60;background:#2a2110;color:#f0b13c;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 20px;display:flex;align-items:center;gap:12px;direction:rtl;font-family:"Cairo","Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.6}
-.mbar[hidden]{display:none!important}
-.mbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(90deg,#f0b13c 0 14px,transparent 14px 26px)}
-.mbar i{flex:none;width:34px;height:34px;background:#f0b13c;color:#1a1204;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:20px;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
-body.maint .shell{pointer-events:none;opacity:.35;filter:grayscale(.7);user-select:none}
-.title.long{font-size:13px;letter-spacing:.05em;line-height:1.5;align-items:flex-start}.title.long span{white-space:normal;overflow-wrap:anywhere;padding-top:2px}.title.long svg{margin-top:-2px}
-
-/* ---------- AIMBOT card ---------- */
-.ab-desc{margin:0;color:var(--muted);font-size:13px;line-height:1.7;direction:ltr;text-align:left}
-.ab-div{border-top:1px dashed var(--line-strong);margin-block:0}
-.ab-lock{display:none;align-items:center;gap:8px;direction:ltr;color:var(--faint);font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
-.ab-lock svg{width:13px;height:13px}
-.card.off .ab-lock{display:flex}
-.ab-body{display:flex;flex-direction:column;gap:16px;direction:ltr;transition:opacity .2s}
-.card.off .ab-body{opacity:.38;pointer-events:none}
-.ab-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ab-tab{position:relative;height:46px;border:0;padding:0;background:#1e2c42;color:var(--muted);font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-family:var(--font-mono);
-  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
-.ab-tab::before{content:"";position:absolute;inset:2px;background:#050a14;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
-.ab-tab span{position:relative}
-.ab-tab[aria-pressed="true"]{background:var(--accent);color:#fff}
-.ab-read{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.ab-read .l{display:flex;align-items:baseline;gap:12px}
-.ab-read .pct{font-family:var(--font-ar);font-style:italic;font-weight:800;font-size:40px;line-height:1;color:#33a3ff}
-.ab-read .zn{font-family:var(--font-ar);font-weight:700;font-size:19px;color:#33a3ff}
-.ab-read .hd{font-family:var(--font-ar);font-size:15px;color:var(--muted)}
-.ab-chart{display:grid;grid-template-columns:1fr 34px 76px;column-gap:12px;height:160px;margin-top:6px;font-family:var(--font-ar)}
-.ab-names{position:relative}
-.ab-row{position:absolute;left:0;right:0;height:18px;line-height:18px;margin-top:-9px;display:flex;align-items:center;background:none;border:0;padding:0;color:var(--muted);text-align:right}
-.ab-row .p{width:52px;text-align:left;font-size:14px;font-weight:600;color:var(--faint)}
-.ab-row .nm{flex:1;text-align:right;font-size:17px;padding-right:10px}
-.ab-row .tk{width:9px;height:2px;background:#2a3d5c;border-radius:1px;transition:width .15s,background .15s}
-.ab-row.on .p{color:#33a3ff}
-.ab-row.on .nm{color:#fff;font-weight:700}
-.ab-row.on .tk{width:18px;background:var(--accent)}
-.ab-track{position:relative;touch-action:none;cursor:pointer}
-.ab-track::before{content:"";position:absolute;inset:0 -10px}
-.ab-rail,.ab-fill{position:absolute;left:14px;width:6px;border-radius:3px}
-.ab-rail{top:10px;height:138px;background:#1b2638}
-.ab-fill{background:var(--accent);box-shadow:0 0 10px rgba(0,136,255,.5)}
-.ab-thumb{position:absolute;left:0;width:34px;height:16px;background:#fff;clip-path:polygon(7px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 7px)}
-.ab-thumb::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:2px;margin:-1px 0 0 -5px;background:#041024}
-.ab-fig{display:block;overflow:visible}
-.ab-warn{display:flex;align-items:center;gap:12px;direction:rtl;background:#0d2342;color:#33a3ff;padding:14px 16px;font-family:var(--font-ar);font-size:14px;font-weight:600;line-height:1.6;
-  clip-path:polygon(0 0,100% 0,100% 100%,14px 100%,0 calc(100% - 14px))}
-.ab-warn svg{flex:none;width:22px;height:22px}
-
-
-/* ---- AIMBOT polish + smooth transitions ---- */
-.ab-tabs{grid-template-columns:1fr}
-.ab-tab{display:flex;align-items:center;justify-content:center;cursor:default}
-.ab-mv{transition:transform .42s cubic-bezier(.22,1,.36,1)}
-.ab-thumb{transition:top .42s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 0 6px rgba(0,136,255,.55))}
-.ab-fill{transition:top .42s cubic-bezier(.22,1,.36,1),height .42s cubic-bezier(.22,1,.36,1)}
-.ab-chart.drag .ab-thumb,.ab-chart.drag .ab-fill,.ab-chart.drag .ab-mv{transition-duration:.14s}
-.ab-row .p,.ab-row .nm{transition:color .25s,text-shadow .25s}
-.ab-row.on .nm{text-shadow:0 0 12px rgba(0,136,255,.45)}
-.ab-read .pct{text-shadow:0 0 22px rgba(0,136,255,.5)}
-.ab-rail{background:linear-gradient(180deg,#1b283d,#121b29);box-shadow:inset 0 0 0 1px rgba(255,255,255,.03)}
-.ab-warnwrap{display:grid;grid-template-rows:0fr;opacity:0;margin-top:-16px;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1),opacity .3s,margin-top .4s cubic-bezier(.22,1,.36,1)}
-.ab-warnwrap.show{grid-template-rows:1fr;opacity:1;margin-top:0}
-.ab-warnin{overflow:hidden;min-height:0}
-.ab-warn{animation:abPulse 2.4s ease-in-out infinite}
-@keyframes abPulse{50%{background:#122e54}}
-@media (prefers-reduced-motion:reduce){.ab-warn{animation:none}}
-
-
-.ab-read{flex-wrap:nowrap}
-.ab-read .l{flex:none;gap:10px;white-space:nowrap}
-.ab-read .pct{font-size:34px}
-.ab-read .zn{font-size:17px}
-.ab-read .hd{font-size:12.5px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
-
-
-.ab-chart{column-gap:8px}
-.ab-row .p{width:44px;font-size:13px}
-.ab-row .nm{font-size:15.5px;padding-right:8px;white-space:nowrap}
-.ab-row.on .nm{font-weight:700}
-
-/* anti-copy */
-html,body,body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
-input,textarea{-webkit-user-select:text!important;user-select:text!important}
-img,svg{pointer-events:none!important;-webkit-user-drag:none!important;user-drag:none!important}
+.bottom-nav{display:flex;justify-content:space-around;background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:7px 12px;margin-top:8px;box-shadow:0 -5px 25px rgba(0,0,0,0.8), var(--neon-card-glow);backdrop-filter:blur(8px);}
+.nav-btn{background:none;border:none;color:var(--muted);font-size:0.76rem;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;flex:1;padding:5px;transition:0.25s;}
+.nav-btn.active{color:var(--blue-lite);text-shadow:0 0 10px var(--blue-lite);}
+.nav-btn svg{width:21px;height:21px;fill:currentColor;filter:drop-shadow(0 0 5px currentColor);}
+.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%) translateY(100px);background:linear-gradient(135deg, #0A0D14, #141A29);color:#fff;padding:10px 20px;border-radius:30px;font-size:0.76rem;font-weight:800;border:1px solid var(--blue-lite);transition:all 0.3s;z-index:99;opacity:0;box-shadow:0 0 25px rgba(30,136,229,0.5);white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+.error-msg{color:var(--error);font-size:0.8rem;margin-bottom:12px;display:none;text-align:center;font-weight:800;text-shadow:0 0 10px rgba(255,23,68,0.5);word-break:break-word;}
+.error-msg.show{display:block;}
+.scroll-content{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden;}
+.pane{display:none;flex:1;overflow-y:auto;padding-bottom:4px;}
+.pane.active{display:block;}
+.hidden{display:none!important;}
+#maintenanceScreen {position: fixed; inset: 0; background: radial-gradient(circle at center, #1a0f00 0%, var(--bg) 100%);z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center;padding: 25px; text-align: center;}
+.maint-icon { font-size: 5rem; margin-bottom: 20px; animation: pulseMaint 2s infinite; filter: drop-shadow(0 0 25px var(--warning)); }
+@keyframes pulseMaint { 0%{transform:scale(1);} 50%{transform:scale(1.15);} 100%{transform:scale(1);} }
+.maint-title { font-family:'Orbitron',sans-serif; font-size:1.8rem; color:var(--warning); margin-bottom:12px; text-shadow:0 0 15px rgba(255,152,0,0.6); }
+.maint-desc { color:var(--muted); font-size:0.9rem; max-width:340px; line-height:1.6; font-weight:700; margin-bottom:20px; }
 </style>
-<div class="mbar" hidden="" id="mbar" role="alert"><i>!</i><span id="mmsg"></span></div>
-<div class="shell" id="shell">
-<!-- LOGIN -->
-<section class="screen" id="login">
-<div class="topline">
-<span class="tag"><i></i><span data-i="access">ACCESS REQUIRED</span></span>
-<span class="locked" data-i="locked">LOCKED</span>
-</div>
-<div class="hero">
-<svg class="logo" viewBox="0 0 240 240" width="220" height="220" xmlns="http://www.w3.org/2000/svg" aria-label="CR7 RONALDO emblem">
-  <defs>
-    <linearGradient id="cr7Grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#33a3ff"/>
-      <stop offset="50%" stop-color="#0088ff"/>
-      <stop offset="100%" stop-color="#004499"/>
-    </linearGradient>
-    <linearGradient id="cr7Dark" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#0b192e"/>
-      <stop offset="100%" stop-color="#040a14"/>
-    </linearGradient>
-    <filter id="cr7Glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-    </filter>
-  </defs>
-  <!-- Outer Hexagonal Shield -->
-  <polygon points="120,10 215,58 215,162 120,230 25,162 25,58" fill="url(#cr7Dark)" stroke="url(#cr7Grad)" stroke-width="4"/>
-  <polygon points="120,20 205,64 205,156 120,218 35,156 35,64" fill="none" stroke="#0088ff" stroke-opacity="0.35" stroke-width="1.5"/>
-  <!-- Crown above CR7 -->
-  <path d="M88,66 L96,48 L110,60 L120,42 L130,60 L144,48 L152,66 Z" fill="url(#cr7Grad)" filter="url(#cr7Glow)"/>
-  <rect x="88" y="70" width="64" height="4" rx="2" fill="#33a3ff"/>
-  <!-- Bold CR7 Typography -->
-  <text x="120" y="136" text-anchor="middle" font-family="'JetBrains Mono', Arial, sans-serif" font-weight="900" font-size="64" letter-spacing="-2" fill="#ffffff" filter="url(#cr7Glow)">CR<tspan fill="#0088ff">7</tspan></text>
-  <!-- Subtitle & Accent Lines -->
-  <line x1="65" y1="154" x2="175" y2="154" stroke="#0088ff" stroke-width="1.5" stroke-opacity="0.6"/>
-  <text x="120" y="174" text-anchor="middle" font-family="'JetBrains Mono', Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="5" fill="#7388a8">RONALDO</text>
-  <!-- Bottom Star -->
-  <polygon points="120,188 123,196 131,196 125,201 127,209 120,204 113,209 115,201 109,196 117,196" fill="#0088ff"/>
-</svg>
-<div class="wordmark mono">CR7 <b>Ronaldo</b></div>
-</div>
-<form autocomplete="off" id="loginForm" novalidate="">
-<label class="field-label" data-i="licenseKey" for="key">LICENSE KEY</label>
-<input aria-describedby="err" autocapitalize="characters" class="input mono" id="key" inputmode="text" maxlength="18" name="key" placeholder="CR7-XXXX-XXXX-XXXX" spellcheck="false" type="text"/>
-<label class="verify-box" id="verifyBox" for="humanCheck">
-<input id="humanCheck" type="checkbox"/>
-<span class="verify-label" data-i="verifyHuman">أنا لست برنامج روبوت / تأكيد التحقق</span>
-</label>
-<button class="btn" id="authBtn" type="submit"><span class="spin" hidden="" id="spin"></span><span data-i="auth">AUTHENTICATE</span></button>
-<p class="err" id="err" role="alert"></p>
-<p class="note" data-i="note">A valid license unlocks the engine. Keys are bound to one device.</p>
-</form>
-</section>
-<!-- APP -->
-<section hidden="" id="app" style="flex:1; display:none; flex-direction:column;">
-<header class="tabs">
-<nav aria-label="Sections" role="tablist">
-<button aria-controls="p-control" aria-selected="true" class="tab" data-i="control" data-tab="control" id="t-control" role="tab">CONTROL</button>
-<button aria-controls="p-modules" aria-selected="false" class="tab" data-i="modules" data-tab="modules" id="t-modules" role="tab">MODULES</button>
-<button aria-controls="p-system" aria-selected="false" class="tab" data-i="system" data-tab="system" id="t-system" role="tab">SYSTEM</button>
-</nav>
-<button aria-label="Language" class="lang mono" id="lang" type="button">EN</button>
-</header>
-<!-- Control -->
-<main aria-labelledby="t-control" class="panel control" id="p-control" role="tabpanel">
-<div class="hero">
-<svg class="logo" viewBox="0 0 240 240" width="220" height="220" xmlns="http://www.w3.org/2000/svg" aria-label="CR7 RONALDO emblem">
-  <defs>
-    <linearGradient id="cr7Grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#33a3ff"/>
-      <stop offset="50%" stop-color="#0088ff"/>
-      <stop offset="100%" stop-color="#004499"/>
-    </linearGradient>
-    <linearGradient id="cr7Dark" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#0b192e"/>
-      <stop offset="100%" stop-color="#040a14"/>
-    </linearGradient>
-    <filter id="cr7Glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-    </filter>
-  </defs>
-  <!-- Outer Hexagonal Shield -->
-  <polygon points="120,10 215,58 215,162 120,230 25,162 25,58" fill="url(#cr7Dark)" stroke="url(#cr7Grad)" stroke-width="4"/>
-  <polygon points="120,20 205,64 205,156 120,218 35,156 35,64" fill="none" stroke="#0088ff" stroke-opacity="0.35" stroke-width="1.5"/>
-  <!-- Crown above CR7 -->
-  <path d="M88,66 L96,48 L110,60 L120,42 L130,60 L144,48 L152,66 Z" fill="url(#cr7Grad)" filter="url(#cr7Glow)"/>
-  <rect x="88" y="70" width="64" height="4" rx="2" fill="#33a3ff"/>
-  <!-- Bold CR7 Typography -->
-  <text x="120" y="136" text-anchor="middle" font-family="'JetBrains Mono', Arial, sans-serif" font-weight="900" font-size="64" letter-spacing="-2" fill="#ffffff" filter="url(#cr7Glow)">CR<tspan fill="#0088ff">7</tspan></text>
-  <!-- Subtitle & Accent Lines -->
-  <line x1="65" y1="154" x2="175" y2="154" stroke="#0088ff" stroke-width="1.5" stroke-opacity="0.6"/>
-  <text x="120" y="174" text-anchor="middle" font-family="'JetBrains Mono', Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="5" fill="#7388a8">RONALDO</text>
-  <!-- Bottom Star -->
-  <polygon points="120,188 123,196 131,196 125,201 127,209 120,204 113,209 115,201 109,196 117,196" fill="#0088ff"/>
-</svg>
-<div class="wordmark mono">CR7 <b>Ronaldo</b></b></div>
-</div>
-<dl class="rows">
-<div class="row"><dt data-i="status">STATUS</dt><span class="rule"></span><dd class="mono"><i class="dot"></i><span data-i="active">active</span></dd></div>
-<div class="row"><dt>معرّف الجهاز</dt><span class="rule"></span><dd class="mono" dir="ltr" id="hwidVal">—</dd></div>
-<div class="row"><dt data-i="device">DEVICE</dt><span class="rule"></span><dd class="mono" dir="ltr" id="devVal">—</dd></div>
-<div class="row"><dt data-i="expires">EXPIRES IN</dt><span class="rule"></span><dd class="mono" dir="ltr" id="leftVal">—</dd></div>
-</dl>
-<button class="btn" id="happ" style="margin-top:0" type="button"><span data-i="addHapp">ADD TO HAPP</span></button>
-</main>
-<!-- Modules -->
-<main aria-labelledby="t-modules" class="panel" hidden="" id="p-modules" role="tabpanel">
-<article class="card off" data-card="" data-feature="neck" id="abCard">
-<div class="head">
-<div class="title">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M12 2v5M12 17v5M2 12h5M17 12h5"></path></svg>
-<span>AIMBOT</span>
-</div>
-<button aria-checked="false" aria-label="Aimbot" class="switch" data-switch="" role="switch"></button>
-</div>
-<div class="meta-row"><span class="desc safe">safe</span><span class="state" data-state="">متوقف</span></div>
-<p class="ab-desc">Locks your aim onto the nearest enemy. The slider sets where it hits, chest to head.</p>
-<div class="ab-div"></div>
-<div class="ab-lock"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="10" rx="1" width="14" x="5" y="11"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span>TURN ON TO CHANGE</span></div>
-<div class="ab-body">
-<div class="ab-tabs">
-<div class="ab-tab on"><span>PRESETS</span></div>
-</div>
-<div class="ab-read"><div class="l"><span class="pct" id="abPct">100%</span><span class="zn" id="abZone">Head</span></div><span class="hd">Height of aim</span></div>
-<div class="ab-chart">
-<div class="ab-names" id="abNames"></div>
-<div class="ab-track" id="abTrack"><div class="ab-rail"></div><div class="ab-fill" id="abFill"></div><div class="ab-thumb" id="abThumb"></div></div>
-<svg aria-hidden="true" class="ab-fig" height="160" viewbox="0 0 76 160" width="76">
-<defs>
-<path d="M38 3C29 3 24 12 24 24C24 36 29 44 33 50C33 54 31 57 22 60C10 63 4 72 4 88L4 140C4 146 8 149 14 149L62 149C68 149 72 146 72 140L72 88C72 72 66 63 54 60C45 57 43 54 43 50C47 44 52 36 52 24C52 12 47 3 38 3Z" id="abSil"></path>
-<clippath id="abClip"><use href="#abSil"></use></clippath>
-<clippath id="abCut"><rect class="ab-mv" height="160" id="abCutRect" style="transform:translateY(56px)" width="76" x="0" y="-160"></rect></clippath>
-<radialgradient cx="50%" cy="40%" id="abGlow" r="60%"><stop offset="0" stop-color="rgba(0,136,255,.22)"></stop><stop offset="1" stop-color="rgba(0,136,255,0)"></stop></radialgradient>
-<pattern height="5" id="abHatch" patterntransform="rotate(45)" patternunits="userSpaceOnUse" width="5"><line stroke="rgba(0,136,255,.7)" stroke-width="1.4" x1="0" x2="0" y1="0" y2="5"></line></pattern>
-</defs>
-<ellipse cx="38" cy="80" fill="url(#abGlow)" rx="46" ry="80"></ellipse>
-<use fill="#050a14" href="#abSil" stroke="none"></use>
-<g clip-path="url(#abClip)"><g clip-path="url(#abCut)"><rect fill="url(#abHatch)" height="160" width="76" x="0" y="0"></rect></g></g>
-<use fill="none" href="#abSil" stroke="#1d3963" stroke-width="1"></use>
-<g class="ab-mv" id="abAim" style="transform:translateY(22px)">
-<line stroke="#0088ff" stroke-dasharray="4 3" stroke-width="1" x1="-4" x2="80" y1="0" y2="0"></line>
-<rect fill="rgba(0,136,255,.2)" height="12" stroke="#0088ff" stroke-width="1.5" width="12" x="32" y="-6"></rect>
-<circle cx="38" cy="0" fill="#0088ff" r="1.8"></circle>
-</g>
-</svg>
-</div>
-<div class="ab-warnwrap" id="abWarn"><div class="ab-warnin"><div class="ab-warn"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3L2 21h20L12 3z"></path><path d="M12 10v5M12 18v.5"></path></svg><span>قد لا يُحتسب الضرر على الأهداف التي تقف ساكنة</span></div></div></div>
-</div>
-</article>
-<article class="card off" data-card="" data-feature="Neck">
-<div class="head">
-<div class="title long">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg>
-<span>AIM NECK + DRONE + Auto Revive + Gloo Wall Inverted</span>
-</div>
-<button aria-checked="false" aria-label="Aim neck" class="switch" data-switch="" role="switch"></button>
-</div>
-<div class="meta-row"><span class="desc safe">safe</span><span class="state" data-state="">متوقف</span></div>
-</article>
-</main>
-<!-- System -->
-<main aria-labelledby="t-system" class="panel" hidden="" id="p-system" role="tabpanel">
-<div class="list">
-<button class="item" id="guide" type="button">
-<span class="n mono">01</span>
-<span class="t"><b data-i="guide">SETUP GUIDE</b><span data-i="guideD">Install Happ and import your config</span></span>
-<span class="arrow mono">→</span>
-</button>
-<button class="item" id="logout" type="button">
-<span class="n mono">02</span>
-<span class="t"><b data-i="logout">LOG OUT</b><span data-i="logoutD">Release this device</span></span>
-<span class="arrow mono">→</span>
-</button>
-</div>
-<div class="foot mono">CR7 <b>RONALDO</b></div>
-</main>
-</section>
-</div>
-<div class="toast" id="toast" role="status"></div>
-<script>
-(function () {
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+</head>
+<body>
+<canvas id="cyberParticles"></canvas>
 
-  /* ---------- i18n ---------- */
-  var T = {
-    en: {
-      access: "ACCESS REQUIRED", locked: "LOCKED", licenseKey: "LICENSE KEY", auth: "AUTHENTICATE",
-      note: "A valid license unlocks the engine. Keys are bound to one device.",
-      control: "CONTROL", modules: "MODULES", system: "SYSTEM",
-      status: "STATUS", active: "active", notLocked: "not locked yet", device: "DEVICE", notLogged: "not logged in", expires: "EXPIRES IN", addHapp: "ADD TO HAPP",
-      ping: "PING PRESET", pingD: "Every enemy gets tagged on your screen. Choose the tag.",
-      aim: "AIMPOINT", aimD: "Aim assist anchors on the neck, not the chest — body hits count as headshots.",
-      hold: "TARGET HOLD", holdD: "Holds the target in place for a beat while you shoot or scope.", onFire: "on fire", onScope: "on scope",
-      wall: "WALL FLIP", wallD: "Sets the facing of your gloo wall to the angle you dial in.", rotation: "ROTATION",
-      pick: "QUICK PICKUP", pickD: "Teammate back on their feet in ~100 ms, not ~3 s.",
-      guide: "SETUP GUIDE", guideD: "Install Happ and import your config", logout: "LOG OUT", logoutD: "Release this device",
-      verifyHuman: "I am not a robot / Verify check", errVerify: "Please check the verification box first.", errEmpty: "Enter your full license key (15 characters).", happ: "Open Happ and import your config.", guideToast: "Install Happ, then import your config."
-    },
-    ar: {
-      access: "الدخول مطلوب", locked: "مقفل", licenseKey: "مفتاح الترخيص", auth: "تسجيل الدخول",
-      note: "المفتاح الصالح يفتح المحرك. كل مفتاح مرتبط بجهاز واحد.",
-      control: "التحكم", modules: "الوحدات", system: "النظام",
-      status: "الحالة", active: "نشط", notLocked: "غير مقفل بعد", device: "الجهاز", notLogged: "لم يتم تسجيل الدخول", expires: "ينتهي خلال", addHapp: "إضافة إلى HAPP",
-      ping: "PING PRESET", pingD: "Every enemy gets tagged on your screen. Choose the tag.",
-      aim: "AIMPOINT", aimD: "Aim assist anchors on the neck, not the chest — body hits count as headshots.",
-      hold: "TARGET HOLD", holdD: "Holds the target in place for a beat while you shoot or scope.", onFire: "on fire", onScope: "on scope",
-      wall: "WALL FLIP", wallD: "Sets the facing of your gloo wall to the angle you dial in.", rotation: "ROTATION",
-      pick: "QUICK PICKUP", pickD: "Teammate back on their feet in ~100 ms, not ~3 s.",
-      guide: "دليل الإعداد", guideD: "ثبّت Happ واستورد الإعدادات", logout: "تسجيل الخروج", logoutD: "تحرير هذا الجهاز",
-      verifyHuman: "أنا لست برنامج روبوت / تأكيد التحقق", errVerify: "يرجى تحديد علامة التحقق أسفل خانة الكود أولاً.", errEmpty: "أدخل مفتاح الترخيص كاملاً (15 خانة).", happ: "افتح Happ واستورد الإعدادات.", guideToast: "ثبّت Happ ثم استورد الإعدادات."
+<div id="bootSplash">
+  <div class="boot-logo">CR7 <span>RONALDO</span></div>
+  <div class="boot-bar-wrap"><div class="boot-bar-fill"></div></div>
+  <div class="boot-sub">ELITE SYSTEM PROTOCOL</div>
+</div>
+
+<div id="maintenanceScreen" class="hidden">
+  <div class="maint-icon">🛠️</div>
+  <div class="maint-title">SYSTEM MAINTENANCE</div>
+  <p class="maint-desc" id="maintCustomMsg">نقوم بأعمال الصيانة. كل شيء متوقف مؤقتاً حتى نعود.</p>
+</div>
+
+<div class="app-container" id="appMainBox">
+  <!-- LOGIN VIEW -->
+  <section id="loginView" class="view active">
+    <div class="top-header">
+      <div class="ping-badge"><span class="status-dot"></span><span id="livePingText">ONLINE</span></div>
+      <div class="header-actions">
+        <button class="mini-icon-btn" type="button" onclick="toggleSoundFx()" id="soundToggleBtn1">🔊</button>
+        <button class="lang-btn" type="button" onclick="toggleLanguage()">🌐 <span id="langIndicator">EN</span></button>
+      </div>
+    </div>
+    <div class="form-section">
+      <div class="brand">
+        <svg class="cr7-emblem" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cr7G" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#42A5F5"/>
+              <stop offset="50%" stop-color="#1E88E5"/>
+              <stop offset="100%" stop-color="#1565C0"/>
+            </linearGradient>
+            <linearGradient id="cr7D" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0b1936"/>
+              <stop offset="100%" stop-color="#030407"/>
+            </linearGradient>
+          </defs>
+          <polygon points="120,10 215,58 215,162 120,230 25,162 25,58" fill="url(#cr7D)" stroke="url(#cr7G)" stroke-width="5"/>
+          <polygon points="120,22 204,64 204,156 120,216 36,156 36,64" fill="none" stroke="#42A5F5" stroke-opacity="0.4" stroke-width="1.5"/>
+          <path d="M88,66 L96,48 L110,60 L120,42 L130,60 L144,48 L152,66 Z" fill="url(#cr7G)"/>
+          <text x="120" y="138" text-anchor="middle" font-family="'Orbitron', sans-serif" font-weight="900" font-size="62" fill="#FFFFFF">CR<tspan fill="#42A5F5">7</tspan></text>
+          <text x="120" y="172" text-anchor="middle" font-family="'Orbitron', sans-serif" font-weight="700" font-size="14" letter-spacing="4" fill="#90A4AE">RONALDO</text>
+        </svg>
+        <div class="logo-title"><span class="l1">CR7</span><span class="l2">RONALDO</span></div>
+        <div class="brand-sub" data-i18n="subTitle">مفتاحك الآمن للاتصال السريع</div>
+      </div>
+      <div class="input-label" data-i18n="keyLabel">مفتاح الدخول (CR7-XXXX-XXXX-XXXX)</div>
+      <div class="cyber-input-wrapper">
+        <div class="action-btn-group">
+          <button class="icon-btn" type="button" onclick="toggleKeyVisibility()">👁️</button>
+          <button class="paste-btn" type="button" onclick="pasteKeyFromClipboard()" data-i18n="pasteBtn">لصق</button>
+        </div>
+        <input type="text" id="accessKey" class="input-field" placeholder="CR7-XXXX-XXXX-XXXX" maxlength="18" autocomplete="off" spellcheck="false">
+      </div>
+      <div id="errorMsg" class="error-msg"></div>
+      <button id="loginSubmitBtn" class="btn-primary" type="button" onclick="login()" data-i18n="loginBtn">دخول النظام</button>
+      <div class="footer-contact">
+        <span data-i18n="noKeyText">كل مفتاح مرتبط بجهاز واحد فقط</span><br>
+        <span class="brand-foot">CR7 RONALDO EDITION</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <section id="dashView" class="view">
+    <div class="top-header">
+      <button class="logout-btn" type="button" onclick="logout()" data-i18n="logoutBtn">خروج</button>
+      <div class="header-actions">
+        <button class="mini-icon-btn" type="button" onclick="toggleSoundFx()" id="soundToggleBtn2">🔊</button>
+        <button class="mini-icon-btn" type="button" onclick="manualRefreshSession()" title="Refresh">🔄</button>
+        <button class="lang-btn" type="button" onclick="toggleLanguage()">🌐 <span id="langIndicator2">EN</span></button>
+        <div class="status-pill"><span class="status-dot"></span><span data-i18n="secureConnected">متصل</span></div>
+      </div>
+    </div>
+
+    <div class="scroll-content">
+      <div id="homePane" class="pane active">
+        <div id="expiryWarningBanner" class="expiry-warning-banner">
+          <div class="expiry-warning-text" data-i18n="expirySoonMsg">تنبيه: اشتراكك قارب على الانتهاء!</div>
+        </div>
+
+        <div class="dash-hero-container">
+          <div class="dashed-circle-outer">
+            <svg class="dashed-svg-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/></svg>
+            <svg class="progress-svg-ring" viewBox="0 0 100 100"><circle id="progressRingCircle" cx="50" cy="50" r="44"/></svg>
+            <div class="circle-content">
+              <div class="circle-logo-title"><span class="c1">CR7</span><span class="c2">RONALDO</span></div>
+              <div id="mainTimerDisplay" class="circle-timer-box"><span>00</span><span class="timer-unit">S</span> <span>00</span><span class="timer-unit">M</span> <span>00</span><span class="timer-unit">H</span></div>
+              <div class="circle-timer-label" data-i18n="timerLabel">الوقت المتبقي للجلسة</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cyber-card">
+          <div class="key-box-content">
+            <div>
+              <div class="key-title-sm" data-i18n="activeKeyTitle">مفتاح الدخول النشط</div>
+              <div id="displayKey" class="key-value-txt blurred">-</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="paste-btn" type="button" onclick="toggleDisplayKeyMask()">👁️</button>
+              <button class="paste-btn" type="button" onclick="copyKey()" data-i18n="copyBtn">نسخ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-grid-2">
+          <div class="info-sub-card">
+            <div class="lbl" data-i18n="statusLbl">حالة الاشتراك</div>
+            <div id="subStatusVal" class="val val-active">ACTIVE</div>
+          </div>
+          <div class="info-sub-card">
+            <div class="lbl" data-i18n="devicesLbl">معرّف الجهاز</div>
+            <div id="hwidDisplayVal" class="val">-</div>
+          </div>
+        </div>
+
+        <!-- اختيار الكونفيج المرتبط بلوحة أدمين CR7 -->
+        <div class="preset-box">
+          <div class="preset-lbl">
+            <span data-i18n="selectModeLbl">اختر وضع الكونفيج (Happ):</span>
+            <span id="selectedModeTag" style="font-family:'Orbitron',sans-serif;font-size:0.68rem;">AIM HEAD 100%</span>
+          </div>
+          <div class="preset-grid" id="presetGrid">
+            <button type="button" class="preset-chip active" data-link="aim_head" data-label="AIM HEAD 100%">HEAD 100%</button>
+            <button type="button" class="preset-chip" data-link="aim_neck" data-label="AIM NECK 90%">NECK 90%</button>
+            <button type="button" class="preset-chip" data-link="aim_shoulder" data-label="SHOULDER 73%">SHOULDER</button>
+            <button type="button" class="preset-chip" data-link="aim_upperchest" data-label="UPPER CHEST">U-CHEST</button>
+            <button type="button" class="preset-chip" data-link="aim_lowerchest" data-label="LOWER CHEST">L-CHEST</button>
+            <button type="button" class="preset-chip" data-link="Neck" data-label="VIP PACK">VIP PACK</button>
+          </div>
+        </div>
+
+        <div class="inject-banner-btn" onclick="launchVpnHub()">
+          <div>
+            <div class="inject-main-txt" data-i18n="subscribeBtn">إضافة الاشتراك</div>
+            <div class="inject-sub-txt" data-i18n="subscribeSub">ربط مباشر مع تطبيق Happ VPN</div>
+          </div>
+          <div style="font-size: 1.3rem; font-weight: 900;">➔</div>
+        </div>
+      </div>
+
+      <div id="settingsPane" class="pane">
+        <div class="section-title-group" data-i18n="quickGuideTitle">طريقة التفعيل السريعة</div>
+        <div class="guide-card">
+          <div class="guide-step"><span class="step-num">1</span><span data-i18n="step1Text">تأكد من تثبيت تطبيق Happ VPN الرسمي على هاتفك.</span></div>
+          <div class="guide-step"><span class="step-num">2</span><span data-i18n="step2Text">اختر وضع الكونفيج واضغط على زر «إضافة الاشتراك».</span></div>
+          <div class="guide-step"><span class="step-num">3</span><span data-i18n="step3Text">سيفتح التطبيق تلقائياً ويتم استيراد الكونفيج مباشرة.</span></div>
+        </div>
+
+        <div class="section-title-group" data-i18n="appsAndCommunity">التطبيقات والمجتمع</div>
+        <div class="menu-card-item" onclick="launchVpnHub()">
+          <div class="menu-item-info"><div class="title" data-i18n="downloadHapp">فتح تطبيق HAPP</div><div class="sub" data-i18n="downloadHappSub">تشغيل الاشتراك في عميل Happ</div></div>
+          <div class="menu-item-icon">⚡</div>
+        </div>
+        <div class="menu-card-item" onclick="window.open('https://www.mediafire.com/file/9j351hs826a9yi4/Happ+(1).apk/file', '_blank')">
+          <div class="menu-item-info"><div class="title" data-i18n="installHappApk">تحميل تطبيق Happ APK</div><div class="sub">نسخة الأندرويد الرسمية</div></div>
+          <div class="menu-item-icon">📥</div>
+        </div>
+
+        <div class="section-title-group" data-i18n="accountSection">الحساب</div>
+        <div class="menu-card-item" onclick="manualRefreshSession()">
+          <div class="menu-item-info"><div class="title" data-i18n="refreshTitle">تحديث بيانات الاشتراك</div><div class="sub" data-i18n="refreshSub">مزامنة فورية مع الخادم</div></div>
+          <div class="menu-item-icon">🔄</div>
+        </div>
+        <div class="menu-card-item" onclick="copyKey()">
+          <div class="menu-item-info"><div class="title" data-i18n="copyKeyTitle">نسخ مفتاح الدخول</div><div class="sub" data-i18n="copyKeySub">اضغط لنسخ مفتاحك</div></div>
+          <div class="menu-item-icon">📋</div>
+        </div>
+        <div class="menu-card-item" onclick="logout()">
+          <div class="menu-item-info"><div class="title" data-i18n="logoutTitle" style="color:var(--error);">خروج</div><div class="sub" data-i18n="logoutSub">مسح الجلسة</div></div>
+          <div class="menu-item-icon" style="color:var(--error); border-color:rgba(255,23,68,0.4); background:rgba(255,23,68,0.15);">🚪</div>
+        </div>
+        <div style="text-align:center; margin-top:14px; font-size:0.72rem; color:var(--muted); font-weight:700;">CR7 RONALDO • ELITE<br>الإصدار 2.0 • محمى</div>
+      </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <button id="navSettings" class="nav-btn" type="button" onclick="showTab('settings')"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg><span data-i18n="settingsTab">الإعدادات</span></button>
+      <button id="navHome" class="nav-btn active" type="button" onclick="showTab('home')"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span data-i18n="homeTab">الرئيسية</span></button>
+    </nav>
+  </section>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+'use strict';
+
+let timerInterval = null;
+let sessionCheckInterval = null;
+let isLoggingIn = false;
+let currentLang = localStorage.getItem('cr7_lang') || 'ar';
+let soundEnabled = localStorage.getItem('cr7_sfx') !== '0';
+let activeSessionKey = null;
+let serverLinks = {};
+let selectedLinkKey = 'aim_head';
+let totalInitialMs = 0;
+let remainingMs = 0;
+let lastTickPerf = 0;
+let isMaintActive = false;
+
+const SESSION_KEY_STORE = 'cr7_active_code';
+const DEVICE_ID_KEY = 'xvx_hwid';
+const RING_CIRCUMFERENCE = 276.46;
+
+const translations = {
+  ar: {
+    subTitle: "مفتاحك الآمن للاتصال السريع",
+    keyLabel: "مفتاح الدخول (CR7-XXXX-XXXX-XXXX)",
+    pasteBtn: "لصق",
+    loginBtn: "دخول النظام",
+    noKeyText: "كل مفتاح مرتبط بجهاز واحد فقط",
+    logoutBtn: "خروج",
+    secureConnected: "متصل",
+    timerLabel: "الوقت المتبقي للجلسة",
+    activeKeyTitle: "مفتاح الدخول النشط",
+    copyBtn: "نسخ",
+    statusLbl: "حالة الاشتراك",
+    devicesLbl: "معرّف الجهاز",
+    selectModeLbl: "اختر وضع الكونفيج (Happ):",
+    subscribeBtn: "إضافة الاشتراك",
+    subscribeSub: "ربط مباشر مع تطبيق Happ VPN",
+    quickGuideTitle: "طريقة التفعيل السريعة",
+    step1Text: "تأكد من تثبيت تطبيق Happ VPN الرسمي على هاتفك.",
+    step2Text: "اختر وضع الكونفيج واضغط على زر «إضافة الاشتراك».",
+    step3Text: "سيفتح التطبيق تلقائياً ويتم استيراد الكونفيج مباشرة.",
+    appsAndCommunity: "التطبيقات والمجتمع",
+    downloadHapp: "فتح تطبيق HAPP",
+    downloadHappSub: "تشغيل الاشتراك في عميل Happ",
+    installHappApk: "تحميل تطبيق Happ APK",
+    accountSection: "الحساب",
+    refreshTitle: "تحديث بيانات الاشتراك",
+    refreshSub: "مزامنة فورية مع الخادم",
+    copyKeyTitle: "نسخ مفتاح الدخول",
+    copyKeySub: "اضغط لنسخ مفتاحك",
+    logoutTitle: "خروج",
+    logoutSub: "مسح الجلسة",
+    homeTab: "الرئيسية",
+    settingsTab: "الإعدادات",
+    errEmpty: "أدخل مفتاح الترخيص كاملاً (15 خانة).",
+    errConn: "تعذّر الاتصال بالسيرفر. حاول مرة أخرى.",
+    checking: "جاري التحقق...",
+    pasted: "تم اللصق",
+    copied: "تم النسخ",
+    launching: "جاري فتح Happ...",
+    noConfig: "رابط هذه الميزة غير مضاف في لوحة الأدمين بعد",
+    refreshed: "تم تحديث البيانات",
+    expirySoonMsg: "تنبيه: اشتراكك ينتهي خلال أقل من 24 ساعة!",
+    statusActive: "ACTIVE",
+    statusExpiring: "EXPIRING SOON",
+    soundOn: "تم تفعيل المؤثرات الصوتية",
+    soundOff: "تم كتم المؤثرات الصوتية"
+  },
+  en: {
+    subTitle: "Your Secure Key for Fast Connection",
+    keyLabel: "Access Key (CR7-XXXX-XXXX-XXXX)",
+    pasteBtn: "Paste",
+    loginBtn: "Login",
+    noKeyText: "Each license key is bound to one device",
+    logoutBtn: "Logout",
+    secureConnected: "Secure",
+    timerLabel: "Remaining Session Time",
+    activeKeyTitle: "Active Access Key",
+    copyBtn: "Copy",
+    statusLbl: "Status",
+    devicesLbl: "Device ID",
+    selectModeLbl: "Select Config Preset (Happ):",
+    subscribeBtn: "Add Subscription",
+    subscribeSub: "Direct link with Happ VPN",
+    quickGuideTitle: "Quick Activation Guide",
+    step1Text: "Install the official Happ VPN app on your phone.",
+    step2Text: "Select a config preset and tap «Add Subscription».",
+    step3Text: "Happ will open automatically and import your config.",
+    appsAndCommunity: "Apps & Community",
+    downloadHapp: "Open HAPP Client",
+    downloadHappSub: "Launch subscription in Happ",
+    installHappApk: "Download Happ APK",
+    accountSection: "Account",
+    refreshTitle: "Refresh Subscription",
+    refreshSub: "Sync instantly with server",
+    copyKeyTitle: "Copy Access Key",
+    copyKeySub: "Tap to copy your key",
+    logoutTitle: "Logout",
+    logoutSub: "Clear session",
+    homeTab: "Home",
+    settingsTab: "Settings",
+    errEmpty: "Enter your full license key (15 chars).",
+    errConn: "Server connection error.",
+    checking: "Checking...",
+    pasted: "Pasted",
+    copied: "Copied",
+    launching: "Launching Happ...",
+    noConfig: "Config link not set in Admin panel yet",
+    refreshed: "Session updated",
+    expirySoonMsg: "Alert: Your subscription expires in under 24h!",
+    statusActive: "ACTIVE",
+    statusExpiring: "EXPIRING SOON",
+    soundOn: "Sound FX Enabled",
+    soundOff: "Sound FX Muted"
+  }
+};
+
+/* --- Dynamic PWA Manifest --- */
+(function initPwaManifest() {
+  try {
+    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#030407"/><rect x="20" y="20" width="472" height="472" rx="95" fill="none" stroke="#1E88E5" stroke-width="16"/><text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-size="130">CR7</text><text x="50%" y="68%" dominant-baseline="middle" text-anchor="middle" fill="#42A5F5" font-family="sans-serif" font-weight="900" font-size="68">RONALDO</text></svg>`;
+    const iconUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
+    const manifest = {
+      name: 'CR7 RONALDO - Elite Edition',
+      short_name: 'CR7 RONALDO',
+      start_url: '.',
+      display: 'standalone',
+      background_color: '#030407',
+      theme_color: '#030407',
+      icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+    document.getElementById('dynamicManifest').setAttribute('href', URL.createObjectURL(blob));
+  } catch (e) {}
+})();
+
+/* --- Sound FX --- */
+function playSfx(type) {
+  if (!soundEnabled) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    const now = ctx.currentTime;
+
+    if (type === 'click') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(620, now);
+      osc.frequency.exponentialRampToValueAtTime(920, now + 0.06);
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      osc.start(now);
+      osc.stop(now + 0.065);
+    } else if (type === 'success') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.setValueAtTime(780, now + 0.08);
+      osc.frequency.setValueAtTime(1040, now + 0.16);
+      gain.gain.setValueAtTime(0.07, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.start(now);
+      osc.stop(now + 0.29);
+    } else if (type === 'error') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(130, now + 0.2);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      osc.start(now);
+      osc.stop(now + 0.23);
     }
-  };
-  var lang = "ar";
-  var shell = $("#shell");
-  function applyLang() {
-    $$("[data-i]").forEach(function (el) { var v = T[lang][el.getAttribute("data-i")]; if (v) el.textContent = v; });
-    shell.classList.toggle("ar", lang === "ar");
-    shell.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-    $("#lang").textContent = lang === "ar" ? "AR" : "EN";
-  }
-  $("#lang").addEventListener("click", function () { lang = lang === "en" ? "ar" : "en"; applyLang(); });
+  } catch (e) {}
+}
 
-  /* ---------- toast ---------- */
-  var toastT;
-  function toast(msg) {
-    var t = $("#toast"); t.textContent = msg; t.classList.add("show");
-    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove("show"); }, 2600);
-  }
+function updateSoundIcons() {
+  const icon = soundEnabled ? '🔊' : '🔇';
+  const b1 = document.getElementById('soundToggleBtn1');
+  const b2 = document.getElementById('soundToggleBtn2');
+  if (b1) b1.textContent = icon;
+  if (b2) b2.textContent = icon;
+}
 
-  /* ---------- login ---------- */
-  var key = $("#key"), err = $("#err");
-  key.addEventListener("input", function () {
-    var raw = key.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 15);
-    key.value = raw.length > 3 ? raw.slice(0, 3) + "-" + raw.slice(3).replace(/(.{4})(?=.)/g, "$1-") : raw;
-    err.textContent = ""; key.classList.remove("bad");
-  });
-  $("#loginForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var raw = key.value.replace(/-/g, "");
-    if (raw.length < 15) {
-      err.textContent = T[lang].errEmpty; key.classList.remove("bad"); void key.offsetWidth; key.classList.add("bad"); key.focus(); return;
+function toggleSoundFx() {
+  soundEnabled = !soundEnabled;
+  localStorage.setItem('cr7_sfx', soundEnabled ? '1' : '0');
+  updateSoundIcons();
+  if (soundEnabled) playSfx('click');
+  showToast(soundEnabled ? translations[currentLang].soundOn : translations[currentLang].soundOff);
+}
+
+function triggerHaptic(pattern) {
+  if (navigator.vibrate) {
+    try { navigator.vibrate(pattern); } catch (e) {}
+  }
+}
+
+/* --- Hardware ID (Compatible with server.js & admin.html) --- */
+function getDeviceHWID() {
+  let v = '';
+  try {
+    v = (localStorage.getItem(DEVICE_ID_KEY) || '').replace(/-/g, '');
+    if (!/^[A-Za-z0-9]{6,32}$/.test(v)) {
+      v = Array.from(crypto.getRandomValues(new Uint8Array(6)), x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+      localStorage.setItem(DEVICE_ID_KEY, v);
     }
-    var btn = $("#authBtn"); btn.disabled = true; $("#spin").hidden = false;
-    setTimeout(function () {
-      btn.disabled = false; $("#spin").hidden = true;
-      $("#login").style.display = "none";
-      var app = $("#app"); app.hidden = false; app.style.display = "flex";
-      window.scrollTo(0, 0);
-    }, 1300);
-  });
-
-  /* ---------- tabs ---------- */
-  function showTab(name) {
-    $$(".tab").forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.tab === name)); });
-    $$(".panel").forEach(function (p) { p.hidden = p.id !== "p-" + name; });
-    window.scrollTo(0, 0);
+  } catch (e) {
+    v = 'CR7DEV' + Math.random().toString(36).substring(2, 8).toUpperCase();
   }
-  $$(".tab").forEach(function (t) { t.addEventListener("click", function () { showTab(t.dataset.tab); }); });
-
-  /* ---------- modules ---------- */
-  $$("[data-switch]").forEach(function (sw) {
-    var card = sw.closest("[data-card]");
-    function sync() { var on = sw.getAttribute("aria-checked") === "true"; card.classList.toggle("off", !on); var st = card.querySelector("[data-state]"); if (st) st.textContent = on ? "مفعّل" : "متوقف";  }
-    sync();
-    sw.addEventListener("click", function () {
-      var turnOn = sw.getAttribute("aria-checked") !== "true";
-      sw.setAttribute("aria-checked", String(turnOn)); sync();
-      if (turnOn) {
-        $$("[data-switch]").forEach(function (o) {
-          if (o !== sw) { o.setAttribute("aria-checked", "false"); o.closest("[data-card]").classList.add("off"); var os = o.closest("[data-card]").querySelector("[data-state]"); if (os) os.textContent = "متوقف"; }
-        });
-      }
-    });
-  });
-  $$("[data-sub]").forEach(function (sw) {
-    sw.addEventListener("click", function () { sw.setAttribute("aria-checked", String(sw.getAttribute("aria-checked") !== "true")); });
-  });
-  $$("#chips .chip").forEach(function (c) {
-    c.addEventListener("click", function () { $$("#chips .chip").forEach(function (o) { o.setAttribute("aria-pressed", String(o === c)); }); });
-  });
-
-
-  /* ---------- actions ---------- */
-  var LINKS = window.CR7_LINKS = {}; /* تصل من السيرفر بعد تفعيل المفتاح */
-  var NAMES = { neck: "AIMBOT", Neck: "AIM NECK + DRONE + Auto Revive + Gloo Wall Inverted" };
-  var happStep = 0;
-  $$("[data-switch]").forEach(function (sw) { sw.addEventListener("click", function () { happStep = 0; }); });
-  $("#happ").addEventListener("click", function () {
-    var on = $$("[data-feature]").filter(function (c) { return !c.classList.contains("off"); }).map(function (c) { return c.getAttribute("data-feature"); });
-    if (!on.length) { toast("فعّل ميزة من تبويب الوحدات أولاً"); return; }
-    var f = on[happStep % on.length], url = (f === "neck") ? LINKS[window.CR7_AIMKEY || "aim_head"] : LINKS[f];
-    if (!url) { toast("رابط هذه الميزة غير مضاف بعد"); return; }
-    happStep++;
-    if (/Android/i.test(navigator.userAgent)) { url = "intent://" + url.replace(/^happ:\/\//, "") + "#Intent;scheme=happ;package=su.happ.proxyutility;end"; }
-    var a = document.createElement("a"); a.href = url; a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove();
-    var nm = (f === "neck" && window.CR7_AIMZONE) ? NAMES[f] + " (" + window.CR7_AIMZONE + ")" : NAMES[f];
-    toast(on.length > 1 && happStep < on.length ? "تم فتح " + nm + " في Happ، اضغط مرة أخرى للميزة التالية" : "تم فتح " + nm + " في Happ");
-  });
-  $("#guide").addEventListener("click", function () { window.open("https://www.mediafire.com/file/9j351hs826a9yi4/Happ+(1).apk/file", "_blank", "noopener"); });
-  $("#logout").addEventListener("click", function () {
-    $("#app").style.display = "none"; $("#app").hidden = true;
-    $("#login").style.display = ""; key.value = ""; showTab("control"); window.scrollTo(0, 0);
-  });
-
-  applyLang();
-})();
-</script>
-<script>
-(()=>{
-const $=s=>document.querySelector(s);
-let heartbeat=null,syncT=null,busy=false,code='',hw='',left=0,lastPerf=0;
-window.xvxMaintOn=false;
-function setError(m){const e=$('#err');if(e)e.textContent=m;}
-function busyState(on){const b=$('#authBtn');if(b)b.disabled=on;const s=$('#spin');if(s)s.hidden=!on;busy=on;}
-function stop(){if(heartbeat)clearInterval(heartbeat);if(syncT)clearInterval(syncT);heartbeat=syncT=null;}
-function clearLinks(){const L=window.CR7_LINKS||{};Object.keys(L).forEach(k=>delete L[k]);}
-function lockApp(m){stop();code='';left=0;clearLinks();const app=$('#app'),login=$('#login');if(app){app.hidden=true;app.style.display='none';}if(login){login.hidden=false;login.style.display='';}const k=$('#key');if(k)k.value='';setError(m||'انتهت صلاحية المفتاح. لا يمكن استخدامه مرة أخرى.');window.scrollTo(0,0);}
-function devName(){
-  const u=navigator.userAgent;let os='Unknown';
-  if(/iPhone/.test(u))os='iPhone';else if(/iPad/.test(u))os='iPad';
-  else if(/Android/.test(u)){const m=u.match(/Android[^;]*;\s*([^;)]+)/);const mod=m?m[1].replace(/\s*Build\/.*$/,'').trim():'';os='Android'+(mod&&!/^(K|Mobile)$/.test(mod)?' '+mod:'');}
-  else if(/Windows/.test(u))os='Windows PC';else if(/Mac OS X/.test(u))os='Mac';else if(/Linux/.test(u))os='Linux';
-  const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Firefox/.test(u)?'Firefox':/Chrome|CriOS/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'';
-  return br?os+' · '+br:os;
+  return v;
 }
-/* معرّف الجهاز: 12 خانة hex، يُرسل للسيرفر بدون شرطات */
-function hwidRaw(){let v='';try{v=localStorage.getItem('xvx_hwid')||'';v=v.replace(/-/g,'');if(!/^[A-Za-z0-9]{6,32}$/.test(v)){v=Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();localStorage.setItem('xvx_hwid',v);}}catch{v='';}return v;}
-function hwid(){const v=hwidRaw();return v?v.match(/.{1,4}/g).join('-'):'—';}
-function fmtLeft(ms){if(ms<0)ms=0;const t=Math.floor(ms/1000),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),s=t%60,p=n=>String(n).padStart(2,'0');return (d?d+' يوم  ':'')+p(h)+':'+p(m)+':'+p(s);}
-function paintInfo(){const l=$('#leftVal');if(l)l.textContent=fmtLeft(left);}
-function fillInfo(){const a=$('#devVal'),b=$('#hwidVal');if(a)a.textContent=devName();if(b)b.textContent=hwid();paintInfo();}
-function openApp(){const login=$('#login'),app=$('#app');if(login){login.style.display='none';login.hidden=true;}if(app){app.hidden=false;app.style.display='flex';}window.scrollTo(0,0);}
 
-async function redeem(c,h,ts,sync){
-  let r,d=null;
-  try{r=await fetch('/api/redeem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c,hwid:h,ts:ts||'',sync:!!sync}),cache:'no-store'});}
-  catch{const e=new Error('تعذّر الاتصال بالسيرفر. حاول مرة أخرى.');e.net=true;throw e;}
-  try{d=await r.json();}catch{}
-  if(!d){const e=new Error('رد غير صالح من السيرفر.');e.net=true;throw e;}
-  if(!d.ok)throw new Error(d.error||'فشل التحقق من المفتاح.');
-  return d;
+function formatHWID(raw) {
+  return raw ? (raw.match(/.{1,4}/g) || [raw]).join('-') : '—';
 }
-function apply(d){
-  left=Math.max(0,Number(d.left)||0);lastPerf=performance.now();
-  if(d.links)Object.assign(window.CR7_LINKS,d.links);
-}
-function tick(){
-  const now=performance.now(),dt=now-lastPerf;lastPerf=now;
-  if(!window.xvxMaintOn)left-=dt;   /* الصيانة تجمّد العدّاد */
-  paintInfo();
-  if(left<=0)lockApp('انتهت صلاحية المفتاح. لا يمكن استخدامه مرة أخرى.');
-}
-async function resync(){
-  if(!code)return;
-  try{apply(await redeem(code,hw,'',true));}
-  catch(e){if(!e.net&&code)lockApp(e.message);}   /* انقطاع الشبكة لا يطرد المستخدم */
-}
-document.addEventListener('submit',async e=>{
-  if(!e.target||e.target.id!=='loginForm')return;
-  e.preventDefault();e.stopImmediatePropagation();if(busy)return;
-  const c=String($('#key')?.value||'').replace(/-/g,'').toUpperCase();
-  if(c.length<15){setError('أدخل مفتاح الترخيص كاملاً.');return;}
-  const h=hwidRaw();
-  if(!h){setError('المتصفح لا يسمح بحفظ البيانات.');return;}
-  busyState(true);setError('');
-  try{
-    const d=await redeem(c,h,'');
-    code=c;hw=h;stop();apply(d);
-    openApp();fillInfo();
-    heartbeat=setInterval(tick,1000);
-    syncT=setInterval(resync,60000);
-  }catch(err){setError(err.message||'فشل التحقق من المفتاح.');}
-  finally{busyState(false);}
-},true);
-document.addEventListener('click',e=>{if(e.target.closest('#logout')){stop();code='';left=0;clearLinks();}},true);
-})();
-</script>
-<script>
-/* ---------- Maintenance: يُدار من لوحة dev عبر /api/maint ---------- */
-(function () {
-  var DEFAULT_MSG = "نقوم بأعمال الصيانة. كل شيء متوقف مؤقتاً حتى نعود.";
-  var bar = document.getElementById("mbar"), msg = document.getElementById("mmsg"), shell = document.getElementById("shell");
-  function apply(st) {
-    var on = !!(st && st.on);
-    window.xvxMaintOn = on;
-    msg.textContent = (st && st.msg) || DEFAULT_MSG;
-    bar.hidden = !on;
-    document.body.classList.toggle("maint", on);
-    document.body.style.paddingTop = on ? bar.offsetHeight + "px" : "";
-    try { shell.inert = on; } catch (e) {}
-    if (on && document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  }
-  function pull() {
-    fetch("/api/maint", { cache: "no-store" })
-      .then(function (r) { return r.json(); })
-      .then(apply)
-      .catch(function () {});  /* عند فشل الشبكة نُبقي آخر حالة معروفة */
-  }
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) pull(); });
-  window.addEventListener("resize", function () { if (!bar.hidden) document.body.style.paddingTop = bar.offsetHeight + "px"; });
-  pull(); setInterval(pull, 30000);
-})();
-</script>
-<script>
-(function(){
-  function isField(e){var t=e.target;return t&&t.tagName&&/^(INPUT|TEXTAREA)$/.test(t.tagName);}
-  ["contextmenu","dragstart","copy","cut","selectstart"].forEach(function(ev){
-    document.addEventListener(ev,function(e){ if(isField(e)&&(ev==="selectstart"||ev==="copy"||ev==="cut")) return; e.preventDefault(); },true);
-  });
-  document.addEventListener("keydown",function(e){
-    var k=(e.key||"").toLowerCase();
-    if(e.key==="F12"||((e.ctrlKey||e.metaKey)&&["c","x","u","s","a","p"].indexOf(k)>-1&&!isField(e))||((e.ctrlKey||e.metaKey)&&e.shiftKey&&["i","j","c"].indexOf(k)>-1)){e.preventDefault();}
-  },true);
-  document.querySelectorAll("img").forEach(function(i){i.setAttribute("draggable","false");});
-})();
-</script>
-<script>
-/* ---------- AIMBOT slider  ---------- */
-(function(){
-  var $=function(s){return document.querySelector(s);};
-  var card=$('#abCard'); if(!card) return;
-  /* [value, name, sliderY, figureY] */
-  var ST=[[100,'Head',0,22],[90,'Neck',36,52],[73,'Shoulder',55,66],[50,'Upper Chest',78,90],[30,'Lower Chest',108,115],[0,'Pelvis',138,140]];
-  var PAD=10,H=138,val=100,shown=100,raf=0;
-  var names=$('#abNames'),track=$('#abTrack'),thumb=$('#abThumb'),fill=$('#abFill'),chart=$('.ab-chart',card);
-  var pct=$('#abPct'),zone=$('#abZone'),warn=$('#abWarn'),aim=$('#abAim'),cut=$('#abCutRect');
-  var rows=ST.map(function(s){
-    var b=document.createElement('button');b.type='button';b.className='ab-row';b.style.top=(PAD+s[2])+'px';b.dataset.v=s[0];
-    b.innerHTML='<span class="p">'+s[0]+'%</span><span class="nm">'+s[1]+'</span><span class="tk"></span>';
-    b.addEventListener('click',function(){val=s[0];render();});
-    names.appendChild(b);return b;
-  });
-  function nearest(v){var best=ST[0],d=1e9;ST.forEach(function(s){var k=Math.abs(s[0]-v);if(k<d){d=k;best=s;}});return best;}
-  function tween(to){
-    cancelAnimationFrame(raf);var from=shown,t0=performance.now(),dur=380;
-    (function step(t){
-      var k=Math.min(1,(t-t0)/dur);k=1-Math.pow(1-k,3);
-      shown=from+(to-from)*k;pct.textContent=Math.round(shown)+'%';
-      if(k<1)raf=requestAnimationFrame(step);
-    })(t0);
-  }
-  var last=null;
-  function render(){
-    var z=nearest(val),y=z[2],fy=z[3];
-    window.CR7_AIMKEY={100:'aim_head',90:'aim_neck',73:'aim_shoulder',50:'aim_upperchest',30:'aim_lowerchest',0:'aim_pelvis'}[z[0]];window.CR7_AIMZONE=z[1];
-    thumb.style.top=(PAD+y-8)+'px';
-    fill.style.top=(PAD+y)+'px';fill.style.height=(H-y)+'px';
-    zone.textContent=z[1];
-    rows.forEach(function(r){r.classList.toggle('on',+r.dataset.v===z[0]);});
-    warn.classList.toggle('show',z[0]===100);
-    aim.style.transform='translateY('+fy+'px)';
-    cut.style.transform='translateY('+Math.min(160,fy+34)+'px)';
-    if(last!==z[0])tween(z[0]);last=z[0];
-  }
-  function idxNow(){for(var i=0;i<ST.length;i++)if(ST[i][0]===nearest(val)[0])return i;return 0;}
-  function go(i){i=Math.max(0,Math.min(ST.length-1,i));if(ST[i][0]!==val){val=ST[i][0];render();}}
-  var drag=false,off=0,lastStep=0;
-  function relY(e){return e.clientY-track.getBoundingClientRect().top-PAD;}
-  function step(d){var n=performance.now();if(n-lastStep<110)return;lastStep=n;go(idxNow()+d);}
-  track.addEventListener('pointerdown',function(e){
-    var y=relY(e),i=idxNow(),ty=ST[i][2];
-    drag=true;chart.classList.add('drag');
-    try{track.setPointerCapture(e.pointerId);}catch(_){}
-    if(Math.abs(y-ty)>16){lastStep=0;step(y<ty?-1:1);}   /* tapped the rail: exactly one step */
-    off=y-ST[idxNow()][2];                                  /* from here the drag is relative to the handle, so no jump/double step */
-  });
-  track.addEventListener('pointermove',function(e){
-    if(!drag)return;
-    var ty=relY(e)-off,i=idxNow();
-    /* big dead-zone + max one step per move + short cooldown: never skips a preset */
-    if(i<ST.length-1&&ty>ST[i][2]+0.75*(ST[i+1][2]-ST[i][2]))step(1);
-    else if(i>0&&ty<ST[i][2]-0.75*(ST[i][2]-ST[i-1][2]))step(-1);
-  });
-  ['pointerup','pointercancel'].forEach(function(n){track.addEventListener(n,function(){drag=false;chart.classList.remove('drag');});});
-  /* first paint without animation */
-  chart.classList.add('drag');render();pct.textContent='100%';
-  requestAnimationFrame(function(){requestAnimationFrame(function(){chart.classList.remove('drag');});});
-})();
-</script>
-   <div class="toast" id="toast"></div>
 
-<script>
-(() => {
-  // 1. إعدادات اللغة والواجهة
-  const shell = document.getElementById('shell');
-  const langBtn = document.getElementById('lang');
-  let isAr = false;
-
-  const dict = {
-    en: { access: "ACCESS REQUIRED", locked: "LOCKED", licenseKey: "LICENSE KEY", auth: "AUTHENTICATE", note: "A valid license unlocks the engine. Keys are bound to one device.", control: "CONTROL", modules: "MODULES", system: "SYSTEM" },
-    ar: { access: "مطلوب تصريح الدخول", locked: "مقفل", licenseKey: "مفتاح الترخيص", auth: "تسجيل الدخول", note: "المفتاح الصالح يفتح النظام. الأكواد مرتبطة بجهاز واحد فقط.", control: "التحكم", modules: "الوحدات", system: "النظام" }
-  };
-
-  langBtn?.addEventListener('click', () => {
-    isAr = !isAr;
-    shell.classList.toggle('ar', isAr);
-    shell.dir = isAr ? 'rtl' : 'ltr';
-    langBtn.textContent = isAr ? 'AR' : 'EN';
-    document.querySelectorAll('[data-i]').forEach(el => {
-      const k = el.getAttribute('data-i');
-      if (dict[isAr ? 'ar' : 'en'][k]) el.textContent = dict[isAr ? 'ar' : 'en'][k];
-    });
+/* --- Cyber Particle Canvas --- */
+(function initParticles() {
+  const canvas = document.getElementById('cyberParticles');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w = canvas.width = window.innerWidth;
+  let h = canvas.height = window.innerHeight;
+  const count = Math.min(36, Math.floor((w * h) / 14000));
+  const particles = Array.from({ length: count }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    vx: (Math.random() - 0.5) * 0.45,
+    vy: (Math.random() - 0.5) * 0.45,
+    r: Math.random() * 1.8 + 0.8
+  }));
+  window.addEventListener('resize', () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
   });
-
-  // 2. التنقل بين التبويبات (Tabs)
-  document.querySelectorAll('.tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', 'false'));
-      document.querySelectorAll('.panel').forEach(p => p.hidden = true);
-      tab.setAttribute('aria-selected', 'true');
-      const target = document.getElementById(tab.getAttribute('aria-controls'));
-      if (target) target.hidden = false;
-    });
-  });
-
-  // 3. مطابقة وضع الصيانة مع admin.html
-  async function checkMaintenance() {
-    try {
-      const res = await fetch('/api/admin/settings');
-      const data = await res.json();
-      if (data.success && data.siteSettings) {
-        const mbar = document.getElementById('mbar');
-        const mmsg = document.getElementById('mmsg');
-        if (data.siteSettings.maintenance) {
-          mmsg.textContent = data.siteSettings.message || 'الموقع تحت الصيانة حالياً.';
-          mbar.hidden = false;
-          document.body.classList.add('maint');
-        } else {
-          mbar.hidden = true;
-          document.body.classList.remove('maint');
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(66, 165, 245, 0.55)';
+      ctx.fill();
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+        if (dist < 105) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = `rgba(30, 136, 229, ${(1 - dist / 105) * 0.22})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
         }
       }
-    } catch (e) {
-      console.error('Maintenance check error:', e);
     }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* --- Auto-Format CR7-XXXX-XXXX-XXXX Input --- */
+const keyInputEl = document.getElementById('accessKey');
+keyInputEl.addEventListener('input', function () {
+  const raw = keyInputEl.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 15);
+  keyInputEl.value = raw.length > 3 ? raw.slice(0, 3) + '-' + raw.slice(3).replace(/(.{4})(?=.)/g, '$1-') : raw;
+});
+keyInputEl.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter') login();
+});
+
+/* --- Preset Chips Selection --- */
+document.querySelectorAll('.preset-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    playSfx('click');
+    document.querySelectorAll('.preset-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    selectedLinkKey = chip.dataset.link;
+    document.getElementById('selectedModeTag').textContent = chip.dataset.label;
+  });
+});
+
+/* --- Maintenance Check (/api/maint) --- */
+async function checkMaintenance() {
+  const pingEl = document.getElementById('livePingText');
+  const t0 = performance.now();
+  try {
+    const res = await fetch('/api/maint', { cache: 'no-store' });
+    const data = await res.json();
+    const ms = Math.max(1, Math.round(performance.now() - t0));
+    if (pingEl) pingEl.textContent = `ONLINE • ${ms} ms`;
+
+    isMaintActive = !!(data && data.on);
+    const maintScreen = document.getElementById('maintenanceScreen');
+    const appBox = document.getElementById('appMainBox');
+    if (isMaintActive) {
+      document.getElementById('maintCustomMsg').textContent = data.msg || 'نقوم بأعمال الصيانة. كل شيء متوقف مؤقتاً حتى نعود.';
+      maintScreen.classList.remove('hidden');
+      appBox.classList.add('hidden');
+    } else {
+      maintScreen.classList.add('hidden');
+      appBox.classList.remove('hidden');
+    }
+  } catch (e) {
+    if (pingEl) pingEl.textContent = 'ONLINE';
+  }
+}
+
+/* --- Redeem / Verify Key with CR7 Server (/api/redeem) --- */
+async function callRedeemAPI(rawCode, hwid) {
+  const res = await fetch('/api/redeem', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code: rawCode, hwid: hwid }),
+    cache: 'no-store'
+  });
+  const data = await res.json();
+  if (!data.ok) {
+    throw new Error(data.error || 'مفتاح الترخيص غير صحيح أو منتهي.');
+  }
+  return data;
+}
+
+async function login(savedCode = null) {
+  if (isLoggingIn) return;
+  const rawInput = savedCode || document.getElementById('accessKey').value.trim();
+  const cleanCode = rawInput.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+
+  if (!cleanCode || cleanCode.length < 15) {
+    if (!savedCode) showError(translations[currentLang].errEmpty);
+    return;
   }
 
-  // فحص الصيانة عند الفتح وكل 10 ثوانٍ
-  checkMaintenance();
-  setInterval(checkMaintenance, 10000);
+  const formattedDisplay = cleanCode.slice(0, 3) + '-' + cleanCode.slice(3).replace(/(.{4})(?=.)/g, '$1-');
+  const hwid = getDeviceHWID();
 
-  // 4. معرف الجهاز الفريد (لربط الكود بجهاز واحد)
-  let deviceId = localStorage.getItem('cr7_device_id');
-  if (!deviceId) {
-    deviceId = 'DEV-' + Math.random().toString(36).substring(2, 12).toUpperCase();
-    localStorage.setItem('cr7_device_id', deviceId);
-  }
+  isLoggingIn = true;
+  const loginBtn = document.getElementById('loginSubmitBtn');
+  loginBtn.disabled = true;
+  if (!savedCode) showToast(translations[currentLang].checking);
 
-  // 5. تسجيل الدخول ومطابقة الكود المولد من admin.html
-  const loginForm = document.getElementById('loginForm');
-  const keyInput = document.getElementById('key');
-  const authBtn = document.getElementById('authBtn');
-  const spin = document.getElementById('spin');
-  const errEl = document.getElementById('err');
+  try {
+    const data = await callRedeemAPI(cleanCode, hwid);
+    activeSessionKey = formattedDisplay;
+    localStorage.setItem(SESSION_KEY_STORE, cleanCode);
 
-  function unlockApp() {
-    document.getElementById('login').style.display = 'none';
-    const app = document.getElementById('app');
-    app.hidden = false;
-    app.style.display = 'flex';
-  }
+    serverLinks = data.links || {};
+    remainingMs = Math.max(0, Number(data.left) || 0);
+    if (!totalInitialMs || remainingMs > totalInitialMs) {
+      totalInitialMs = remainingMs;
+    }
+    lastTickPerf = performance.now();
 
-  // التحقق التلقائي إذا كان المستخدم مسجلاً مسبقاً
-  const savedKey = localStorage.getItem('cr7_license_key');
-  if (savedKey) {
-    verifyKey(savedKey, true);
-  }
-
-  async function verifyKey(key, silent = false) {
-    if (!silent) {
-      errEl.textContent = '';
-      keyInput.classList.remove('bad');
-      authBtn.disabled = true;
-      spin.hidden = false;
+    if (!savedCode) {
+      playSfx('success');
+      triggerHaptic([35, 40, 35]);
     }
 
+    openDashboard(formattedDisplay, hwid);
+  } catch (err) {
+    localStorage.removeItem(SESSION_KEY_STORE);
+    if (!savedCode) {
+      showError(err.message || translations[currentLang].errConn);
+    }
+  } finally {
+    isLoggingIn = false;
+    loginBtn.disabled = false;
+  }
+}
+
+function openDashboard(formattedKey, hwid) {
+  document.getElementById('displayKey').textContent = formattedKey;
+  document.getElementById('displayKey').classList.add('blurred');
+  document.getElementById('hwidDisplayVal').textContent = formatHWID(hwid);
+
+  document.getElementById('loginView').classList.remove('active');
+  document.getElementById('dashView').classList.add('active');
+
+  startCountdown();
+
+  if (sessionCheckInterval) clearInterval(sessionCheckInterval);
+  sessionCheckInterval = setInterval(async () => {
+    const stored = localStorage.getItem(SESSION_KEY_STORE);
+    if (!stored) return;
     try {
-      const res = await fetch('/api/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key: key.trim(), deviceId })
-      });
-      const data = await res.json();
-
-      if (data.success) {
-        localStorage.setItem('cr7_license_key', key.trim());
-        unlockApp();
-      } else {
-        localStorage.removeItem('cr7_license_key');
-        if (!silent) {
-          keyInput.classList.add('bad');
-          errEl.textContent = data.message || (isAr ? 'الكود غير صالح أو منتهي الصلاحية' : 'Invalid or expired license key');
-        }
-      }
+      const data = await callRedeemAPI(stored, getDeviceHWID());
+      serverLinks = data.links || {};
+      remainingMs = Math.max(0, Number(data.left) || 0);
+      lastTickPerf = performance.now();
     } catch (e) {
-      if (!silent) errEl.textContent = isAr ? 'خطأ في الاتصال بالسيرفر' : 'Server connection error';
-    } finally {
-      if (!silent) {
-        authBtn.disabled = false;
-        spin.hidden = true;
-      }
+      logout();
+      showError(e.message);
     }
-  }
+  }, 60000);
+}
 
-  loginForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const val = keyInput.value.trim();
-    if (!val) {
-      keyInput.classList.add('bad');
-      errEl.textContent = isAr ? 'الرجاء إدخال الكود' : 'Please enter a license key';
+function startCountdown() {
+  if (timerInterval) clearInterval(timerInterval);
+  const progressCircle = document.getElementById('progressRingCircle');
+  const warningBanner = document.getElementById('expiryWarningBanner');
+  const statusEl = document.getElementById('subStatusVal');
+
+  function updateTimer() {
+    const now = performance.now();
+    const dt = now - lastTickPerf;
+    lastTickPerf = now;
+    if (!isMaintActive) {
+      remainingMs -= dt;
+    }
+
+    if (remainingMs <= 0) {
+      document.getElementById('mainTimerDisplay').innerHTML = '<span>00</span><span class="timer-unit">EXPIRED</span>';
+      if (progressCircle) progressCircle.style.strokeDashoffset = RING_CIRCUMFERENCE;
+      clearInterval(timerInterval);
+      setTimeout(() => logout(), 2000);
       return;
     }
-    verifyKey(val);
-  });
-})();
-</script>
 
-<script>
-(function(){
-  var chk = document.getElementById('humanCheck');
-  var box = document.getElementById('verifyBox');
-  var err = document.getElementById('err');
-  if (chk && box) {
-    chk.addEventListener('change', function(){
-      box.classList.toggle('checked', chk.checked);
-      if (chk.checked && err) err.textContent = '';
-    });
-  }
-  document.addEventListener('submit', function(e){
-    if (!e.target || e.target.id !== 'loginForm') return;
-    if (chk && !chk.checked) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      var isAr = document.getElementById('shell')?.dir === 'rtl';
-      if (err) err.textContent = isAr ? 'يرجى تحديد علامة التحقق أسفل خانة الكود أولاً.' : 'Please check the verification box first.';
-      box.style.borderColor = '#0088ff';
+    const isExpiringSoon = remainingMs <= 24 * 60 * 60 * 1000;
+    if (isExpiringSoon) {
+      warningBanner.classList.add('show');
+      statusEl.textContent = translations[currentLang].statusExpiring;
+      statusEl.className = 'val val-warning';
+    } else {
+      warningBanner.classList.remove('show');
+      statusEl.textContent = translations[currentLang].statusActive;
+      statusEl.className = 'val val-active';
     }
-  }, true);
-})();
-</script>
 
+    const ratio = totalInitialMs > 0 ? Math.min(1, Math.max(0, remainingMs / totalInitialMs)) : 1;
+    if (progressCircle) {
+      progressCircle.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - ratio);
+      progressCircle.style.stroke = isExpiringSoon ? 'var(--warning)' : 'var(--blue-lite)';
+    }
+
+    const totalSec = Math.floor(remainingMs / 1000);
+    const days = Math.floor(totalSec / 86400);
+    const hours = Math.floor((totalSec % 86400) / 3600);
+    const minutes = Math.floor((totalSec % 3600) / 60);
+    const seconds = totalSec % 60;
+
+    if (days > 0) {
+      document.getElementById('mainTimerDisplay').innerHTML =
+        `<span>${days}</span><span class="timer-unit">D</span> <span>${String(hours).padStart(2, '0')}</span><span class="timer-unit">H</span> <span>${String(minutes).padStart(2, '0')}</span><span class="timer-unit">M</span>`;
+    } else {
+      document.getElementById('mainTimerDisplay').innerHTML =
+        `<span>${String(seconds).padStart(2, '0')}</span><span class="timer-unit">S</span> <span>${String(minutes).padStart(2, '0')}</span><span class="timer-unit">M</span> <span>${String(hours).padStart(2, '0')}</span><span class="timer-unit">H</span>`;
+    }
+  }
+
+  updateTimer();
+  timerInterval = setInterval(updateTimer, 1000);
+}
+
+async function manualRefreshSession() {
+  const stored = localStorage.getItem(SESSION_KEY_STORE);
+  if (!stored) return;
+  playSfx('click');
+  showToast(translations[currentLang].checking);
+  try {
+    const data = await callRedeemAPI(stored, getDeviceHWID());
+    serverLinks = data.links || {};
+    remainingMs = Math.max(0, Number(data.left) || 0);
+    lastTickPerf = performance.now();
+    playSfx('success');
+    triggerHaptic(30);
+    showToast(translations[currentLang].refreshed);
+  } catch (e) {
+    logout();
+    showError(e.message);
+  }
+}
+
+function launchVpnHub() {
+  let url = (serverLinks && serverLinks[selectedLinkKey]) ? serverLinks[selectedLinkKey].trim() : '';
+  if (!url) {
+    playSfx('error');
+    showToast(translations[currentLang].noConfig);
+    return;
+  }
+
+  playSfx('success');
+  triggerHaptic(35);
+  showToast(translations[currentLang].launching);
+
+  if (/Android/i.test(navigator.userAgent) && url.startsWith('happ://')) {
+    url = 'intent://' + url.replace(/^happ:\/\//, '') + '#Intent;scheme=happ;package=su.happ.proxyutility;end';
+  }
+
+  setTimeout(() => {
+    const a = document.createElement('a');
+    a.href = url;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }, 500);
+}
+
+function toggleLanguage() {
+  playSfx('click');
+  currentLang = currentLang === 'ar' ? 'en' : 'ar';
+  localStorage.setItem('cr7_lang', currentLang);
+  applyLanguage(currentLang);
+}
+
+function applyLanguage(lang) {
+  document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  document.getElementById('langIndicator').innerText = lang === 'ar' ? 'EN' : 'AR';
+  document.getElementById('langIndicator2').innerText = lang === 'ar' ? 'EN' : 'AR';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[lang][key]) el.innerText = translations[lang][key];
+  });
+}
+
+function showTab(tabName) {
+  playSfx('click');
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (tabName === 'home') {
+    document.getElementById('homePane').classList.add('active');
+    document.getElementById('navHome').classList.add('active');
+  } else if (tabName === 'settings') {
+    document.getElementById('settingsPane').classList.add('active');
+    document.getElementById('navSettings').classList.add('active');
+  }
+}
+
+async function pasteKeyFromClipboard() {
+  try {
+    const text = await navigator.clipboard.readText();
+    if (text) {
+      const raw = text.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 15);
+      document.getElementById('accessKey').value = raw.length > 3 ? raw.slice(0, 3) + '-' + raw.slice(3).replace(/(.{4})(?=.)/g, '$1-') : raw;
+      playSfx('click');
+      triggerHaptic(25);
+      showToast(translations[currentLang].pasted);
+    }
+  } catch (e) {}
+}
+
+function toggleKeyVisibility() {
+  playSfx('click');
+  const input = document.getElementById('accessKey');
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+function toggleDisplayKeyMask() {
+  playSfx('click');
+  document.getElementById('displayKey').classList.toggle('blurred');
+}
+
+function copyKey() {
+  const key = (activeSessionKey || document.getElementById('displayKey').textContent || '').trim();
+  if (key && key !== '-') {
+    navigator.clipboard.writeText(key);
+    playSfx('click');
+    triggerHaptic(30);
+    showToast(translations[currentLang].copied);
+  }
+}
+
+function showError(msg) {
+  playSfx('error');
+  triggerHaptic([60, 40, 60]);
+  const el = document.getElementById('errorMsg');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 5000);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function logout() {
+  if (timerInterval) clearInterval(timerInterval);
+  if (sessionCheckInterval) clearInterval(sessionCheckInterval);
+  localStorage.removeItem(SESSION_KEY_STORE);
+  activeSessionKey = null;
+  serverLinks = {};
+  document.getElementById('dashView').classList.remove('active');
+  document.getElementById('loginView').classList.add('active');
+  document.getElementById('accessKey').value = '';
+}
+
+window.addEventListener('DOMContentLoaded', async () => {
+  applyLanguage(currentLang);
+  updateSoundIcons();
+
+  setTimeout(() => {
+    const splash = document.getElementById('bootSplash');
+    if (splash) splash.classList.add('fade-out');
+  }, 850);
+
+  await checkMaintenance();
+  setInterval(checkMaintenance, 30000);
+
+  const savedCode = localStorage.getItem(SESSION_KEY_STORE);
+  if (savedCode && !isMaintActive) {
+    await login(savedCode);
+  }
+});
+</script>
 </body>
 </html>
-</body></html>

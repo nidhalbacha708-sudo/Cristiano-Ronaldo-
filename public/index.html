@@ -60,7 +60,7 @@ body::before {content: ""; position: absolute; inset: 0;background-image: linear
 .logout-btn{background:rgba(255, 23, 68, 0.15);border-color:rgba(255, 23, 68, 0.4);color:var(--error);}
 
 /* CR7 Logo & Brand */
-.brand{text-align:center;margin-bottom:20px;display:flex;flex-direction:column;align-items:center;}
+.brand{text-align:center;margin-bottom:22px;display:flex;flex-direction:column;align-items:center;}
 .cr7-emblem{width:84px;height:84px;margin-bottom:10px;filter:drop-shadow(0 0 16px rgba(30,136,229,0.65));animation:floatEmblem 4s ease-in-out infinite;}
 @keyframes floatEmblem{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
 .logo-title{font-family:'Orbitron',sans-serif;font-weight:900;line-height:1.1;text-transform:uppercase;}
@@ -78,7 +78,7 @@ body::before {content: ""; position: absolute; inset: 0;background-image: linear
 .btn-primary{width:100%;padding:17px;background:linear-gradient(135deg, var(--blue-dark), var(--blue));border:1px solid var(--blue-lite);color:#fff;font-size:1.05rem;font-weight:900;cursor:pointer;border-radius:14px;box-shadow:var(--neon-glow);text-transform:uppercase;letter-spacing:2px;transition:0.25s;}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(30,136,229,0.9);}
 .btn-primary:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
-.footer-contact{text-align:center;margin-top:20px;font-size:0.78rem;color:var(--muted);font-weight:700;}
+.footer-contact{text-align:center;margin-top:22px;font-size:0.78rem;color:var(--muted);font-weight:700;}
 .footer-contact span.brand-foot{color:var(--blue-lite);font-family:'Orbitron',sans-serif;font-weight:900;letter-spacing:1.5px;}
 
 /* Expiry Banner */
@@ -102,26 +102,19 @@ body::before {content: ""; position: absolute; inset: 0;background-image: linear
 .timer-unit{font-size:0.64rem;color:var(--blue-lite);font-weight:800;}
 .circle-timer-label{font-size:0.63rem;color:var(--muted);font-weight:800;margin-top:3px;letter-spacing:0.5px;}
 
-/* Cards & Grids */
+/* Cards & Grids — المطابقة لتصميم Luxen الأصلي */
 .cyber-card{background:var(--card-bg);border:1px solid var(--border);padding:11px 14px;margin-bottom:9px;border-radius:14px;box-shadow:var(--neon-card-glow);transition:0.25s;backdrop-filter:blur(6px);}
 .cyber-card:hover{border-color:var(--blue-lite);}
 .key-box-content{display:flex;align-items:center;justify-content:space-between;gap:8px;}
 .key-title-sm{font-size:0.71rem;color:var(--muted);font-weight:800;margin-bottom:3px;}
 .key-value-txt{font-family:'Orbitron',sans-serif;font-weight:800;font-size:0.81rem;color:var(--blue-lite);text-shadow:0 0 10px rgba(66,165,245,0.4);transition:filter 0.2s;}
 .key-value-txt.blurred{filter:blur(6px);}
-.info-grid-2{display:grid;grid-template-columns:repeat(2, 1fr);gap:8px;margin-bottom:9px;}
+.info-grid-2{display:grid;grid-template-columns:repeat(2, 1fr);gap:8px;margin-bottom:10px;}
 .info-sub-card{background:var(--card-bg);border:1px solid var(--border);padding:9px 8px;text-align:center;border-radius:12px;box-shadow:var(--neon-card-glow);backdrop-filter:blur(6px);}
 .info-sub-card .lbl{font-size:0.63rem;color:var(--muted);font-weight:800;margin-bottom:3px;}
-.info-sub-card .val{font-size:0.72rem;font-weight:900;color:#FFF;word-break:break-word;font-family:'Orbitron',sans-serif;}
+.info-sub-card .val{font-size:0.74rem;font-weight:900;color:#FFF;word-break:break-word;font-family:'Orbitron',sans-serif;}
 .val-active{color:var(--success)!important;text-shadow:0 0 8px rgba(0,230,118,0.4);}
 .val-warning{color:var(--warning)!important;text-shadow:0 0 8px rgba(255,152,0,0.4);}
-
-/* Preset Selector inside Luxen Design */
-.preset-box{background:var(--card-bg);border:1px solid var(--border);padding:10px 12px;border-radius:14px;margin-bottom:9px;box-shadow:var(--neon-card-glow);}
-.preset-lbl{font-size:0.72rem;color:var(--blue-lite);font-weight:800;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;}
-.preset-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:6px;}
-.preset-chip{background:rgba(30,136,229,0.1);border:1px solid var(--border);color:var(--muted);padding:7px 4px;border-radius:9px;font-size:0.68rem;font-weight:800;font-family:'Orbitron',sans-serif;cursor:pointer;text-align:center;transition:0.2s;}
-.preset-chip.active{background:linear-gradient(135deg, var(--blue-dark), var(--blue));border-color:var(--blue-lite);color:#fff;box-shadow:0 0 12px rgba(30,136,229,0.5);}
 
 .inject-banner-btn{width:100%;background:linear-gradient(135deg, var(--blue-dark), var(--blue));color:#FFF;padding:15px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;border-radius:14px;border:1px solid var(--blue-lite);margin-bottom:9px;box-shadow:var(--neon-glow);transition:0.25s;}
 .inject-banner-btn:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(30,136,229,0.8);}
@@ -267,33 +260,27 @@ body::before {content: ""; position: absolute; inset: 0;background-image: linear
           </div>
         </div>
 
+        <!-- 4 بطاقات مطابقة تماماً لواجهة Luxen الأصلية -->
         <div class="info-grid-2">
           <div class="info-sub-card">
             <div class="lbl" data-i18n="statusLbl">حالة الاشتراك</div>
             <div id="subStatusVal" class="val val-active">ACTIVE</div>
           </div>
           <div class="info-sub-card">
-            <div class="lbl" data-i18n="devicesLbl">معرّف الجهاز</div>
-            <div id="hwidDisplayVal" class="val">-</div>
+            <div class="lbl" data-i18n="devicesLbl">الأجهزة المتصلة</div>
+            <div id="devicesCountVal" class="val">1 / 1</div>
+          </div>
+          <div class="info-sub-card">
+            <div class="lbl" data-i18n="joinLbl">تاريخ الانضمام</div>
+            <div id="activationDate" class="val">-</div>
+          </div>
+          <div class="info-sub-card">
+            <div class="lbl" data-i18n="expiryLbl">تاريخ الانتهاء</div>
+            <div id="expiryDate" class="val">-</div>
           </div>
         </div>
 
-        <!-- اختيار الكونفيج المرتبط بلوحة أدمين CR7 -->
-        <div class="preset-box">
-          <div class="preset-lbl">
-            <span data-i18n="selectModeLbl">اختر وضع الكونفيج (Happ):</span>
-            <span id="selectedModeTag" style="font-family:'Orbitron',sans-serif;font-size:0.68rem;">AIM HEAD 100%</span>
-          </div>
-          <div class="preset-grid" id="presetGrid">
-            <button type="button" class="preset-chip active" data-link="aim_head" data-label="AIM HEAD 100%">HEAD 100%</button>
-            <button type="button" class="preset-chip" data-link="aim_neck" data-label="AIM NECK 90%">NECK 90%</button>
-            <button type="button" class="preset-chip" data-link="aim_shoulder" data-label="SHOULDER 73%">SHOULDER</button>
-            <button type="button" class="preset-chip" data-link="aim_upperchest" data-label="UPPER CHEST">U-CHEST</button>
-            <button type="button" class="preset-chip" data-link="aim_lowerchest" data-label="LOWER CHEST">L-CHEST</button>
-            <button type="button" class="preset-chip" data-link="Neck" data-label="VIP PACK">VIP PACK</button>
-          </div>
-        </div>
-
+        <!-- زر إضافة الاشتراك المباشر بدون أي اختيارات إضافية -->
         <div class="inject-banner-btn" onclick="launchVpnHub()">
           <div>
             <div class="inject-main-txt" data-i18n="subscribeBtn">إضافة الاشتراك</div>
@@ -307,8 +294,8 @@ body::before {content: ""; position: absolute; inset: 0;background-image: linear
         <div class="section-title-group" data-i18n="quickGuideTitle">طريقة التفعيل السريعة</div>
         <div class="guide-card">
           <div class="guide-step"><span class="step-num">1</span><span data-i18n="step1Text">تأكد من تثبيت تطبيق Happ VPN الرسمي على هاتفك.</span></div>
-          <div class="guide-step"><span class="step-num">2</span><span data-i18n="step2Text">اختر وضع الكونفيج واضغط على زر «إضافة الاشتراك».</span></div>
-          <div class="guide-step"><span class="step-num">3</span><span data-i18n="step3Text">سيفتح التطبيق تلقائياً ويتم استيراد الكونفيج مباشرة.</span></div>
+          <div class="guide-step"><span class="step-num">2</span><span data-i18n="step2Text">ارجع إلى الرئيسية واضغط على زر «إضافة الاشتراك».</span></div>
+          <div class="guide-step"><span class="step-num">3</span><span data-i18n="step3Text">سيفتح التطبيق تلقائياً ويتم تفعيل الاتصال مباشرة.</span></div>
         </div>
 
         <div class="section-title-group" data-i18n="appsAndCommunity">التطبيقات والمجتمع</div>
@@ -356,7 +343,6 @@ let currentLang = localStorage.getItem('cr7_lang') || 'ar';
 let soundEnabled = localStorage.getItem('cr7_sfx') !== '0';
 let activeSessionKey = null;
 let serverLinks = {};
-let selectedLinkKey = 'aim_head';
 let totalInitialMs = 0;
 let remainingMs = 0;
 let lastTickPerf = 0;
@@ -379,14 +365,15 @@ const translations = {
     activeKeyTitle: "مفتاح الدخول النشط",
     copyBtn: "نسخ",
     statusLbl: "حالة الاشتراك",
-    devicesLbl: "معرّف الجهاز",
-    selectModeLbl: "اختر وضع الكونفيج (Happ):",
+    devicesLbl: "الأجهزة المتصلة",
+    joinLbl: "تاريخ الانضمام",
+    expiryLbl: "تاريخ الانتهاء",
     subscribeBtn: "إضافة الاشتراك",
     subscribeSub: "ربط مباشر مع تطبيق Happ VPN",
     quickGuideTitle: "طريقة التفعيل السريعة",
     step1Text: "تأكد من تثبيت تطبيق Happ VPN الرسمي على هاتفك.",
-    step2Text: "اختر وضع الكونفيج واضغط على زر «إضافة الاشتراك».",
-    step3Text: "سيفتح التطبيق تلقائياً ويتم استيراد الكونفيج مباشرة.",
+    step2Text: "ارجع إلى الرئيسية واضغط على زر «إضافة الاشتراك».",
+    step3Text: "سيفتح التطبيق تلقائياً ويتم تفعيل الاتصال مباشرة.",
     appsAndCommunity: "التطبيقات والمجتمع",
     downloadHapp: "فتح تطبيق HAPP",
     downloadHappSub: "تشغيل الاشتراك في عميل Happ",
@@ -406,7 +393,7 @@ const translations = {
     pasted: "تم اللصق",
     copied: "تم النسخ",
     launching: "جاري فتح Happ...",
-    noConfig: "رابط هذه الميزة غير مضاف في لوحة الأدمين بعد",
+    noConfig: "رابط الاشتراك غير مضاف في لوحة الأدمين بعد",
     refreshed: "تم تحديث البيانات",
     expirySoonMsg: "تنبيه: اشتراكك ينتهي خلال أقل من 24 ساعة!",
     statusActive: "ACTIVE",
@@ -426,13 +413,14 @@ const translations = {
     activeKeyTitle: "Active Access Key",
     copyBtn: "Copy",
     statusLbl: "Status",
-    devicesLbl: "Device ID",
-    selectModeLbl: "Select Config Preset (Happ):",
+    devicesLbl: "Devices",
+    joinLbl: "Joined",
+    expiryLbl: "Expires",
     subscribeBtn: "Add Subscription",
     subscribeSub: "Direct link with Happ VPN",
     quickGuideTitle: "Quick Activation Guide",
     step1Text: "Install the official Happ VPN app on your phone.",
-    step2Text: "Select a config preset and tap «Add Subscription».",
+    step2Text: "Return to Home and tap «Add Subscription».",
     step3Text: "Happ will open automatically and import your config.",
     appsAndCommunity: "Apps & Community",
     downloadHapp: "Open HAPP Client",
@@ -453,7 +441,7 @@ const translations = {
     pasted: "Pasted",
     copied: "Copied",
     launching: "Launching Happ...",
-    noConfig: "Config link not set in Admin panel yet",
+    noConfig: "Subscription link not set in Admin panel yet",
     refreshed: "Session updated",
     expirySoonMsg: "Alert: Your subscription expires in under 24h!",
     statusActive: "ACTIVE",
@@ -561,10 +549,6 @@ function getDeviceHWID() {
   return v;
 }
 
-function formatHWID(raw) {
-  return raw ? (raw.match(/.{1,4}/g) || [raw]).join('-') : '—';
-}
-
 /* --- Cyber Particle Canvas --- */
 (function initParticles() {
   const canvas = document.getElementById('cyberParticles');
@@ -624,17 +608,6 @@ keyInputEl.addEventListener('keydown', function (e) {
   if (e.key === 'Enter') login();
 });
 
-/* --- Preset Chips Selection --- */
-document.querySelectorAll('.preset-chip').forEach(chip => {
-  chip.addEventListener('click', () => {
-    playSfx('click');
-    document.querySelectorAll('.preset-chip').forEach(c => c.classList.remove('active'));
-    chip.classList.add('active');
-    selectedLinkKey = chip.dataset.link;
-    document.getElementById('selectedModeTag').textContent = chip.dataset.label;
-  });
-});
-
 /* --- Maintenance Check (/api/maint) --- */
 async function checkMaintenance() {
   const pingEl = document.getElementById('livePingText');
@@ -676,6 +649,21 @@ async function callRedeemAPI(rawCode, hwid) {
   return data;
 }
 
+function updateSessionDatesUI(leftMs, cleanCode) {
+  const now = Date.now();
+  const expiryMs = now + leftMs;
+  const joinKey = 'cr7_join_' + cleanCode;
+  let joinedMs = Number(localStorage.getItem(joinKey));
+  if (!joinedMs || joinedMs > now) {
+    joinedMs = now;
+    localStorage.setItem(joinKey, String(joinedMs));
+  }
+  const options = { year: 'numeric', month: 'short', day: 'numeric' };
+  document.getElementById('activationDate').textContent = new Date(joinedMs).toLocaleDateString('en-US', options);
+  document.getElementById('expiryDate').textContent = new Date(expiryMs).toLocaleDateString('en-US', options);
+  document.getElementById('devicesCountVal').textContent = '1 / 1';
+}
+
 async function login(savedCode = null) {
   if (isLoggingIn) return;
   const rawInput = savedCode || document.getElementById('accessKey').value.trim();
@@ -711,7 +699,8 @@ async function login(savedCode = null) {
       triggerHaptic([35, 40, 35]);
     }
 
-    openDashboard(formattedDisplay, hwid);
+    updateSessionDatesUI(remainingMs, cleanCode);
+    openDashboard(formattedDisplay, cleanCode);
   } catch (err) {
     localStorage.removeItem(SESSION_KEY_STORE);
     if (!savedCode) {
@@ -723,10 +712,9 @@ async function login(savedCode = null) {
   }
 }
 
-function openDashboard(formattedKey, hwid) {
+function openDashboard(formattedKey, cleanCode) {
   document.getElementById('displayKey').textContent = formattedKey;
   document.getElementById('displayKey').classList.add('blurred');
-  document.getElementById('hwidDisplayVal').textContent = formatHWID(hwid);
 
   document.getElementById('loginView').classList.remove('active');
   document.getElementById('dashView').classList.add('active');
@@ -742,6 +730,7 @@ function openDashboard(formattedKey, hwid) {
       serverLinks = data.links || {};
       remainingMs = Math.max(0, Number(data.left) || 0);
       lastTickPerf = performance.now();
+      updateSessionDatesUI(remainingMs, stored);
     } catch (e) {
       logout();
       showError(e.message);
@@ -789,18 +778,12 @@ function startCountdown() {
     }
 
     const totalSec = Math.floor(remainingMs / 1000);
-    const days = Math.floor(totalSec / 86400);
-    const hours = Math.floor((totalSec % 86400) / 3600);
+    const hours = Math.floor(totalSec / 3600);
     const minutes = Math.floor((totalSec % 3600) / 60);
     const seconds = totalSec % 60;
 
-    if (days > 0) {
-      document.getElementById('mainTimerDisplay').innerHTML =
-        `<span>${days}</span><span class="timer-unit">D</span> <span>${String(hours).padStart(2, '0')}</span><span class="timer-unit">H</span> <span>${String(minutes).padStart(2, '0')}</span><span class="timer-unit">M</span>`;
-    } else {
-      document.getElementById('mainTimerDisplay').innerHTML =
-        `<span>${String(seconds).padStart(2, '0')}</span><span class="timer-unit">S</span> <span>${String(minutes).padStart(2, '0')}</span><span class="timer-unit">M</span> <span>${String(hours).padStart(2, '0')}</span><span class="timer-unit">H</span>`;
-    }
+    document.getElementById('mainTimerDisplay').innerHTML =
+      `<span>${String(seconds).padStart(2, '0')}</span><span class="timer-unit">S</span> <span>${String(minutes).padStart(2, '0')}</span><span class="timer-unit">M</span> <span>${String(hours).padStart(2, '0')}</span><span class="timer-unit">H</span>`;
   }
 
   updateTimer();
@@ -817,6 +800,7 @@ async function manualRefreshSession() {
     serverLinks = data.links || {};
     remainingMs = Math.max(0, Number(data.left) || 0);
     lastTickPerf = performance.now();
+    updateSessionDatesUI(remainingMs, stored);
     playSfx('success');
     triggerHaptic(30);
     showToast(translations[currentLang].refreshed);
@@ -826,8 +810,18 @@ async function manualRefreshSession() {
   }
 }
 
+function getVaultHappUrl() {
+  if (!serverLinks || typeof serverLinks !== 'object') return '';
+  if (serverLinks.master && serverLinks.master.trim()) return serverLinks.master.trim();
+  const keys = ['aim_head', 'aim_neck', 'aim_shoulder', 'aim_upperchest', 'aim_lowerchest', 'aim_pelvis', 'Neck'];
+  for (const k of keys) {
+    if (serverLinks[k] && serverLinks[k].trim()) return serverLinks[k].trim();
+  }
+  return '';
+}
+
 function launchVpnHub() {
-  let url = (serverLinks && serverLinks[selectedLinkKey]) ? serverLinks[selectedLinkKey].trim() : '';
+  let url = getVaultHappUrl();
   if (!url) {
     playSfx('error');
     showToast(translations[currentLang].noConfig);

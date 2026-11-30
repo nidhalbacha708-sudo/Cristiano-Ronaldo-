@@ -15,6 +15,15 @@ const DB_FILE = path.join(DATA_DIR, 'db.json');
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// السماح بطلبات CORS وتجنب مشاكل حظر المتصفح
+app.use((req, res, next) => {
+    res.header("Access-Control-Allow-Origin", "*");
+    res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept, x-admin-pass");
+    res.header("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    if (req.method === 'OPTIONS') return res.sendStatus(200);
+    next();
+});
+
 function loadDB() {
     try {
         if (fs.existsSync(DB_FILE)) {
@@ -70,6 +79,11 @@ function requireAdmin(req, res, next) {
     next();
 }
 
+// منع أخطاء 404 لملفات Next.js القديمة إن وجدت في القالب حتى لا يتوقف السكربت
+app.get('/_next/*', (req, res) => {
+    res.type('application/javascript').send('// Next.js chunk bypassed');
+});
+
 app.use(express.static(__dirname));
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -90,30 +104,30 @@ app.get('/api/maint', (req, res) => {
     });
 });
 
-// 2. مسار التحقق من المفتاح وربط الجهاز
-app.post('/api/redeem', (req, res) => {
+// 2. مسار التحقق من المفتاح وربط الجهاز (يدعم /api/redeem و /api/login و /api/verify)
+app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
 
     if (db.maint.on) {
         return res.json({
             ok: false,
+            success: false,
             error: db.maint.msg || "الموقع تحت الصيانة حالياً."
         });
     }
 
-    const rawCode = String(req.body.code || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-    const hwid = String(req.body.hwid || '').trim();
+    const inputCode = req.body.code || req.body.key || req.body.license || '';
+    const rawCode = String(inputCode).replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+    // توليد معرف افتراضي للجهاز إذا لم يرسله المتصفح
+    const hwid = String(req.body.hwid || req.headers['user-agent'] || 'WEB-CLIENT').trim();
 
     if (!rawCode || rawCode.length < 15) {
-        return res.json({ ok: false, error: "أدخل مفتاح الترخيص كاملاً (15 خانة)." });
-    }
-    if (!hwid) {
-        return res.json({ ok: false, error: "تعذّر التعرف على معرّف الجهاز." });
+        return res.json({ ok: false, success: false, error: "أدخل مفتاح الترخيص كاملاً (15 خانة)." });
     }
 
     const record = db.keys[rawCode];
     if (!record) {
-        return res.json({ ok: false, error: "مفتاح الترخيص غير صحيح أو غير موجود." });
+        return res.json({ ok: false, success: false, error: "مفتاح الترخيص غير صحيح أو غير موجود." });
     }
 
     const now = Date.now();
@@ -124,10 +138,10 @@ app.post('/api/redeem', (req, res) => {
         saveDB(db);
     } else {
         if (record.hwid && record.hwid !== hwid) {
-            return res.json({ ok: false, error: "هذا المفتاح مرتبط بجهاز آخر ولا يمكن نقله." });
+            return res.json({ ok: false, success: false, error: "هذا المفتاح مرتبط بجهاز آخر ولا يمكن نقله." });
         }
         if (now >= record.expiresAt) {
-            return res.json({ ok: false, error: "انتهت صلاحية المفتاح. لا يمكن استخدامه مرة أخرى." });
+            return res.json({ ok: false, success: false, error: "انتهت صلاحية المفتاح. لا يمكن استخدامه مرة أخرى." });
         }
     }
 
@@ -135,6 +149,7 @@ app.post('/api/redeem', (req, res) => {
 
     return res.json({
         ok: true,
+        success: true,
         left: left,
         links: db.links
     });

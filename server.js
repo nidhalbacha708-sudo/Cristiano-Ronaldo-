@@ -84,14 +84,51 @@ app.get('/_next/*', (req, res) => {
     res.type('application/javascript').send('// Next.js chunk bypassed');
 });
 
-app.use(express.static(__dirname));
+// تقديم الملفات الثابتة من مجلد public أولاً ثم المجلد الرئيسي
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(__dirname));
+
+// مسار ذكي لالتقاط طلبات اللوغو أو الأصول والبحث عنها في مجلد public تلقائياً مهما كان اسم الملف
+app.get(['/assets/image_0_67715.webp', '/logo.webp', '/logo.png', '/logo.jpg', '/logo.jpeg', '/logo.svg'], (req, res, next) => {
+    const publicDir = path.join(__dirname, 'public');
+    const candidates = [
+        path.basename(req.path),
+        'logo.webp', 'logo.png', 'logo.jpg', 'logo.jpeg', 'logo.svg',
+        'image_0_67715.webp'
+    ];
+    for (const file of candidates) {
+        const fullPath = path.join(publicDir, file);
+        if (fs.existsSync(fullPath)) {
+            return res.sendFile(fullPath);
+        }
+        const subAssetPath = path.join(publicDir, 'assets', file);
+        if (fs.existsSync(subAssetPath)) {
+            return res.sendFile(subAssetPath);
+        }
+    }
+    // في حال وضعت اللوغو بأي اسم آخر داخل public، يلتقط أول صورة تلقائياً
+    try {
+        if (fs.existsSync(publicDir)) {
+            const img = fs.readdirSync(publicDir).find(f => /\.(webp|png|jpe?g|svg)$/i.test(f));
+            if (img) return res.sendFile(path.join(publicDir, img));
+        }
+    } catch (e) {}
+    next();
+});
 
 app.get('/', (req, res) => {
+    const publicIndex = path.join(__dirname, 'public', 'index.html');
+    if (fs.existsSync(publicIndex)) {
+        return res.sendFile(publicIndex);
+    }
     res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 app.get('/admin', (req, res) => {
+    const publicAdmin = path.join(__dirname, 'public', 'admin.html');
+    if (fs.existsSync(publicAdmin)) {
+        return res.sendFile(publicAdmin);
+    }
     res.sendFile(path.join(__dirname, 'admin.html'));
 });
 
@@ -151,6 +188,7 @@ app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
         ok: true,
         success: true,
         left: left,
+        total: record.durationMs,
         links: db.links
     });
 });
@@ -238,6 +276,11 @@ app.post('/api/admin/restore', requireAdmin, (req, res) => {
     res.json({ success: true });
 });
 
-app.listen(PORT, () => {
-    console.log(`CR7 Server running on port ${PORT} | DB: ${DB_FILE}`);
+const server = app.listen(PORT, '0.0.0.0', () => {
+    console.log(`CR7 Server running on http://0.0.0.0:${PORT} | DB: ${DB_FILE}`);
+});
+
+// إغلاق نظيف عند استلام إشارة إيقاف من Railway لمنع أخطاء SIGTERM
+process.on('SIGTERM', () => {
+    server.close(() => process.exit(0));
 });

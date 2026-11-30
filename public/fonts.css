@@ -1,0 +1,43 @@
+/* =========================================================
+   CR7 RONALDO - Custom Fonts & Typography System
+   Includes: Cairo, Reem Kufi, Russo One, Chakra Petch, JetBrains Mono
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@400;500;700&family=Reem+Kufi:wght@600;700&family=Russo+One&display=swap');
+
+:root {
+  --font-ar-body: 'Cairo', sans-serif;
+  --font-ar-display: 'Reem Kufi', 'Cairo', sans-serif;
+  --font-en-display: 'Russo One', 'Chakra Petch', sans-serif;
+  --font-en-tech: 'Chakra Petch', sans-serif;
+  --font-code: 'JetBrains Mono', monospace;
+}
+
+/* الخط الأساسي للنصوص العربية والواجهة */
+body {
+  font-family: var(--font-ar-body);
+}
+
+/* العناوين العربية البارزة والشعارات */
+.font-ar-title, h1, h2 {
+  font-family: var(--font-ar-display);
+  letter-spacing: 0.3px;
+}
+
+/* العناوين الإنجليزية الرياضية والفخمة (مثل CR7 RONALDO) */
+.font-brand, .brand-title {
+  font-family: var(--font-en-display);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* الأرقام، العدادات، والأزرار التقنية */
+.font-tech, .timer, .badge {
+  font-family: var(--font-en-tech);
+}
+
+/* أكواد التفعيل ومفاتيح الترخيص (Keys) */
+.font-mono, input[name="code"], .license-key, code {
+  font-family: var(--font-code);
+  letter-spacing: 1px;
+}

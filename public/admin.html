@@ -402,23 +402,6 @@
             margin-bottom: 12px;
             line-height: 1.5;
         }
-        .vault-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 12px;
-            padding-top: 10px;
-            border-top: 1px solid var(--line);
-        }
-        .v-tag {
-            font-family: var(--font-mono);
-            font-size: 10px;
-            padding: 3px 7px;
-            border-radius: 4px;
-            background: rgba(0, 136, 255, 0.12);
-            color: var(--accent-bright);
-            border: 1px solid rgba(0, 136, 255, 0.28);
-        }
 
         /* Maintenance Status */
         .maint-banner {
@@ -633,7 +616,7 @@
         </button>
         <button class="nav-btn" data-tab="links" onclick="switchTab('links')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            <span>الخزانة</span>
+            <span>الرابط</span>
         </button>
         <button class="nav-btn" data-tab="sys" onclick="switchTab('sys')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -692,38 +675,29 @@
         </div>
     </div>
 
-    <!-- ==================== تبويب 3: خزانة الاشتراك الموحدة ==================== -->
+    <!-- ==================== تبويب 3: رابط الاشتراك المباشر ==================== -->
     <div class="tab-pane" id="pane-links">
         <div class="card">
             <div class="card-head">
                 <h2 class="card-title">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    <span>خزانة رابط الاشتراك الموحد</span>
+                    <span>رابط الاشتراك المباشر (VPN)</span>
                 </h2>
             </div>
 
             <div class="vault-box">
                 <div class="vault-head">
-                    <span>رابط الاشتراك الشامل (Master Link)</span>
-                    <span class="badge-vault">ALL-IN-ONE VAULT</span>
+                    <span>رابط الاشتراك (Subscription Link)</span>
+                    <span class="badge-vault">DIRECT LINK</span>
                 </div>
                 <div class="vault-desc">
-                    ضع رابط الاشتراك هنا مرة واحدة فقط، وسيتم توزيعه وتفعيله تلقائياً على جميع الاختصاصات في الواجهة دون الحاجة لإدخاله 7 مرات.
+                    ضع رابط الاشتراك هنا فقط، وسيقوم السيرفر بإرساله مباشرة إلى ملف الواجهة (index.html) ليتحكم به ويشغّله تلقائياً عند تفعيل أي ميزة.
                 </div>
-                <input type="text" class="mono" id="master_vault_link" placeholder="happ://crypt/...">
-                <div class="vault-tags">
-                    <span class="v-tag">Head 100%</span>
-                    <span class="v-tag">Neck 90%</span>
-                    <span class="v-tag">Shoulder 73%</span>
-                    <span class="v-tag">Upper Chest 50%</span>
-                    <span class="v-tag">Lower Chest 30%</span>
-                    <span class="v-tag">Pelvis 0%</span>
-                    <span class="v-tag">VIP Pack</span>
-                </div>
+                <input type="text" class="mono" id="master_vault_link" placeholder="happ://crypt5/...">
             </div>
 
-            <button class="btn btn-primary" onclick="saveLinks()">
-                <span>حفظ وتحديث الخزانة</span>
+            <button class="btn btn-primary" onclick="saveLink()">
+                <span>حفظ وتحديث الرابط</span>
             </button>
         </div>
     </div>
@@ -774,7 +748,6 @@
     let adminPass = sessionStorage.getItem('cr7_admin_pass') || '';
     let isMaintenanceActive = false;
     let allKeysCache = [];
-    const LINK_KEYS = ['aim_head', 'aim_neck', 'aim_shoulder', 'aim_upperchest', 'aim_lowerchest', 'aim_pelvis', 'Neck'];
 
     let toastTimer;
     function showToast(msg) {
@@ -848,11 +821,10 @@
             }
             updateMaintenanceUI();
 
-            if (data.links) {
-                const firstVal = data.links.master || LINK_KEYS.map(k => data.links[k]).find(v => v && v.trim()) || '';
-                const masterInput = document.getElementById('master_vault_link');
-                if (masterInput) masterInput.value = firstVal;
-            }
+            const savedLink = data.link || (data.links && (data.links.master || Object.values(data.links).find(v => typeof v === 'string' && v.trim()))) || '';
+            const masterInput = document.getElementById('master_vault_link');
+            if (masterInput) masterInput.value = savedLink;
+
             allKeysCache = data.keys || [];
             updateStats(allKeysCache);
             renderKeys(allKeysCache);
@@ -904,20 +876,16 @@
         if (txt.startsWith('CR7-')) copyText(txt);
     }
 
-    async function saveLinks() {
-        const singleUrl = document.getElementById('master_vault_link').value.trim();
-        const links = { master: singleUrl };
-        LINK_KEYS.forEach(k => {
-            links[k] = singleUrl;
-        });
+    async function saveLink() {
+        const url = document.getElementById('master_vault_link').value.trim();
         const res = await fetch('/api/admin/links', {
             method: 'POST',
             headers: apiHeaders(),
-            body: JSON.stringify({ links })
+            body: JSON.stringify({ link: url })
         });
         const data = await res.json();
         if (data.success) {
-            showToast('تم حفظ الرابط الموحد في الخزانة بنجاح');
+            showToast('تم حفظ الرابط بنجاح');
         }
     }
 

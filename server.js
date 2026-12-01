@@ -5,17 +5,17 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// كلمة مرور لوحة الإدارة (غيّرها كما تشاء أو أضف ADMIN_PASS في إعدادات Railway)
+// كلمة مرور لوحة الإدارة
 const ADMIN_PASSWORD = process.env.ADMIN_PASS || "CR7ADMIN2026";
 
-// مسار حفظ البيانات: يدعم قرص التخزين الدائم في Railway (/data) أو المجلد الحالي
+// مسار حفظ البيانات
 const DATA_DIR = process.env.DATA_DIR || (fs.existsSync('/data') ? '/data' : __dirname);
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// السماح بطلبات CORS وتجنب مشاكل حظر المتصفح
+// السماح بطلبات CORS
 app.use((req, res, next) => {
     res.header("Access-Control-Allow-Origin", "*");
     res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept, x-admin-pass");
@@ -25,36 +25,35 @@ app.use((req, res, next) => {
 });
 
 function loadDB() {
+    let data = null;
     try {
         if (fs.existsSync(DB_FILE)) {
-            return JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
+            data = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
         }
     } catch (e) {
         console.error('DB Load Error:', e);
     }
-    return {
-        keys: {
-            "CR7ADMINDEMOKEY": {
-                code: "CR7-ADMIN-DEMO-KEY",
-                durationMs: 7 * 24 * 3600 * 1000,
-                expiresAt: null,
-                hwid: null
-            }
-        },
-        maint: {
-            on: false,
-            msg: "نقوم بأعمال الصيانة. كل شيء متوقف مؤقتاً حتى نعود."
-        },
-        links: {
-            aim_head: "",
-            aim_neck: "",
-            aim_shoulder: "",
-            aim_upperchest: "",
-            aim_lowerchest: "",
-            aim_pelvis: "",
-            Neck: ""
-        }
-    };
+    if (!data || typeof data !== 'object') {
+        data = {
+            keys: {
+                "CR7ADMINDEMOKEY": {
+                    code: "CR7-ADMIN-DEMO-KEY",
+                    durationMs: 7 * 24 * 3600 * 1000,
+                    expiresAt: null,
+                    hwid: null
+                }
+            },
+            maint: {
+                on: false,
+                msg: "نقوم بأعمال الصيانة. كل شيء متوقف مؤقتاً حتى نعود."
+            },
+            link: ""
+        };
+    }
+    if (typeof data.link !== 'string') {
+        data.link = (data.links && (data.links.master || Object.values(data.links).find(v => typeof v === 'string' && v.trim()))) || "";
+    }
+    return data;
 }
 
 function saveDB(data) {
@@ -70,7 +69,7 @@ function saveDB(data) {
 
 let db = loadDB();
 
-// بوابة التحقق من كلمة مرور الإدارة لجميع مسارات /api/admin
+// بوابة التحقق من كلمة مرور الإدارة
 function requireAdmin(req, res, next) {
     const pass = req.headers['x-admin-pass'] || req.body.adminPass;
     if (pass !== ADMIN_PASSWORD) {
@@ -79,16 +78,13 @@ function requireAdmin(req, res, next) {
     next();
 }
 
-// منع أخطاء 404 لملفات Next.js القديمة إن وجدت في القالب حتى لا يتوقف السكربت
 app.get('/_next/*', (req, res) => {
     res.type('application/javascript').send('// Next.js chunk bypassed');
 });
 
-// تقديم الملفات الثابتة من مجلد public أولاً ثم المجلد الرئيسي
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(__dirname));
 
-// مسار ذكي لالتقاط طلبات اللوغو أو الأصول والبحث عنها في مجلد public تلقائياً مهما كان اسم الملف
 app.get(['/assets/image_0_67715.webp', '/logo.webp', '/logo.png', '/logo.jpg', '/logo.jpeg', '/logo.svg'], (req, res, next) => {
     const publicDir = path.join(__dirname, 'public');
     const candidates = [
@@ -98,15 +94,10 @@ app.get(['/assets/image_0_67715.webp', '/logo.webp', '/logo.png', '/logo.jpg', '
     ];
     for (const file of candidates) {
         const fullPath = path.join(publicDir, file);
-        if (fs.existsSync(fullPath)) {
-            return res.sendFile(fullPath);
-        }
+        if (fs.existsSync(fullPath)) return res.sendFile(fullPath);
         const subAssetPath = path.join(publicDir, 'assets', file);
-        if (fs.existsSync(subAssetPath)) {
-            return res.sendFile(subAssetPath);
-        }
+        if (fs.existsSync(subAssetPath)) return res.sendFile(subAssetPath);
     }
-    // في حال وضعت اللوغو بأي اسم آخر داخل public، يلتقط أول صورة تلقائياً
     try {
         if (fs.existsSync(publicDir)) {
             const img = fs.readdirSync(publicDir).find(f => /\.(webp|png|jpe?g|svg)$/i.test(f));
@@ -118,17 +109,13 @@ app.get(['/assets/image_0_67715.webp', '/logo.webp', '/logo.png', '/logo.jpg', '
 
 app.get('/', (req, res) => {
     const publicIndex = path.join(__dirname, 'public', 'index.html');
-    if (fs.existsSync(publicIndex)) {
-        return res.sendFile(publicIndex);
-    }
+    if (fs.existsSync(publicIndex)) return res.sendFile(publicIndex);
     res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 app.get('/admin', (req, res) => {
     const publicAdmin = path.join(__dirname, 'public', 'admin.html');
-    if (fs.existsSync(publicAdmin)) {
-        return res.sendFile(publicAdmin);
-    }
+    if (fs.existsSync(publicAdmin)) return res.sendFile(publicAdmin);
     res.sendFile(path.join(__dirname, 'admin.html'));
 });
 
@@ -141,7 +128,7 @@ app.get('/api/maint', (req, res) => {
     });
 });
 
-// 2. مسار التحقق من المفتاح وربط الجهاز (يدعم /api/redeem و /api/login و /api/verify)
+// 2. مسار التحقق من المفتاح وربط الجهاز وإرسال الرابط المباشر إلى index.html
 app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
 
@@ -155,16 +142,15 @@ app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
 
     const inputCode = req.body.code || req.body.key || req.body.license || '';
     const rawCode = String(inputCode).replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-    // توليد معرف افتراضي للجهاز إذا لم يرسله المتصفح
     const hwid = String(req.body.hwid || req.headers['user-agent'] || 'WEB-CLIENT').trim();
 
-    if (!rawCode || rawCode.length < 15) {
-        return res.json({ ok: false, success: false, error: "أدخل مفتاح الترخيص كاملاً (15 خانة)." });
+    if (!rawCode || rawCode.length < 13) {
+        return res.json({ ok: false, success: false, error: "أدخل مفتاح الدخول كاملاً." });
     }
 
     const record = db.keys[rawCode];
     if (!record) {
-        return res.json({ ok: false, success: false, error: "مفتاح الترخيص غير صحيح أو غير موجود." });
+        return res.json({ ok: false, success: false, error: "مفتاح الدخول غير صحيح أو غير موجود." });
     }
 
     const now = Date.now();
@@ -183,22 +169,25 @@ app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
     }
 
     const left = Math.max(0, record.expiresAt - now);
+    const activeLink = (db.link || '').trim();
 
     return res.json({
         ok: true,
         success: true,
         left: left,
         total: record.durationMs,
-        links: db.links
+        link: activeLink,
+        links: new Proxy({}, { get: () => activeLink })
     });
 });
 
-// 3. مسارات لوحة الإدارة (محمية بكلمة المرور)
+// 3. مسارات لوحة الإدارة
 app.get('/api/admin/settings', requireAdmin, (req, res) => {
     res.json({
         success: true,
         maint: db.maint,
-        links: db.links,
+        link: db.link,
+        links: { master: db.link },
         keys: Object.values(db.keys),
         storagePath: DB_FILE
     });
@@ -210,7 +199,7 @@ app.post('/api/admin/generate', requireAdmin, (req, res) => {
     const part = () => Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
 
     const formattedKey = `CR7-${part()}-${part()}-${part()}`;
-    const rawCode = formattedKey.replace(/-/g, '');
+    const rawCode = formattedKey.replace(/-/g, '').toUpperCase();
     const durationMs = Math.round(hours * 3600 * 1000);
 
     db.keys[rawCode] = {
@@ -234,14 +223,15 @@ app.post('/api/admin/maintenance', requireAdmin, (req, res) => {
 });
 
 app.post('/api/admin/links', requireAdmin, (req, res) => {
-    const incoming = req.body.links || {};
-    Object.keys(db.links).forEach(k => {
-        if (typeof incoming[k] === 'string') {
-            db.links[k] = incoming[k].trim();
-        }
-    });
+    let url = '';
+    if (typeof req.body.link === 'string') {
+        url = req.body.link.trim();
+    } else if (req.body.links && typeof req.body.links === 'object') {
+        url = String(req.body.links.master || Object.values(req.body.links).find(v => typeof v === 'string' && v.trim()) || '').trim();
+    }
+    db.link = url;
     saveDB(db);
-    res.json({ success: true, links: db.links });
+    res.json({ success: true, link: db.link });
 });
 
 app.post('/api/admin/key-action', requireAdmin, (req, res) => {
@@ -261,17 +251,19 @@ app.post('/api/admin/key-action', requireAdmin, (req, res) => {
     res.json({ success: true });
 });
 
-// تصدير واستيراد نسخة احتياطية كاملة (Backup / Restore)
 app.get('/api/admin/backup', requireAdmin, (req, res) => {
     res.json({ success: true, backup: db });
 });
 
 app.post('/api/admin/restore', requireAdmin, (req, res) => {
     const incoming = req.body.backup;
-    if (!incoming || typeof incoming !== 'object' || !incoming.keys || !incoming.links) {
+    if (!incoming || typeof incoming !== 'object' || !incoming.keys) {
         return res.json({ success: false, error: "ملف النسخة الاحتياطية غير صالح!" });
     }
     db = incoming;
+    if (typeof db.link !== 'string') {
+        db.link = (db.links && (db.links.master || Object.values(db.links).find(v => typeof v === 'string' && v.trim()))) || "";
+    }
     saveDB(db);
     res.json({ success: true });
 });
@@ -280,7 +272,6 @@ const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`CR7 Server running on http://0.0.0.0:${PORT} | DB: ${DB_FILE}`);
 });
 
-// إغلاق نظيف عند استلام إشارة إيقاف من Railway لمنع أخطاء SIGTERM
 process.on('SIGTERM', () => {
     server.close(() => process.exit(0));
 });

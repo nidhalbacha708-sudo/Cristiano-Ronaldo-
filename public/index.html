@@ -39,7 +39,7 @@ body.ready #login>#loginForm{animation-delay:.12s}
     <meta name="claude:viewport-fit-sides" content="cover">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="assets/style_0_137701.comc" rel="stylesheet" media="print">
+    <link rel="stylesheet" href="/style.css">
     <style>
 /* Layout: one narrow mobile column (login -> tabbed console), centered on wide screens.
    Look: near-black with a red undertone, mono type, crimson accent taken from the tiger art. */
@@ -108,7 +108,7 @@ button { cursor: pointer; }
 @keyframes shake { 25% { transform: translateX(-4px) } 75% { transform: translateX(4px) } }
 
 .btn {
-  width: 100%; height: 52px; margin-top: 14px; background: linear-gradient(180deg, #0c0c0c, #10040a);
+  width: 100%; height: 52px; margin-top: 14px; background: linear-gradient(180deg, #0c0c0c, #080808);
   border: 1px solid var(--accent); border-radius: 3px; color: var(--fg);
   font-weight: 700; font-size: 12px; letter-spacing: .38em; text-transform: uppercase;
   display: flex; align-items: center; justify-content: center; gap: 12px;
@@ -175,8 +175,8 @@ button, a, .tab { touch-action: manipulation; }
 #app .btn { height: 58px; font-size: 13px; }
 #app .panel { padding-block: 18px 28px; }
 #p-modules { gap: 14px; }
-#p-modules .card { padding: 16px 16px; gap: 14px; border-radius: 8px; background: linear-gradient(180deg, #120709, #0b0507); transition: background .2s; }
-#p-modules .card:not(.off) { background: linear-gradient(180deg, #181818, #140508); }
+#p-modules .card { padding: 16px 16px; gap: 14px; border-radius: 8px; background: linear-gradient(180deg, #0f0f0f, #070707); transition: background .2s; }
+#p-modules .card:not(.off) { background: linear-gradient(180deg, #181818, #121212); }
 #p-modules .title { font-size: 16px; font-weight: 700; letter-spacing: .1em; gap: 12px; color: var(--fg); }
 #p-modules .title svg { width: 38px; height: 38px; padding: 9px; color: var(--accent); border: 1px solid rgba(255,255,255,0.41); border-radius: 10px; background: rgba(255,255,255,0.08); box-shadow: 0 0 14px rgba(255,255,255,0.19); }
 #p-modules .switch { width: 52px; height: 30px; border-radius: 15px; }
@@ -266,7 +266,7 @@ body.maint .shell{pointer-events:none;opacity:.35;filter:grayscale(.7);user-sele
 .ab-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ab-tab{position:relative;height:46px;border:0;padding:0;background:#343434;color:var(--muted);font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-family:var(--font-mono);
   clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
-.ab-tab::before{content:"";position:absolute;inset:2px;background:#0c0507;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.ab-tab::before{content:"";position:absolute;inset:2px;background:#080808;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
 .ab-tab span{position:relative}
 .ab-tab[aria-pressed="true"]{background:var(--accent);color:#fff}
 .ab-read{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
@@ -375,7 +375,7 @@ body{background:#050505!important;background-image:radial-gradient(ellipse 80% 4
 #intro{position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .7s ease,visibility .7s}
 #intro.out{opacity:0;visibility:hidden;pointer-events:none}
 #intro video{width:min(100vw,560px);height:auto;display:block;background:#000}
-#intro img{display:none;width:min(62vw,300px);height:auto;--p:0%;-webkit-mask-image:linear-gradient(to top,#000 calc(var(--p) - 22%),transparent var(--p));mask-image:linear-gradient(to top,#000 calc(var(--p) - 22%),transparent var(--p))}
+#intro img{display:block;width:min(62vw,300px);height:auto;--p:0%;-webkit-mask-image:linear-gradient(to top,#000 calc(var(--p) - 22%),transparent var(--p));mask-image:linear-gradient(to top,#000 calc(var(--p) - 22%),transparent var(--p))}
 #intro.fb video{display:none}#intro.fb img{display:block}
 #intro .tap{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom,0px));font:11px var(--font-mono);letter-spacing:.3em;color:#4a4a4a}
 </style>
@@ -663,76 +663,108 @@ html,body,body *{touch-action:pan-y}
 .shell.ar .ab-lock{direction:rtl}
 .shell:not(.ar) .ab-warn{direction:ltr}
 </style>
-    <script nonce="EngnCyVAn0szYKJwfTHepA==">window.__INTRO_URL='/intro.mp4';</script>
+    <style id="suuu-intro-css">
+#intro{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity .55s ease,visibility .55s}
+#intro.out{opacity:0;visibility:hidden;pointer-events:none}
+#intro .suuu-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%}
+#intro .suuu-ring{position:absolute;width:240px;height:240px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 0 35px rgba(255,255,255,.55),inset 0 0 25px rgba(255,255,255,.35);opacity:0;transform:scale(.2);pointer-events:none}
+#intro.boom .suuu-ring{animation:suuuRing 1.1s cubic-bezier(.16,1,.3,1) forwards}
+#intro .suuu-ring.r2{animation-delay:.16s;border-color:rgba(255,255,255,.45)}
+@keyframes suuuRing{
+  0%{opacity:.95;transform:scale(.25)}
+  100%{opacity:0;transform:scale(2.8)}
+}
+#intro .suuu-flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:3}
+#intro.boom .suuu-flash{animation:suuuFlash .45s ease-out forwards}
+@keyframes suuuFlash{0%{opacity:.45}100%{opacity:0}}
+#intro .suuu-player{
+  display:block!important;
+  width:min(66vw,290px)!important;
+  height:auto!important;
+  position:relative;z-index:2;
+  filter:drop-shadow(0 0 18px rgba(255,255,255,.65)) drop-shadow(0 0 42px rgba(255,255,255,.28));
+  animation:suuuDance 2.5s cubic-bezier(.22,1,.36,1) forwards;
+  will-change:transform,filter,opacity;
+}
+@keyframes suuuDance{
+  0%{opacity:0;transform:translateY(65px) scale(.55) rotate(-6deg)}
+  18%{opacity:1;transform:translateY(-10px) scale(.92) rotate(5deg)}
+  34%{transform:translateY(-78px) scale(1.16) rotate(-18deg)}
+  48%{transform:translateY(-86px) scale(1.22) rotate(12deg)}
+  62%{transform:translateY(4px) scale(1.08) rotate(0deg);filter:drop-shadow(0 0 28px #fff) drop-shadow(0 0 60px rgba(255,255,255,.75))}
+  76%{transform:translateY(-14px) scale(1.12) rotate(-2deg)}
+  88%{transform:translateY(0) scale(1.06) rotate(2deg)}
+  100%{opacity:1;transform:translateY(0) scale(1) rotate(0deg);filter:drop-shadow(0 0 20px rgba(255,255,255,.55))}
+}
+#intro .suuu-word{
+  position:relative;z-index:2;margin-top:14px;
+  font-family:"Russo One",Impact,"Arial Black",sans-serif;
+  font-size:clamp(34px,9vw,54px);letter-spacing:.28em;padding-inline-start:.28em;
+  color:#fff;text-shadow:0 0 22px rgba(255,255,255,.85),0 0 48px rgba(255,255,255,.4);
+  opacity:0;transform:scale(.6) translateY(14px);
+}
+#intro.boom .suuu-word{animation:suuuText 1.1s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes suuuText{
+  0%{opacity:0;transform:scale(.55) translateY(16px);letter-spacing:.12em}
+  30%{opacity:1;transform:scale(1.12) translateY(0);letter-spacing:.32em}
+  100%{opacity:1;transform:scale(1) translateY(0);letter-spacing:.26em}
+}
+#intro .tap{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);white-space:nowrap;font:11px var(--font-mono);letter-spacing:.3em;color:#6e6e6e;z-index:4}
+
+/* Login screen: continuous subtle Siuuu / glow pulse on logo.webp */
+#login .logo-wrap .logo{
+  animation:cr7LoginPulse 2.8s ease-in-out infinite alternate!important;
+}
+#login.glow-active .logo-wrap .logo,
+#login:has(input:focus) .logo-wrap .logo{
+  filter:drop-shadow(0 0 20px #ffffff) drop-shadow(0 0 42px rgba(255,255,255,.65))!important;
+  transform:scale(1.05);
+}
+@keyframes cr7LoginPulse{
+  0%{transform:translateY(0) rotate(0deg);filter:drop-shadow(0 0 10px rgba(255,255,255,.28))}
+  50%{transform:translateY(-8px) rotate(-1.5deg);filter:drop-shadow(0 0 18px rgba(255,255,255,.48))}
+  100%{transform:translateY(0) rotate(1.5deg);filter:drop-shadow(0 0 14px rgba(255,255,255,.38))}
+}
+</style>
     <div id="intro" aria-hidden="true">
-      <img id="introImg" src="assets/image_0_67715.webp" alt="" style="display:none"><span class="tap">TAP TO SKIP</span>
+      <div class="suuu-stage">
+        <div class="suuu-flash"></div>
+        <div class="suuu-ring"></div>
+        <div class="suuu-ring r2"></div>
+        <img id="introImg" class="suuu-player" src="logo.webp" alt="CR7 SUUU">
+        <div class="suuu-word">SIUUU</div>
+      </div>
+      <span class="tap">TAP TO SKIP</span>
     </div>
     <script nonce="EngnCyVAn0szYKJwfTHepA==">
 (function(){
-  var intro=document.getElementById('intro'),img=document.getElementById('introImg'),closed=false,raf=0;
-  function close(){if(closed)return;closed=true;cancelAnimationFrame(raf);document.body.classList.add('ready');intro.classList.add('out');setTimeout(function(){intro.style.display='none';setTimeout(function(){intro.remove();},2500);},450);}
-  intro.addEventListener('click',close);
-  setTimeout(close,25000);
-  /* ===== intro: the tiger's own strokes fly in one by one (fast), each hit shakes the screen -> merge -> violent explosion -> login ===== */
-  function run(){
-    var dpr=Math.min(window.devicePixelRatio||1,2),W=Math.round(innerWidth*dpr),H=Math.round(innerHeight*dpr),i;
-    var cv=document.createElement('canvas');cv.className='fx';cv.width=W;cv.height=H;intro.insertBefore(cv,intro.firstChild);
-    var c=cv.getContext('2d',{alpha:false});c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
-    /* the original video, full quality. Frame shown size 708x804, tiger box x165-556, y236-657 */
-    var VW=708,VH=804,BX=360.5,BY=446.5,BW=391,BH=421;
-    var tw=Math.min(W*.6,H*.36*BW/BH),k=tw/BW,cx=W/2,cy=H/2-H*.08,ox=cx-BX*k,oy=cy-BY*k;
-    var RATE=1.25;                                   /* a little faster */
-    var vid=document.createElement('video'),failed=false,wt0=0;
-    try{
-      vid.src=window.__INTRO_URL||'/intro.mp4';
-    }catch(e){failed=true;}
-    vid.muted=true;vid.defaultMuted=true;vid.playsInline=true;vid.preload='auto';vid.defaultPlaybackRate=RATE;vid.playbackRate=RATE;
-    vid.setAttribute('muted','');vid.setAttribute('playsinline','');vid.setAttribute('webkit-playsinline','');
-    vid.style.cssText='position:absolute!important;left:-9999px!important;top:0!important;width:4px!important;height:4px!important;opacity:.01!important;pointer-events:none!important;transform:none!important';
-    intro.appendChild(vid);
-    vid.addEventListener('playing',function(){vid.playbackRate=RATE;});
-    vid.addEventListener('error',function(){failed=true;});
-    var pr=vid.play&&vid.play();if(pr&&pr.catch)pr.catch(function(){failed=true;});
-    function ss(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);}
-    function frame(now){
-      if(closed)return;
-      if(!wt0)wt0=now;
-      c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.fillStyle='#000';c.fillRect(0,0,W,H);
-      var ready=!failed&&vid.readyState>=2&&vid.currentTime>0;
-      if(ready){
-        var ct=vid.currentTime;
-        /* effects: slow push-in while it draws, a pulse + flash when the face completes, a shake when it breaks apart */
-        var z=1+.05*ss(0,3.4,ct)+.03*Math.exp(-Math.max(0,ct-3.4)*7)*(ct>3.4?1:0)-.04*ss(5.0,5.8,ct);
-        var amp=0;if(ct>5.0)amp=7*dpr*Math.exp(-(ct-5.0)*4);if(ct>3.4)amp=Math.max(amp,4*dpr*Math.exp(-(ct-3.4)*9));
-        c.save();c.translate(cx+(Math.random()-.5)*amp*2,cy+(Math.random()-.5)*amp*2);c.scale(z,z);c.translate(-cx,-cy);
-        c.drawImage(vid,0,0,vid.videoWidth,vid.videoHeight,ox,oy,VW*k,VH*k);
-        c.restore();
-        if(ct>3.4&&ct<3.75){c.globalAlpha=.22*(1-(ct-3.4)/.35);c.fillStyle='#fff';c.fillRect(0,0,W,H);c.globalAlpha=1;}
-        if(vid.ended||ct>=6.9){close();return;}
-      }else if((failed&&now-wt0>300)||(!failed&&now-wt0>4000)){close();return;}
-      raf=requestAnimationFrame(frame);
-    }
-    raf=requestAnimationFrame(frame);
-  }
-  function start(){
+  var intro=document.getElementById('intro'),closed=false;
+  function close(){
     if(closed)return;
-    if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){setTimeout(close,300);return;}
-    try{run();}catch(e){close();}
+    closed=true;
+    document.body.classList.add('ready');
+    intro.classList.add('out');
+    setTimeout(function(){intro.style.display='none';try{intro.remove();}catch(e){}},550);
   }
-  if(img.complete&&img.naturalWidth)start();else{img.addEventListener('load',start);img.addEventListener('error',close);}
-  /* login language button + paste (wired after the DOM exists) */
+  intro.addEventListener('click',close);
+  setTimeout(function(){if(!closed)intro.classList.add('boom');},1450);
+  setTimeout(close,3100);
   function wire(){
-  var L=document.getElementById('loginLang'),LT=document.getElementById('loginLangTxt'),app=document.getElementById('lang');
-  if(L&&app){
-    LT.textContent=app.textContent.trim()==='EN'?'عربي':'English';
-    L.addEventListener('click',function(){app.click();});
-    new MutationObserver(function(){LT.textContent=app.textContent.trim()==='EN'?'عربي':'English';}).observe(app,{childList:true,characterData:true,subtree:true});
-  }
-  var pb=document.getElementById('pasteBtn'),key=document.getElementById('key');
-  if(pb&&key)pb.addEventListener('click',function(){
-    var done=function(t){key.value=String(t||'');key.dispatchEvent(new Event('input',{bubbles:true}));key.focus();};
-    if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(done).catch(function(){key.focus();});else key.focus();
-  });
+    var L=document.getElementById('loginLang'),LT=document.getElementById('loginLangTxt'),app=document.getElementById('lang');
+    if(L&&app){
+      LT.textContent=app.textContent.trim()==='EN'?'عربي':'English';
+      L.addEventListener('click',function(){app.click();});
+      new MutationObserver(function(){LT.textContent=app.textContent.trim()==='EN'?'عربي':'English';}).observe(app,{childList:true,characterData:true,subtree:true});
+    }
+    var pb=document.getElementById('pasteBtn'),key=document.getElementById('key'),lg=document.getElementById('login');
+    if(pb&&key)pb.addEventListener('click',function(){
+      var done=function(t){key.value=String(t||'');key.dispatchEvent(new Event('input',{bubbles:true}));key.focus();};
+      if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(done).catch(function(){key.focus();});else key.focus();
+    });
+    if(key&&lg){
+      key.addEventListener('focus',function(){lg.classList.add('glow-active');});
+      key.addEventListener('blur',function(){lg.classList.remove('glow-active');});
+    }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();
 })();
@@ -751,7 +783,7 @@ html,body,body *{touch-action:pan-y}
         </div>
         <div class="hero lg-hero">
           <div class="logo-wrap">
-            <img class="logo" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-dup="1" alt="RONALDO tiger emblem" width="720" height="724">
+            <img class="logo" src="logo.webp" alt="RONALDO tiger emblem" width="720" height="724">
           </div>
           <div class="vlogo" role="img" aria-label="RONALDO">
             <i></i>
@@ -790,7 +822,7 @@ html,body,body *{touch-action:pan-y}
       <section id="app" hidden style="flex:1; display:none; flex-direction:column;">
         <header class="topbar">
           <div class="brand">
-            <img class="logo" data-dup="1" alt="RONALDO" width="40" height="40">
+            <img class="logo" src="logo.webp" alt="RONALDO" width="40" height="40">
             <div class="vlogo sm" role="img" aria-label="RONALDO">
               <svg viewBox="-4 -4 396 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
                 <defs>
@@ -1443,76 +1475,24 @@ html.kb #login .field-label{display:none!important}
 </style>
     <style id="vanta-v3">
 /* ===== RONALDO v3: new background + less glow + cracked logo + bigger key prefix ===== */
-html{background:#050203!important}
-body{background:#050203 url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 1400%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cdefs%3E%3CradialGradient id=%22h%22 cx=%2250%25%22 cy=%2220%25%22 r=%2260%25%22%3E%3Cstop offset=%220%22 stop-color=%22%234a060b%22 stop-opacity=%22.9%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%231a0409%22 stop-opacity=%22.4%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22b%22 cx=%2250%25%22 cy=%22105%25%22 r=%2265%25%22%3E%3Cstop offset=%220%22 stop-color=%22%235a070a%22 stop-opacity=%22.75%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22l%22 cx=%22-5%25%22 cy=%2255%25%22 r=%2245%25%22%3E%3Cstop offset=%220%22 stop-color=%22%233d0509%22 stop-opacity=%22.5%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22r%22 cx=%22105%25%22 cy=%2245%25%22 r=%2245%25%22%3E%3Cstop offset=%220%22 stop-color=%22%233d0509%22 stop-opacity=%22.5%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22v%22 cx=%2250%25%22 cy=%2246%25%22 r=%2278%25%22%3E%3Cstop offset=%22.6%22 stop-color=%22%23000%22 stop-opacity=%220%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000%22 stop-opacity=%22.85%22/%3E%3C/radialGradient%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%230b0508%22/%3E%3Cstop offset=%221%22 stop-color=%22%23050203%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22800%22 height=%221400%22 fill=%22url(%23g)%22/%3E%3Crect width=%22800%22 height=%221400%22 fill=%22url(%23h)%22/%3E%3Crect width=%22800%22 height=%221400%22 fill=%22url(%23l)%22/%3E%3Crect width=%22800%22 height=%221400%22 fill=%22url(%23r)%22/%3E%3Crect width=%22800%22 height=%221400%22 fill=%22url(%23b)%22/%3E%3Crect width=%22800%22 height=%221400%22 fill=%22url(%23v)%22/%3E%3C/svg%3E") center top/cover no-repeat fixed!important}
-#login .logo-wrap::before{background:radial-gradient(closest-side,rgba(255,50,50,.10),transparent 70%)!important;opacity:1!important}
-#login .logo-wrap .logo{filter:brightness(.84) drop-shadow(0 0 4px rgba(255,255,255,.06))!important}
+html{background:#000000!important}
+body{background:#020202 url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 1400%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cdefs%3E%3CradialGradient id=%22h%22 cx=%2250%25%22 cy=%2220%25%22 r=%2260%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffffff%22 stop-opacity=%22.15%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%23777777%22 stop-opacity=%22.06%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22b%22 cx=%2250%25%22 cy=%22105%25%22 r=%2265%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffffff%22 stop-opacity=%22.11%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22l%22 cx=%22-5%25%22 cy=%2255%25%22 r=%2245%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23cccccc%22 stop-opacity=%22.08%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22r%22 cx=%22105%25%22 cy=%2245%25%22 r=%2245%25%22%3E%3Cstop offset=%220%22 stop-color=%22%23cccccc%22 stop-opacity=%22.08%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22v%22 cx=%2250%25%22 cy=%2246%25%22 r=%2278%25%22%3E%3Cstop offset=%22.6%22 stop-color=%22%23000%22 stop-opacity=%220%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000%22 stop-opacity=%22.92%22/%3E%3C/radialGradient%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%230b0b0b%22/%3E%3Cstop offset=%221%22 stop-color=%22%23000000%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22800%22 height=%221400%22 fill=%22url(%23g)%22/%3E%3Crect width=%22800%22 height=%221400%22 fill=%22url(%23h)%22/%3E%3Crect width=%22800%22 height=%221400%22 fill=%22url(%23l)%22/%3E%3Crect width=%22800%22 height=%221400%22 fill=%22url(%23r)%22/%3E%3Crect width=%22800%22 height=%221400%22 fill=%22url(%23b)%22/%3E%3Crect width=%22800%22 height=%221400%22 fill=%22url(%23v)%22/%3E%3C/svg%3E") center top/cover no-repeat fixed!important}
+#login .logo-wrap::before{background:radial-gradient(closest-side,rgba(255,255,255,.24),transparent 72%)!important;opacity:1!important}
+#login .logo-wrap .logo{filter:drop-shadow(0 0 12px rgba(255,255,255,.35)) drop-shadow(0 0 28px rgba(255,255,255,.15))!important}
 #login .vlogo svg{filter:drop-shadow(0 0 5px rgba(255,255,255,.08))!important}
 #login #authBtn{box-shadow:0 0 10px rgba(255,255,255,.06)!important}
 .kf .input{font-size:19px!important;letter-spacing:.06em!important;font-family:var(--font-mono),"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2","DejaVu Sans",sans-serif!important}
 .kf .input::placeholder{letter-spacing:.06em}
 </style>
-    <style id="vanta-v5">
-.logo-fx{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:center;visibility:hidden}
-.logo-fx.on{visibility:visible}
-.logo-fx .sq{position:relative;height:100%;aspect-ratio:1440/1448}
-.logo-fx .scan{position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,150,150,.55) 46%,#fff 50%,rgba(255,150,150,.55) 54%,transparent 60%);background-size:300% 100%;background-position:100% 0;animation:logoScan 5s ease-in-out infinite}
-@keyframes logoScan{0%{background-position:100% 0}45%,100%{background-position:0 0}}
-.logo-fx .eye{position:absolute;top:44.2%;width:16%;aspect-ratio:1;border-radius:50%;mix-blend-mode:screen;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0,rgba(255,215,190,.95) 12%,rgba(255,70,45,.75) 32%,rgba(255,30,30,.25) 55%,rgba(255,30,30,0) 72%);animation:eyeFire 1.5s ease-in-out infinite}
-.logo-fx .eye.l{left:33.4%}.logo-fx .eye.r{left:68.2%;animation-delay:-.6s}
-@keyframes eyeFire{0%,100%{opacity:.85;transform:translate(-50%,-50%) scale(.96)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.14)}60%{opacity:.92;transform:translate(-50%,-50%) scale(1.02)}80%{opacity:1;transform:translate(-50%,-50%) scale(1.09)}}
-@media (prefers-reduced-motion:reduce){.logo-fx .scan{display:none}.logo-fx .eye{animation:none;opacity:1}}
-#intro canvas.fx{position:absolute!important;left:0;top:0;width:100%!important;height:100%!important;z-index:1}
-</style>
-    <script nonce="EngnCyVAn0szYKJwfTHepA==">(function(){
-  try{
-    var box=document.querySelector("#login .logo-wrap"),m=document.querySelector('img:not([data-dup])[src$=".webp"]');
-    if(box&&m){
-      var fx=document.createElement("div");fx.className="logo-fx";fx.setAttribute("aria-hidden","true");
-      fx.innerHTML='<div class="sq"><div class="scan"></div><span class="eye l"></span><span class="eye r"></span></div>';
-      box.appendChild(fx);
-      var sc=fx.querySelector(".scan"),u="url("+m.src+")";
-      sc.style.webkitMaskImage=u;sc.style.maskImage=u;
-      sc.style.webkitMaskSize="contain";sc.style.maskSize="contain";
-      sc.style.webkitMaskPosition="center";sc.style.maskPosition="center";
-      sc.style.webkitMaskRepeat="no-repeat";sc.style.maskRepeat="no-repeat";
-      fx.classList.add("on");
-    }
-  }catch(e){}
-})();</script>
+    
+    
     <style id="quality">
 html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision}
 img,svg,canvas{image-rendering:auto;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .logo-fx .scan,.logo-fx .eye{will-change:transform,opacity,background-position}
 .scroller{-webkit-overflow-scrolling:touch}
 </style>
-    <style id="app-logo-red-eyes">
-/* App header: match the red eye glow used on the login emblem */
-#app .brand{position:relative}
-#app .brand>.logo-fx{
-  position:absolute;top:0;bottom:0;inset-inline-start:0;inset-inline-end:auto;width:42px;height:42px;
-  pointer-events:none;display:flex;justify-content:center;visibility:hidden;z-index:2
-}
-#app .brand>.logo-fx.on{visibility:visible}
-#app .brand>.logo-fx .sq{position:relative;height:100%;aspect-ratio:1440/1448}
-#app .brand>.logo-fx .scan{
-  position:absolute;inset:0;
-  background:linear-gradient(105deg,transparent 40%,rgba(255,150,150,.55) 46%,#fff 50%,rgba(255,150,150,.55) 54%,transparent 60%);
-  background-size:300% 100%;background-position:100% 0;animation:logoScan 5s ease-in-out infinite
-}
-#app .brand>.logo-fx .eye{
-  position:absolute;top:44.2%;width:16%;aspect-ratio:1;border-radius:50%;
-  mix-blend-mode:screen;transform:translate(-50%,-50%);
-  background:radial-gradient(circle,#fff 0,rgba(255,215,190,.95) 12%,rgba(255,70,45,.75) 32%,rgba(255,30,30,.25) 55%,rgba(255,30,30,0) 72%);
-  animation:eyeFire 1.5s ease-in-out infinite
-}
-#app .brand>.logo-fx .eye.l{left:33.4%}
-#app .brand>.logo-fx .eye.r{left:68.2%;animation-delay:-.6s}
-@media(prefers-reduced-motion:reduce){
-  #app .brand>.logo-fx .scan{display:none}
-  #app .brand>.logo-fx .eye{animation:none;opacity:1}
-}
-</style>
+    
     <style id="feat-cards">
 /* feature cards: clean layout (chips instead of one long wide-spaced title) */
 #app #p-modules .fcard{padding:16px 16px 14px;gap:12px}
@@ -1526,31 +1506,7 @@ img,svg,canvas{image-rendering:auto;-webkit-backface-visibility:hidden;backface-
 #app #p-modules .fcard .state{font:600 12px var(--font-mono);letter-spacing:.14em}
 .shell.ar #app #p-modules .fcard .state{font:700 13px var(--font-ar);letter-spacing:0}
 </style>
-    <script id="app-logo-red-eyes-init" nonce="EngnCyVAn0szYKJwfTHepA==">
-(function(){
-  try{
-    var brand=document.querySelector("#app .brand");
-    var logo=brand&&brand.querySelector("img.logo");
-    if(!brand||!logo||brand.querySelector(".logo-fx"))return;
-    var fx=document.createElement("div");
-    fx.className="logo-fx";
-    fx.setAttribute("aria-hidden","true");
-    fx.innerHTML='<div class="sq"><div class="scan"></div><span class="eye l"></span><span class="eye r"></span></div>';
-    brand.appendChild(fx);
-    var scan=fx.querySelector(".scan");
-    var source=logo.currentSrc||logo.src;
-    scan.style.webkitMaskImage='url("'+source+'")';
-    scan.style.maskImage='url("'+source+'")';
-    scan.style.webkitMaskSize="contain";
-    scan.style.maskSize="contain";
-    scan.style.webkitMaskPosition="center";
-    scan.style.maskPosition="center";
-    scan.style.webkitMaskRepeat="no-repeat";
-    scan.style.maskRepeat="no-repeat";
-    fx.classList.add("on");
-  }catch(e){}
-})();
-</script>
+    
     <script type="module" src="assets/script_0_11001.jsvc" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="EngnCyVAn0szYKJwfTHepA==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;e3d1d1110d4848089b77f8fc3f804836&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
   </body>
 </html>

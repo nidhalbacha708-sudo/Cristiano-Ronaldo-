@@ -23,6 +23,6 @@ jobs:
         node-version: ${{ matrix.node-version }}
 
     - name: Build
-      run: |npm ci
+      run:  npm ci
         npm install
         npx webpack

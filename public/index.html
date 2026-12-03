@@ -667,93 +667,78 @@ html,body,body *{touch-action:pan-y}
 #intro{
   position:fixed;inset:0;z-index:9999;background:#000;
   display:flex;align-items:center;justify-content:center;
-  overflow:hidden;perspective:900px;
-  transition:opacity .55s cubic-bezier(.22,1,.36,1),visibility .55s;
+  overflow:hidden;
+  transition:opacity .5s ease,visibility .5s;
 }
 #intro.out{opacity:0;visibility:hidden;pointer-events:none}
 #intro .cr7-arena{
   position:relative;width:100%;height:100%;
   display:flex;align-items:center;justify-content:center;
-  transform-style:preserve-3d;
 }
-/* Ground floor shadow under player */
+/* Crisp ground line + shadow */
 #intro .cr7-floor{
-  position:absolute;top:calc(50% + 128px);left:50%;
-  width:180px;height:18px;margin-left:-90px;
+  position:absolute;top:calc(50% + 124px);left:50%;
+  width:170px;height:12px;margin-left:-85px;
   border-radius:50%;
-  background:radial-gradient(closest-side,rgba(255,255,255,.45),rgba(255,255,255,.08) 60%,transparent 100%);
-  filter:blur(4px);
+  background:radial-gradient(closest-side,rgba(255,255,255,.55),transparent 100%);
   animation:cr7Shadow 2.75s cubic-bezier(.22,1,.36,1) forwards;
 }
 @keyframes cr7Shadow{
   0%{transform:scale(.3);opacity:0}
-  16%{transform:scale(1);opacity:.75}
-  26%{transform:scale(1.22);opacity:.95}
-  42%{transform:scale(.38);opacity:.28}
-  54%{transform:scale(.34);opacity:.24}
-  65%{transform:scale(1.45);opacity:1}
-  75%{transform:scale(1.1);opacity:.8}
-  100%{transform:scale(1);opacity:.7}
+  16%{transform:scale(1);opacity:.8}
+  26%{transform:scale(1.2);opacity:1}
+  44%{transform:scale(.35);opacity:.25}
+  63%{transform:scale(1.4);opacity:1}
+  100%{transform:scale(1);opacity:.75}
 }
-/* Shockwave rings on landing */
+/* Crisp shockwave rings on landing */
 #intro .cr7-wave{
-  position:absolute;top:calc(50% + 122px);left:50%;
-  width:120px;height:36px;margin:-18px 0 0 -60px;
+  position:absolute;top:calc(50% + 120px);left:50%;
+  width:110px;height:30px;margin:-15px 0 0 -55px;
   border-radius:50%;
-  border:2px solid rgba(255,255,255,.85);
-  box-shadow:0 0 24px rgba(255,255,255,.65),inset 0 0 12px rgba(255,255,255,.4);
-  opacity:0;transform:scale(.2);pointer-events:none;
+  border:2px solid #ffffff;
+  opacity:0;transform:scale(.25);pointer-events:none;
 }
-#intro.land .cr7-wave{animation:cr7GroundWave .95s cubic-bezier(.16,1,.3,1) forwards}
-#intro.land .cr7-wave.w2{animation-delay:.14s;border-color:rgba(255,255,255,.45)}
+#intro.land .cr7-wave{animation:cr7GroundWave .85s cubic-bezier(.16,1,.3,1) forwards}
+#intro.land .cr7-wave.w2{animation-delay:.12s;border-color:rgba(255,255,255,.55)}
 @keyframes cr7GroundWave{
-  0%{opacity:.95;transform:scale(.25)}
-  100%{opacity:0;transform:scale(3.4)}
+  0%{opacity:1;transform:scale(.25)}
+  100%{opacity:0;transform:scale(3.2)}
 }
-/* Ambient spotlight behind player */
-#intro .cr7-spot{
-  position:absolute;width:320px;height:320px;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(255,255,255,.22),rgba(255,255,255,.05) 55%,transparent 75%);
-  pointer-events:none;
-  animation:cr7Spot 2.75s ease-out forwards;
-}
-@keyframes cr7Spot{
-  0%{opacity:0;transform:scale(.5)}
-  45%{opacity:.85;transform:scale(1.15) translateY(-45px)}
-  65%{opacity:1;transform:scale(1.35) translateY(0)}
-  100%{opacity:.7;transform:scale(1)}
-}
-/* Real athletic Siuuu motion: run-up hop -> crouch -> explosive high jump + 360 aerial turn -> powerful wide-stance landing */
+/* Ultra-sharp player image: 2D GPU transforms only (no 3D rotateY/filter blur) so mobile WebView renders at 100% native resolution */
 #intro .cr7-player{
   display:block!important;
-  width:min(62vw,265px)!important;
+  width:min(62vw,260px)!important;
   height:auto!important;
   position:relative;z-index:2;
   transform-origin:50% 85%;
-  filter:drop-shadow(0 0 16px rgba(255,255,255,.45));
-  animation:cr7SiuuuMove 2.75s cubic-bezier(.22,1,.36,1) forwards;
-  will-change:transform,filter,opacity;
+  image-rendering:-webkit-optimize-contrast;
+  image-rendering:high-quality;
+  animation:cr7SiuuuSharp 2.75s cubic-bezier(.22,1,.36,1) forwards;
 }
-@keyframes cr7SiuuuMove{
-  0%{opacity:0;transform:translate3d(-75px,24px,0) scale(.76) rotate(-7deg)}
-  10%{opacity:1;transform:translate3d(-26px,-10px,0) scale(.9) rotate(4deg)}
-  18%{opacity:1;transform:translate3d(0,0,0) scale(.96) rotate(-3deg)}
-  26%{transform:translate3d(0,22px,0) scaleX(1.08) scaleY(.86) rotate(0deg)}
-  38%{transform:translate3d(0,-82px,0) scaleX(.93) scaleY(1.12) rotateY(155deg) rotateZ(-6deg);filter:drop-shadow(0 0 26px rgba(255,255,255,.8))}
-  48%{transform:translate3d(0,-102px,0) scaleX(.96) scaleY(1.1) rotateY(330deg) rotateZ(5deg);filter:drop-shadow(0 0 34px #ffffff)}
-  55%{transform:translate3d(0,-74px,0) scale(1.04) rotateY(360deg) rotateZ(0deg)}
-  63%{transform:translate3d(0,18px,0) scaleX(1.14) scaleY(.9) rotateY(360deg);filter:drop-shadow(0 0 38px #ffffff) drop-shadow(0 0 70px rgba(255,255,255,.75))}
-  73%{transform:translate3d(0,-8px,0) scale(1.03) rotateY(360deg)}
-  83%{transform:translate3d(0,3px,0) scale(1.01) rotateY(360deg)}
-  100%{opacity:1;transform:translate3d(0,0,0) scale(1) rotateY(360deg);filter:drop-shadow(0 0 18px rgba(255,255,255,.45))}
+@keyframes cr7SiuuuSharp{
+  /* 0-18%: Fast sprint in */
+  0%{opacity:0;transform:translate(-80px,22px) scale(.78) rotate(-6deg)}
+  10%{opacity:1;transform:translate(-26px,-10px) scale(.92) rotate(4deg)}
+  18%{opacity:1;transform:translate(0,0) scale(.98) rotate(-2deg)}
+  /* 26%: Crouch before jump */
+  26%{transform:translate(0,20px) scaleX(1.07) scaleY(.88) rotate(0deg)}
+  /* 38-54%: High Siuuu leap + crisp horizontal flip (scaleX) so pixels stay razor-sharp */
+  38%{transform:translate(0,-84px) scaleX(.15) scaleY(1.1) rotate(-5deg)}
+  46%{transform:translate(0,-104px) scaleX(-1.02) scaleY(1.08) rotate(4deg)}
+  54%{transform:translate(0,-78px) scaleX(.18) scaleY(1.06) rotate(-3deg)}
+  /* 63%: Heavy wide-stance landing */
+  63%{transform:translate(0,18px) scaleX(1.13) scaleY(.9) rotate(0deg)}
+  /* 73-100%: Victory rebound & steady pose */
+  73%{transform:translate(0,-7px) scale(1.02) rotate(0deg)}
+  84%{transform:translate(0,2px) scale(1) rotate(0deg)}
+  100%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg)}
 }
-/* Subtle screen impact shake on landing */
-#intro.land .cr7-arena{animation:cr7ImpactShake .32s ease-out}
+#intro.land .cr7-arena{animation:cr7ImpactShake .28s ease-out}
 @keyframes cr7ImpactShake{
   0%{transform:translateY(0)}
-  25%{transform:translateY(7px)}
-  55%{transform:translateY(-4px)}
-  80%{transform:translateY(2px)}
+  25%{transform:translateY(6px)}
+  60%{transform:translateY(-3px)}
   100%{transform:translateY(0)}
 }
 #intro .tap{
@@ -762,28 +747,27 @@ html,body,body *{touch-action:pan-y}
   font:11px var(--font-mono);letter-spacing:.3em;color:#666;z-index:4;
 }
 
-/* Login screen: continuous smooth athletic hover + glow on logo.webp */
+/* Login logo: sharp float without blurry drop-shadow layers */
 #login .logo-wrap .logo{
   animation:cr7LoginFloat 3.2s ease-in-out infinite!important;
   transform-origin:50% 85%;
+  image-rendering:-webkit-optimize-contrast;
 }
 #login.glow-active .logo-wrap .logo,
 #login:has(input:focus) .logo-wrap .logo{
-  filter:drop-shadow(0 0 22px #ffffff) drop-shadow(0 0 46px rgba(255,255,255,.65))!important;
-  transform:scale(1.05);
+  transform:scale(1.04);
 }
 @keyframes cr7LoginFloat{
-  0%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 12px rgba(255,255,255,.3))}
-  50%{transform:translateY(-9px) scale(1.025);filter:drop-shadow(0 0 20px rgba(255,255,255,.52))}
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
 }
 </style>
     <div id="intro" aria-hidden="true">
       <div class="cr7-arena">
-        <div class="cr7-spot"></div>
         <div class="cr7-floor"></div>
         <div class="cr7-wave"></div>
         <div class="cr7-wave w2"></div>
-        <img id="introImg" class="cr7-player" src="logo.webp" alt="CR7">
+        <img id="introImg" class="cr7-player" src="logo.webp" alt="CR7" decoding="sync">
       </div>
       <span class="tap">TAP TO SKIP</span>
     </div>
@@ -795,7 +779,7 @@ html,body,body *{touch-action:pan-y}
     closed=true;
     document.body.classList.add('ready');
     intro.classList.add('out');
-    setTimeout(function(){intro.style.display='none';try{intro.remove();}catch(e){}},550);
+    setTimeout(function(){intro.style.display='none';try{intro.remove();}catch(e){}},500);
   }
   intro.addEventListener('click',close);
   setTimeout(function(){if(!closed)intro.classList.add('land');},1720);

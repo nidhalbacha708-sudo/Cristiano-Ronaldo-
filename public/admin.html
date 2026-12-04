@@ -675,29 +675,98 @@
         </div>
     </div>
 
-    <!-- ==================== تبويب 3: رابط الاشتراك المباشر ==================== -->
+    <!-- ==================== تبويب 3: منشئ JSON والسيرفر ==================== -->
     <div class="tab-pane" id="pane-links">
         <div class="card">
             <div class="card-head">
                 <h2 class="card-title">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    <span>رابط الاشتراك المباشر (VPN)</span>
+                    <span>إعداد السيرفر وتوليد JSON التلقائي</span>
                 </h2>
             </div>
 
             <div class="vault-box">
                 <div class="vault-head">
-                    <span>رابط الاشتراك (Subscription Link)</span>
-                    <span class="badge-vault">DIRECT LINK</span>
+                    <span>معلومات السيرفر الأساسية (Server Info)</span>
+                    <span class="badge-vault">AUTO JSON BUILDER</span>
                 </div>
                 <div class="vault-desc">
-                    ضع رابط الاشتراك هنا فقط، وسيقوم السيرفر بإرساله مباشرة إلى ملف الواجهة (index.html) ليتحكم به ويشغّله تلقائياً عند تفعيل أي ميزة.
+                    أدخل معلومات السيرفر أدناه، وسيقوم النظام تلقائياً بإنشاء إعدادات JSON وقواعد توجيه مستقلة لكل ميزة وربطها بتطبيق Happ.
                 </div>
-                <input type="text" class="mono" id="master_vault_link" placeholder="happ://crypt5/...">
+
+                <div class="row-2">
+                    <div>
+                        <label>البروتوكول:</label>
+                        <select id="srv_protocol" class="mono">
+                            <option value="vless">VLESS</option>
+                            <option value="vmess">VMess</option>
+                            <option value="trojan">Trojan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>نوع الشبكة:</label>
+                        <select id="srv_network" class="mono">
+                            <option value="ws">WebSocket (WS)</option>
+                            <option value="tcp">TCP</option>
+                            <option value="grpc">gRPC</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div>
+                        <label>عنوان السيرفر (Host / IP):</label>
+                        <input type="text" class="mono" id="srv_host" placeholder="example.com">
+                    </div>
+                    <div>
+                        <label>المنفذ (Port):</label>
+                        <input type="text" class="mono" id="srv_port" value="443" placeholder="443">
+                    </div>
+                </div>
+
+                <label>معرّف المستخدم (UUID / Password):</label>
+                <input type="text" class="mono" id="srv_uuid" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+
+                <div class="row-2">
+                    <div>
+                        <label>SNI / Host Header:</label>
+                        <input type="text" class="mono" id="srv_sni" placeholder="sni.example.com">
+                    </div>
+                    <div>
+                        <label>المسار (WS Path):</label>
+                        <input type="text" class="mono" id="srv_path" value="/" placeholder="/">
+                    </div>
+                </div>
+            </div>
+
+            <div class="vault-box">
+                <div class="vault-head">
+                    <span>روابط الميزات الديناميكية (Dynamic Links)</span>
+                    <span class="badge-vault">AUTO LINKS</span>
+                </div>
+                <label>1. أيم بوت + ثلجة مقلوبة (aim_gloo):</label>
+                <input type="text" class="mono" id="link_aim_gloo" placeholder="يتم التوليد تلقائياً">
+
+                <label>2. هيد شوت + ميدكت + ريفايف (hs_medkit_revive):</label>
+                <input type="text" class="mono" id="link_hs_medkit_revive" placeholder="يتم التوليد تلقائياً">
+
+                <label>3. أيم بوت + تسلق الدروب (aim_climb):</label>
+                <input type="text" class="mono" id="link_aim_climb" placeholder="يتم التوليد تلقائياً">
+
+                <label>4. أيم نك + ميدكت + ريفايف (neck_medkit_revive):</label>
+                <input type="text" class="mono" id="link_neck_medkit_revive" placeholder="يتم التوليد تلقائياً">
+            </div>
+
+            <div class="vault-box">
+                <div class="vault-head">
+                    <span>معاينة كود JSON المولّد (Live Preview)</span>
+                    <span class="badge-vault">JSON</span>
+                </div>
+                <textarea id="jsonPreview" class="mono" rows="6" readonly style="font-size: 11px; direction: ltr; text-align: left;"></textarea>
             </div>
 
             <button class="btn btn-primary" onclick="saveLink()">
-                <span>حفظ وتحديث الرابط</span>
+                <span>حفظ السيرفر وتوليد روابط JSON</span>
             </button>
         </div>
     </div>
@@ -821,9 +890,24 @@
             }
             updateMaintenanceUI();
 
-            const savedLink = data.link || (data.links && (data.links.master || Object.values(data.links).find(v => typeof v === 'string' && v.trim()))) || '';
-            const masterInput = document.getElementById('master_vault_link');
-            if (masterInput) masterInput.value = savedLink;
+            if (data.serverConfig) {
+                document.getElementById('srv_protocol').value = data.serverConfig.protocol || 'vless';
+                document.getElementById('srv_network').value = data.serverConfig.network || 'ws';
+                document.getElementById('srv_host').value = data.serverConfig.host || '';
+                document.getElementById('srv_port').value = data.serverConfig.port || '443';
+                document.getElementById('srv_uuid').value = data.serverConfig.uuid || '';
+                document.getElementById('srv_sni').value = data.serverConfig.sni || '';
+                document.getElementById('srv_path').value = data.serverConfig.path || '/';
+            }
+            if (data.links) {
+                document.getElementById('link_aim_gloo').value = data.links.aim_gloo || '';
+                document.getElementById('link_hs_medkit_revive').value = data.links.hs_medkit_revive || '';
+                document.getElementById('link_aim_climb').value = data.links.aim_climb || '';
+                document.getElementById('link_neck_medkit_revive').value = data.links.neck_medkit_revive || '';
+            }
+            if (data.featureJson && data.featureJson.aim_gloo) {
+                document.getElementById('jsonPreview').value = JSON.stringify(data.featureJson.aim_gloo, null, 2);
+            }
 
             allKeysCache = data.keys || [];
             updateStats(allKeysCache);
@@ -877,15 +961,40 @@
     }
 
     async function saveLink() {
-        const url = document.getElementById('master_vault_link').value.trim();
+        const serverConfig = {
+            protocol: document.getElementById('srv_protocol').value,
+            network: document.getElementById('srv_network').value,
+            host: document.getElementById('srv_host').value.trim(),
+            port: document.getElementById('srv_port').value.trim() || '443',
+            uuid: document.getElementById('srv_uuid').value.trim(),
+            sni: document.getElementById('srv_sni').value.trim(),
+            path: document.getElementById('srv_path').value.trim() || '/'
+        };
+
+        const links = {
+            aim_gloo: document.getElementById('link_aim_gloo').value.trim(),
+            hs_medkit_revive: document.getElementById('link_hs_medkit_revive').value.trim(),
+            aim_climb: document.getElementById('link_aim_climb').value.trim(),
+            neck_medkit_revive: document.getElementById('link_neck_medkit_revive').value.trim()
+        };
+
         const res = await fetch('/api/admin/links', {
             method: 'POST',
             headers: apiHeaders(),
-            body: JSON.stringify({ link: url })
+            body: JSON.stringify({ serverConfig, links })
         });
         const data = await res.json();
         if (data.success) {
-            showToast('تم حفظ الرابط بنجاح');
+            if (data.links) {
+                document.getElementById('link_aim_gloo').value = data.links.aim_gloo || '';
+                document.getElementById('link_hs_medkit_revive').value = data.links.hs_medkit_revive || '';
+                document.getElementById('link_aim_climb').value = data.links.aim_climb || '';
+                document.getElementById('link_neck_medkit_revive').value = data.links.neck_medkit_revive || '';
+            }
+            if (data.featureJson && data.featureJson.aim_gloo) {
+                document.getElementById('jsonPreview').value = JSON.stringify(data.featureJson.aim_gloo, null, 2);
+            }
+            showToast('تم حفظ السيرفر وتوليد روابط JSON بنجاح');
         }
     }
 

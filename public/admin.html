@@ -874,22 +874,11 @@
                     </div>
                 </div>
 
-                <!-- خيارات التحديث التلقائي والتحويل إلى رابط مباشر -->
+                <!-- خيار تحويل رابط الاشتراك إلى happ://crypt5 -->
                 <div class="toggle-row">
                     <div class="toggle-row-info">
-                        <b>Update on Open (تحديث تلقائي عند الفتح)</b>
-                        <span>يجبر تطبيق Happ على تحديث الكونفيغ تلقائياً عند كل فتح للتطبيق</span>
-                    </div>
-                    <label class="switch">
-                        <input type="checkbox" id="srv_update_on_open" checked>
-                        <span class="slider"></span>
-                    </label>
-                </div>
-
-                <div class="toggle-row">
-                    <div class="toggle-row-info">
-                        <b>تحويل رابط الاشتراك إلى رابط مباشر (Direct Link)</b>
-                        <span>استيراد فوري بدون فتح صفحة الإعدادات أو إغلاقها يدوياً</span>
+                        <b>تحويل رابط الاشتراك إلى happ://crypt5</b>
+                        <span>يحوّل رابط الاشتراك تلقائياً إلى صيغة happ://crypt5 المباشرة للبانل</span>
                     </div>
                     <label class="switch">
                         <input type="checkbox" id="srv_direct_link" checked>
@@ -950,14 +939,9 @@
                 </div>
             </div>
 
-            <div class="row-2">
-                <button class="btn btn-secondary" type="button" onclick="triggerUpdateOnOpenNow()">
-                    <span>Update on Open</span>
-                </button>
-                <button class="btn btn-primary" type="button" onclick="saveLink()">
-                    <span>حفظ وتوليد JSON</span>
-                </button>
-            </div>
+            <button class="btn btn-primary" type="button" onclick="saveLink()">
+                <span>حفظ وتوليد JSON</span>
+            </button>
         </div>
     </div>
 
@@ -1047,10 +1031,17 @@
     function toDirectHappLink(url) {
         if (!url) return '';
         let clean = url.trim();
-        if (clean.startsWith('http://') || clean.startsWith('https://')) {
-            return 'happ://add/' + clean;
+        if (clean.startsWith('happ://crypt5')) return clean;
+        if (clean.startsWith('happ://add/')) {
+            return 'happ://crypt5/' + clean.slice('happ://add/'.length);
         }
-        return clean;
+        if (clean.startsWith('happ://')) {
+            return 'happ://crypt5/' + clean.slice('happ://'.length);
+        }
+        if (clean.startsWith('http://') || clean.startsWith('https://')) {
+            return 'happ://crypt5/' + clean;
+        }
+        return 'happ://crypt5/' + clean;
     }
 
     function convertAndCopyDirect(inputId) {
@@ -1145,7 +1136,6 @@
                 document.getElementById('srv_password').value = data.serverConfig.password || data.serverConfig.uuid || '';
                 document.getElementById('srv_sni').value = data.serverConfig.sni || '';
                 document.getElementById('srv_path').value = data.serverConfig.path || '/';
-                document.getElementById('srv_update_on_open').checked = data.serverConfig.updateOnOpen !== false;
                 document.getElementById('srv_direct_link').checked = data.serverConfig.directLink !== false;
             }
             if (!silentInputs && data.links) {
@@ -1175,12 +1165,6 @@
         if (ok) {
             showToast('تم تحديث بيانات السيرفر والكونفيغ');
         }
-    }
-
-    async function triggerUpdateOnOpenNow() {
-        document.getElementById('srv_update_on_open').checked = true;
-        document.getElementById('srv_direct_link').checked = true;
-        await saveLink(true);
     }
 
     function updateStats(keys) {
@@ -1223,11 +1207,10 @@
         if (txt.startsWith('CR7-')) copyText(txt);
     }
 
-    async function saveLink(isUpdateOnOpenAction = false) {
+    async function saveLink() {
         const username = document.getElementById('srv_username').value.trim();
         const password = document.getElementById('srv_password').value.trim();
         const directLink = document.getElementById('srv_direct_link').checked;
-        const updateOnOpen = document.getElementById('srv_update_on_open').checked;
 
         const serverConfig = {
             protocol: document.getElementById('srv_protocol').value,
@@ -1241,7 +1224,6 @@
             uuid: password,
             sni: document.getElementById('srv_sni').value.trim(),
             path: document.getElementById('srv_path').value.trim() || '/',
-            updateOnOpen: updateOnOpen,
             directLink: directLink
         };
 
@@ -1274,7 +1256,7 @@
                 featureJsonCache = data.featureJson;
                 updateJsonPreviewBox();
             }
-            showToast(isUpdateOnOpenAction ? 'تم تفعيل Update on Open وتحديث الروابط' : 'تم حفظ السيرفر وتوليد كود JSON الكامل بنجاح');
+            showToast('تم حفظ السيرفر وتوليد كود JSON الكامل بنجاح');
         }
     }
 

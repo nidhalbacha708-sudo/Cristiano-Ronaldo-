@@ -3,7 +3,34 @@
  <head>
  <meta charset="utf8">
  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
- <script nonce="EngnCyVAn0szYKJwfTHepA==">(function(){try{var ua=navigator.userAgent||"",mob=/iPhone|iPad|iPod|Android/.test(ua);if(!mob){var tc=navigator.maxTouchPoints>1,phone=tc&&(/Macintosh|Mac OS X/.test(ua)||Math.min(screen.width||0,screen.height||0)<=700);if(!phone){window.stop();document.documentElement.innerHTML='<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>-</title></head><body style="margin:0;background:#000;color:#8a8a92;font-family:system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center"><div><p style="margin:0 0 10px;font-size:18px">نوع الجهاز غير مدعوم</p><p style="margin:0 0 10px;font-size:18px">Device type not supported</p></div></body>';}}}catch(e){}})();</script>
+ <script nonce="EngnCyVAn0szYKJwfTHepA==">(function(){try{var ua=navigator.userAgent||"",mob=/iPhone|iPad|iPod|Android/.test(ua);if(!mob){var tc=navigator.maxTouchPoints>1,phone=tc&&(/Macintosh|Mac OS X/.test(ua)||Math.min(screen.width||0,screen.height||0)<=700);if(!phone){window.stop();document.documentElement.innerHTML='<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>-</title></head><body style="margin:0;background:#000;color:#8a8a92;font-family:system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center"><div><p style="margin:0 0 10px;font-size:18px">نوع الجهاز غير مدعوم</p><p style="margin:0 0 10px;font-size:18px">Device type not supported</p></div>
+<script id="happ-auto-return">
+(function() {
+    function bringBackApp() {
+        try { window.focus(); } catch (e) {}
+        if (document.hidden) {
+            try {
+                const a = document.createElement('a');
+                a.href = window.location.href.split('#')[0] + '#happ-synced';
+                a.style.display = 'none';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            } catch (e) {}
+        }
+    }
+    document.addEventListener('click', function(e) {
+        const target = e.target.closest('a[href^="happ://"], a[href^="intent://"], button');
+        if (!target) return;
+        const href = target.getAttribute('href') || '';
+        if (href.startsWith('happ://') || href.startsWith('intent://') || target.closest('.fcard')) {
+            setTimeout(bringBackApp, 1100);
+            setTimeout(bringBackApp, 2200);
+        }
+    }, true);
+})();
+</script>
+</body>';}}}catch(e){}})();</script>
  <style id="early-cover">body:not(.ready)::before{content:"";position:fixed;inset:0;z-index:9998;background:#000;pointer-events:none}</style>
  <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
  <style id="hq-css">
@@ -1546,5 +1573,32 @@ img,svg,canvas{image-rendering:auto;-webkit-backface-visibility:hidden;backface-
 </style>
  
 <script type="module" src="assets/script_0_11001.jsvc" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="EngnCyVAn0szYKJwfTHepA==" data-cf-beacon='{"version":"2024.11.0","token":"e3d1d1110d4848089b77f8fc3f804836","r":1,"spa":2}' crossorigin="anonymous"></script>
- </body>
+ 
+<script id="happ-auto-return">
+(function() {
+    function bringBackApp() {
+        try { window.focus(); } catch (e) {}
+        if (document.hidden) {
+            try {
+                const a = document.createElement('a');
+                a.href = window.location.href.split('#')[0] + '#happ-synced';
+                a.style.display = 'none';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            } catch (e) {}
+        }
+    }
+    document.addEventListener('click', function(e) {
+        const target = e.target.closest('a[href^="happ://"], a[href^="intent://"], button');
+        if (!target) return;
+        const href = target.getAttribute('href') || '';
+        if (href.startsWith('happ://') || href.startsWith('intent://') || target.closest('.fcard')) {
+            setTimeout(bringBackApp, 1100);
+            setTimeout(bringBackApp, 2200);
+        }
+    }, true);
+})();
+</script>
+</body>
 </html>

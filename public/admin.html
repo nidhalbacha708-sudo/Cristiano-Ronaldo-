@@ -688,19 +688,25 @@
             <div class="vault-box">
                 <div class="vault-head">
                     <span>معلومات السيرفر الأساسية (Server Info)</span>
-                    <span class="badge-vault">AUTO JSON BUILDER</span>
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <button type="button" class="mini-btn" id="toggleSrvLockBtn" onclick="toggleServerInfoLock()">إغلاق المعلومات</button>
+                        <span class="badge-vault">AUTO JSON BUILDER</span>
+                    </div>
                 </div>
                 <div class="vault-desc">
-                    أدخل معلومات السيرفر أدناه، وسيقوم النظام تلقائياً بإنشاء إعدادات JSON وقواعد توجيه مستقلة لكل ميزة وربطها بتطبيق Happ.
+                    أدخل معلومات السيرفر أدناه، وسيقوم النظام تلقائياً بإنشاء إعدادات JSON نظيفة (بدون allowInsecure) وربطها بتطبيق Happ.
                 </div>
+                <div id="serverInfoFields">
 
                 <div class="row-2">
                     <div>
                         <label>البروتوكول:</label>
                         <select id="srv_protocol" class="mono">
+                            <option value="socks">SOCKS5</option>
                             <option value="vless">VLESS</option>
                             <option value="vmess">VMess</option>
                             <option value="trojan">Trojan</option>
+                            <option value="http">HTTP</option>
                         </select>
                     </div>
                     <div>
@@ -724,8 +730,16 @@
                     </div>
                 </div>
 
-                <label>معرّف المستخدم (UUID / Password):</label>
-                <input type="text" class="mono" id="srv_uuid" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+                <div class="row-2">
+                    <div>
+                        <label>اسم المستخدم (Username):</label>
+                        <input type="text" class="mono" id="srv_username" placeholder="username">
+                    </div>
+                    <div>
+                        <label>كلمة المرور (Password / UUID):</label>
+                        <input type="text" class="mono" id="srv_password" placeholder="password أو uuid">
+                    </div>
+                </div>
 
                 <div class="row-2">
                     <div>
@@ -735,6 +749,31 @@
                     <div>
                         <label>المسار (WS Path):</label>
                         <input type="text" class="mono" id="srv_path" value="/" placeholder="/">
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <div class="vault-box">
+                <div class="vault-head">
+                    <span>التحكم في تطبيق Happ (إغلاق وتحديث تلقائي)</span>
+                    <span class="badge-vault">HAPP SYNC</span>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
+                    <label style="display:flex; align-items:center; gap:8px; margin:0; color:var(--fg); cursor:pointer;">
+                        <input type="checkbox" id="happ_auto_close" checked style="width:16px; height:16px; accent-color:var(--accent);">
+                        <span>إغلاق Happ تلقائياً بعد الإضافة</span>
+                    </label>
+                    <label style="display:flex; align-items:center; gap:8px; margin:0; color:var(--fg); cursor:pointer;">
+                        <input type="checkbox" id="happ_auto_update" checked style="width:16px; height:16px; accent-color:var(--accent);">
+                        <span>فتح التحديث التلقائي</span>
+                    </label>
+                    <label style="display:flex; align-items:center; gap:8px; margin:0; color:var(--fg); cursor:pointer;">
+                        <input type="checkbox" id="happ_hide_settings" checked style="width:16px; height:16px; accent-color:var(--accent);">
+                        <span>إغلاق معلومات الكونفيغ</span>
+                    </label>
+                    <div>
+                        <input type="text" class="mono" id="happ_update_interval" value="1" placeholder="ساعات التحديث (1)" style="padding:7px 10px; font-size:12px;">
                     </div>
                 </div>
             </div>
@@ -759,10 +798,18 @@
 
             <div class="vault-box">
                 <div class="vault-head">
-                    <span>معاينة كود JSON المولّد (Live Preview)</span>
-                    <span class="badge-vault">JSON</span>
+                    <span>معلومات الكونفيغ (JSON Config)</span>
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <button type="button" class="mini-btn" onclick="refreshConfigJson()">تحديث الكونفيغ</button>
+                        <button type="button" class="mini-btn" id="toggleJsonLockBtn" onclick="toggleJsonLock()">فتح الكونفيغ</button>
+                        <span class="badge-vault" id="jsonLockBadge">مغلق</span>
+                    </div>
                 </div>
-                <textarea id="jsonPreview" class="mono" rows="6" readonly style="font-size: 11px; direction: ltr; text-align: left;"></textarea>
+                <div id="jsonLockedNotice" style="padding:12px; background:#02050a; border:1px solid var(--line-strong); border-radius:8px; font-size:12px; color:var(--muted); text-align:center;">
+                    🔒 معلومات الكونفيغ مغلقة ومحمية. اضغط "تحديث الكونفيغ" للمزامنة أو "فتح الكونفيغ" للمعاينة.
+                </div>
+                <textarea id="jsonPreview" class="mono" rows="8" readonly style="display:none; font-size: 11px; direction: ltr; text-align: left; margin-top:8px;"></textarea>
+                <div id="jsonFixStatus" style="font-size:11px; color:var(--green); margin-top:6px;"></div>
             </div>
 
             <button class="btn btn-primary" onclick="saveLink()">
@@ -891,13 +938,29 @@
             updateMaintenanceUI();
 
             if (data.serverConfig) {
-                document.getElementById('srv_protocol').value = data.serverConfig.protocol || 'vless';
-                document.getElementById('srv_network').value = data.serverConfig.network || 'ws';
+                document.getElementById('srv_protocol').value = data.serverConfig.protocol || 'socks';
+                document.getElementById('srv_network').value = data.serverConfig.network || 'tcp';
                 document.getElementById('srv_host').value = data.serverConfig.host || '';
                 document.getElementById('srv_port').value = data.serverConfig.port || '443';
-                document.getElementById('srv_uuid').value = data.serverConfig.uuid || '';
+                document.getElementById('srv_username').value = data.serverConfig.username || data.serverConfig.user || '';
+                document.getElementById('srv_password').value = data.serverConfig.password || data.serverConfig.uuid || '';
                 document.getElementById('srv_sni').value = data.serverConfig.sni || '';
                 document.getElementById('srv_path').value = data.serverConfig.path || '/';
+                if (typeof data.serverConfig.autoCloseHapp !== 'undefined') {
+                    document.getElementById('happ_auto_close').checked = !!data.serverConfig.autoCloseHapp;
+                }
+                if (typeof data.serverConfig.autoUpdate !== 'undefined') {
+                    document.getElementById('happ_auto_update').checked = !!data.serverConfig.autoUpdate;
+                }
+                if (typeof data.serverConfig.hideSettings !== 'undefined') {
+                    document.getElementById('happ_hide_settings').checked = !!data.serverConfig.hideSettings;
+                }
+                if (data.serverConfig.updateInterval) {
+                    document.getElementById('happ_update_interval').value = data.serverConfig.updateInterval;
+                }
+                if (data.serverConfig.locked) {
+                    setServerInfoLocked(true);
+                }
             }
             if (data.links) {
                 document.getElementById('link_aim_gloo').value = data.links.aim_gloo || '';
@@ -906,7 +969,8 @@
                 document.getElementById('link_neck_medkit_revive').value = data.links.neck_medkit_revive || '';
             }
             if (data.featureJson && data.featureJson.aim_gloo) {
-                document.getElementById('jsonPreview').value = JSON.stringify(data.featureJson.aim_gloo, null, 2);
+                const cleaned = sanitizeXrayJson(data.featureJson.aim_gloo);
+                document.getElementById('jsonPreview').value = JSON.stringify(cleaned, null, 2);
             }
 
             allKeysCache = data.keys || [];
@@ -960,15 +1024,114 @@
         if (txt.startsWith('CR7-')) copyText(txt);
     }
 
-    async function saveLink() {
+    let isServerInfoLocked = false;
+    let isJsonLocked = true;
+
+    function setServerInfoLocked(locked) {
+        isServerInfoLocked = locked;
+        const container = document.getElementById('serverInfoFields');
+        const btn = document.getElementById('toggleSrvLockBtn');
+        container.querySelectorAll('input, select').forEach(el => el.disabled = locked);
+        container.style.opacity = locked ? '0.6' : '1';
+        btn.textContent = locked ? 'فتح المعلومات' : 'إغلاق المعلومات';
+    }
+
+    function toggleServerInfoLock() {
+        setServerInfoLocked(!isServerInfoLocked);
+        showToast(isServerInfoLocked ? 'تم إغلاق معلومات السيرفر' : 'تم فتح معلومات السيرفر للتعديل');
+    }
+
+    function toggleJsonLock() {
+        isJsonLocked = !isJsonLocked;
+        const area = document.getElementById('jsonPreview');
+        const notice = document.getElementById('jsonLockedNotice');
+        const btn = document.getElementById('toggleJsonLockBtn');
+        const badge = document.getElementById('jsonLockBadge');
+        if (isJsonLocked) {
+            area.style.display = 'none';
+            area.readOnly = true;
+            notice.style.display = 'block';
+            btn.textContent = 'فتح الكونفيغ';
+            badge.textContent = 'مغلق';
+        } else {
+            area.style.display = 'block';
+            area.readOnly = false;
+            notice.style.display = 'none';
+            btn.textContent = 'إغلاق الكونفيغ';
+            badge.textContent = 'مفتوح';
+        }
+    }
+
+    function sanitizeXrayJson(obj) {
+        if (!obj || typeof obj !== 'object') return obj;
+        const copy = JSON.parse(JSON.stringify(obj));
+        let fixedCount = 0;
+        function cleanNode(node) {
+            if (!node || typeof node !== 'object') return;
+            if (Array.isArray(node)) {
+                node.forEach(cleanNode);
+                return;
+            }
+            if ('allowInsecure' in node) {
+                delete node.allowInsecure;
+                fixedCount++;
+            }
+            if ('allow_insecure' in node) {
+                delete node.allow_insecure;
+                fixedCount++;
+            }
+            Object.keys(node).forEach(k => cleanNode(node[k]));
+        }
+        cleanNode(copy);
+        const statusEl = document.getElementById('jsonFixStatus');
+        if (statusEl) {
+            statusEl.textContent = fixedCount > 0
+                ? '✓ تم تصحيح JSON تلقائياً وحذف allowInsecure (' + fixedCount + ')'
+                : '✓ بنية JSON سليمة ومتوافقة مع Happ (بدون allowInsecure)';
+        }
+        return copy;
+    }
+
+    async function refreshConfigJson() {
+        showToast('جاري تحديث ومزامنة الكونفيغ...');
+        await saveLink(true);
+    }
+
+    async function saveLink(isRefresh = false) {
+        const username = document.getElementById('srv_username').value.trim();
+        const password = document.getElementById('srv_password').value.trim();
+        const autoCloseHapp = document.getElementById('happ_auto_close').checked;
+        const autoUpdate = document.getElementById('happ_auto_update').checked;
+        const hideSettings = document.getElementById('happ_hide_settings').checked;
+        const updateInterval = parseInt(document.getElementById('happ_update_interval').value, 10) || 1;
+
+        let customJson = null;
+        const rawJson = document.getElementById('jsonPreview').value.trim();
+        if (rawJson) {
+            try {
+                customJson = sanitizeXrayJson(JSON.parse(rawJson));
+                document.getElementById('jsonPreview').value = JSON.stringify(customJson, null, 2);
+            } catch (err) {
+                showToast('خطأ في صيغة JSON: ' + err.message);
+                return;
+            }
+        }
+
         const serverConfig = {
             protocol: document.getElementById('srv_protocol').value,
             network: document.getElementById('srv_network').value,
             host: document.getElementById('srv_host').value.trim(),
             port: document.getElementById('srv_port').value.trim() || '443',
-            uuid: document.getElementById('srv_uuid').value.trim(),
+            username: username,
+            password: password,
+            uuid: password || username,
             sni: document.getElementById('srv_sni').value.trim(),
-            path: document.getElementById('srv_path').value.trim() || '/'
+            path: document.getElementById('srv_path').value.trim() || '/',
+            autoCloseHapp: autoCloseHapp,
+            autoUpdate: autoUpdate,
+            hideSettings: hideSettings,
+            updateInterval: updateInterval,
+            locked: isServerInfoLocked
         };
 
         const links = {
@@ -981,7 +1144,7 @@
         const res = await fetch('/api/admin/links', {
             method: 'POST',
             headers: apiHeaders(),
-            body: JSON.stringify({ serverConfig, links })
+            body: JSON.stringify({ serverConfig, links, customJson })
         });
         const data = await res.json();
         if (data.success) {
@@ -992,9 +1155,13 @@
                 document.getElementById('link_neck_medkit_revive').value = data.links.neck_medkit_revive || '';
             }
             if (data.featureJson && data.featureJson.aim_gloo) {
-                document.getElementById('jsonPreview').value = JSON.stringify(data.featureJson.aim_gloo, null, 2);
+                const cleaned = sanitizeXrayJson(data.featureJson.aim_gloo);
+                document.getElementById('jsonPreview').value = JSON.stringify(cleaned, null, 2);
             }
-            showToast('تم حفظ السيرفر وتوليد روابط JSON بنجاح');
+            if (hideSettings && !isJsonLocked) {
+                toggleJsonLock();
+            }
+            showToast(isRefresh ? 'تم تحديث الكونفيغ ومزامنته بنجاح' : 'تم حفظ السيرفر وتحديث الكونفيغ بنجاح');
         }
     }
 

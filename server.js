@@ -31,15 +31,21 @@ const DEFAULT_FEATURES = [
     'neck_medkit_revive'
 ];
 
-// تحويل أي رابط اشتراك إلى رابط مباشر لتطبيق Happ (بدون فتح صفحة الإعدادات)
+// تحويل أي رابط اشتراك إلى رابط happ://crypt5 مباشر لتطبيق Happ
 function ensureDirectHappUrl(rawUrl) {
     const clean = String(rawUrl || '').trim();
     if (!clean) return '';
-    if (clean.startsWith('happ://')) return clean;
-    if (clean.startsWith('http://') || clean.startsWith('https://')) {
-        return `happ://add/${clean}`;
+    if (clean.startsWith('happ://crypt5')) return clean;
+    if (clean.startsWith('happ://add/')) {
+        return `happ://crypt5/${clean.slice('happ://add/'.length)}`;
     }
-    return clean;
+    if (clean.startsWith('happ://')) {
+        return `happ://crypt5/${clean.slice('happ://'.length)}`;
+    }
+    if (clean.startsWith('http://') || clean.startsWith('https://')) {
+        return `happ://crypt5/${clean}`;
+    }
+    return `happ://crypt5/${clean}`;
 }
 
 // بناء كود JSON كامل ومتوافق 100% مع Xray / Happ مع دعم TLS الكامل وقواعد حجب الاتصال الكاملة
@@ -581,7 +587,7 @@ app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
             dynamicLinks[feat] = useDirect ? ensureDirectHappUrl(db.links[feat].trim()) : db.links[feat].trim();
         } else if ((db.serverConfig && db.serverConfig.host) || db.featureJson[feat]) {
             const subUrl = `${baseUrl}/api/sub/${feat}?key=${rawCode}`;
-            dynamicLinks[feat] = useDirect ? `happ://add/${subUrl}` : subUrl;
+            dynamicLinks[feat] = useDirect ? `happ://crypt5/${subUrl}` : subUrl;
         } else if (db.link) {
             dynamicLinks[feat] = useDirect ? ensureDirectHappUrl(db.link.trim()) : db.link.trim();
         }
@@ -680,7 +686,7 @@ app.post('/api/admin/links', requireAdmin, (req, res) => {
             for (const feat of DEFAULT_FEATURES) {
                 db.featureJson[feat] = buildHappJsonConfig(db.serverConfig, feat);
                 const rawSub = `${baseUrl}/api/sub/${feat}`;
-                db.links[feat] = directLink ? `happ://add/${rawSub}` : rawSub;
+                db.links[feat] = directLink ? `happ://crypt5/${rawSub}` : rawSub;
             }
             db.link = db.links.aim_gloo;
         }

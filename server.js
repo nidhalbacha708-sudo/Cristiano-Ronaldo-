@@ -24,128 +24,107 @@ app.use((req, res, next) => {
     next();
 });
 
-const DEFAULT_FEATURES = [
-    'aim_gloo',
-    'hs_medkit_revive',
-    'aim_climb',
-    'neck_medkit_revive'
-];
+// تنظيف JSON من خيار allowInsecure القديم المتسبب في خطأ Xray/Happ
+function sanitizeConfigJson(cfg) {
+    if (!cfg || typeof cfg !== 'object') return cfg;
+    const clean = JSON.parse(JSON.stringify(cfg));
+    function walk(node) {
+        if (!node || typeof node !== 'object') return;
+        if (Array.isArray(node)) return node.forEach(walk);
+        delete node.allowInsecure;
+        delete node.allow_insecure;
+        Object.values(node).forEach(walk);
+    }
+    walk(clean);
+    return clean;
+}
 
-function buildHappJsonConfig(serverInfo, featureKey) {
-    const host = (serverInfo.host || '').trim();
-    const port = parseInt(serverInfo.port, 10) || 443;
-    const uuid = (serverInfo.uuid || '').trim();
-    const sni = (serverInfo.sni || host).trim();
-    const wsPath = (serverInfo.path || '/').trim();
-    const protocol = (serverInfo.protocol || 'vless').toLowerCase();
-    const network = (serverInfo.network || 'ws').toLowerCase();
-    const security = (serverInfo.security || 'tls').toLowerCase();
+// بناء JSON نظيف ومتوافق مع Happ من بيانات السيرفر (اسم مستخدم وكلمة مرور)
+function buildCleanFeatureJson(srv = {}, featureTag = 'aim_gloo') {
+    const protocol = (srv.protocol || 'socks').toLowerCase();
+    const port = parseInt(srv.port, 10) || 443;
+    const host = (srv.host || '').trim();
+    const user = (srv.username || '').trim();
+    const pass = (srv.password || srv.uuid || '').trim();
+    const network = (srv.network || 'tcp').toLowerCase();
+    const sni = (srv.sni || host).trim();
 
-    // قواعد التوجيه المخصصة حسب كل ميزة (Routing Rules & Outbounds)
-    const featureRoutingMap = {
-        aim_gloo: {
-            tag: "CR7-AIMBOT-GLOO",
-            dns: "1.1.1.1",
-            strategy: "IPIfNonMatch",
-            domainMatcher: "hybrid"
-        },
-        hs_medkit_revive: {
-            tag: "CR7-HEADSHOT-MEDKIT",
-            dns: "8.8.8.8",
-            strategy: "AsIs",
-            domainMatcher: "linear"
-        },
-        aim_climb: {
-            tag: "CR7-AIMBOT-CLIMB",
-            dns: "1.0.0.1",
-            strategy: "IPIfNonMatch",
-            domainMatcher: "hybrid"
-        },
-        neck_medkit_revive: {
-            tag: "CR7-AIMNECK-REVIVE",
-            dns: "9.9.9.9",
-            strategy: "AsIs",
-            domainMatcher: "hybrid"
-        }
-    };
-
-    const meta = featureRoutingMap[featureKey] || {
-        tag: "CR7-MASTER",
-        dns: "1.1.1.1",
-        strategy: "IPIfNonMatch",
-        domainMatcher: "hybrid"
-    };
-
-    const outbound = {
+    let outbound = {
         tag: "proxy",
         protocol: protocol,
-        settings: {
-            vnext: [
-                {
-                    address: host,
-                    port: port,
-                    users: [
-                        {
-                            id: uuid,
-                            encryption: "none"
-                        }
-                    ]
-                }
-            ]
-        },
+        settings: {},
         streamSettings: {
             network: network,
-            security: security,
-            tlsSettings: security === 'tls' ? {
-                serverName: sni,
-                allowInsecure: true
-            } : undefined,
-            wsSettings: network === 'ws' ? {
-                path: wsPath,
-                headers: {
-                    Host: sni
-                }
-            } : undefined
+            security: (port === 443 || sni) && protocol !== 'socks' ? "tls" : "none"
         }
     };
 
+    if (protocol === 'socks' || protocol === 'http') {
+        outbound.settings = {
+            servers: [{
+                address: host,
+                port: port,
+                users: (user || pass) ? [{ user: user, pass: pass }] : []
+            }]
+        };
+    } else if (protocol === 'vless') {
+        outbound.settings = {
+            vnext: [{
+                address: host,
+                port: port,
+                users: [{ id: pass || user, encryption: "none" }]
+            }]
+        };
+    } else if (protocol === 'vmess') {
+        outbound.settings = {
+            vnext: [{
+                address: host,
+                port: port,
+                users: [{ id: pass || user, alterId: 0, security: "auto" }]
+            }]
+        };
+    } else if (protocol === 'trojan') {
+        outbound.settings = {
+            servers: [{
+                address: host,
+                port: port,
+                password: pass || user
+            }]
+        };
+    }
+
+    if (outbound.streamSettings.security === 'tls') {
+        outbound.streamSettings.tlsSettings = {
+            serverName: sni
+        };
+    }
+
+    if (network === 'ws') {
+        outbound.streamSettings.wsSettings = {
+            path: srv.path || '/',
+            headers: sni ? { Host: sni } : {}
+        };
+    } else if (network === 'grpc') {
+        outbound.streamSettings.grpcSettings = {
+            serviceName: (srv.path || '').replace(/^\//, '') || 'grpc'
+        };
+    }
+
     return {
-        remarks: meta.tag,
+        remarks: `CR7-${featureTag.toUpperCase()}`,
         log: { loglevel: "warning" },
-        dns: {
-            servers: [meta.dns, "8.8.4.4"]
-        },
-        inbounds: [
-            {
-                tag: "socks",
-                port: 10808,
-                listen: "127.0.0.1",
-                protocol: "socks",
-                settings: { auth: "noauth", udp: true }
-            }
-        ],
         outbounds: [
             outbound,
             { tag: "direct", protocol: "freedom" },
             { tag: "block", protocol: "blackhole" }
-        ],
-        routing: {
-            domainStrategy: meta.strategy,
-            domainMatcher: meta.domainMatcher,
-            rules: [
-                {
-                    type: "field",
-                    ip: ["geoip:private"],
-                    outboundTag: "direct"
-                },
-                {
-                    type: "field",
-                    network: "tcp,udp",
-                    outboundTag: "proxy"
-                }
-            ]
-        }
+        ]
     };
+}
+
+function getBaseUrl(req) {
+    const proto = req.headers['x-forwarded-proto'] || req.protocol || 'https';
+    const host = req.headers['x-forwarded-host'] || req.get('host') || '';
+    return host ? `${proto}://${host}` : '';
 }
 
 function loadDB() {
@@ -171,28 +150,36 @@ function loadDB() {
                 on: false,
                 msg: "نقوم بأعمال الصيانة. كل شيء متوقف مؤقتاً حتى نعود."
             },
-            link: "",
-            links: {},
             serverConfig: {
-                host: "",
-                port: "443",
-                uuid: "",
-                sni: "",
-                path: "/",
-                protocol: "vless",
-                network: "ws",
-                security: "tls"
+                protocol: 'socks',
+                network: 'tcp',
+                host: '',
+                port: '443',
+                username: '',
+                password: '',
+                sni: '',
+                path: '/',
+                autoCloseHapp: true,
+                autoUpdate: true,
+                hideSettings: true,
+                updateInterval: 1,
+                locked: false
             },
-            featureJson: {}
+            links: {
+                aim_gloo: '',
+                hs_medkit_revive: '',
+                aim_climb: '',
+                neck_medkit_revive: ''
+            },
+            featureJson: {},
+            link: ""
         };
     }
-    if (!data.links || typeof data.links !== 'object') data.links = {};
-    if (!data.serverConfig || typeof data.serverConfig !== 'object') {
-        data.serverConfig = { host: "", port: "443", uuid: "", sni: "", path: "/", protocol: "vless", network: "ws", security: "tls" };
-    }
-    if (!data.featureJson || typeof data.featureJson !== 'object') data.featureJson = {};
+    if (!data.serverConfig) data.serverConfig = {};
+    if (!data.links) data.links = {};
+    if (!data.featureJson) data.featureJson = {};
     if (typeof data.link !== 'string') {
-        data.link = data.links.master || Object.values(data.links).find(v => typeof v === 'string' && v.trim()) || "";
+        data.link = (data.links && (data.links.aim_gloo || data.links.master || Object.values(data.links).find(v => typeof v === 'string' && v.trim()))) || "";
     }
     return data;
 }
@@ -210,6 +197,7 @@ function saveDB(data) {
 
 let db = loadDB();
 
+// بوابة التحقق من كلمة مرور الإدارة
 function requireAdmin(req, res, next) {
     const pass = req.headers['x-admin-pass'] || req.body.adminPass;
     if (pass !== ADMIN_PASSWORD) {
@@ -268,36 +256,29 @@ app.get('/api/maint', (req, res) => {
     });
 });
 
-// 2. مسار تقديم ملف JSON الديناميكي لتطبيق Happ عند استيراد الاشتراك
+// 2. مسار اشتراك Happ المباشر (يفعل التحديث التلقائي ويقفل الكونفيغ ويرسل JSON نظيفاً)
 app.get('/api/sub/:feature', (req, res) => {
+    const feature = req.params.feature || 'aim_gloo';
+    const srv = db.serverConfig || {};
+    const rawCfg = (db.featureJson && db.featureJson[feature])
+        ? db.featureJson[feature]
+        : buildCleanFeatureJson(srv, feature);
+    const cleanCfg = sanitizeConfigJson(rawCfg);
+
+    const title = `CR7-${feature.toUpperCase()}`;
     res.setHeader('Cache-Control', 'no-store');
-    const feature = String(req.params.feature || 'master').trim();
-    const keyCode = String(req.query.key || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-
-    if (keyCode) {
-        const rec = db.keys[keyCode];
-        if (!rec || (rec.expiresAt && Date.now() >= rec.expiresAt)) {
-            return res.status(403).json({ error: "اشتراك غير صالح أو منتهي" });
-        }
-    }
-
-    // إذا كان هناك JSON مخصص محفوظ لهذه الميزة أرسله، وإلا قم ببنائه من معلومات السيرفر
-    let jsonPayload = db.featureJson[feature];
-    if (!jsonPayload && db.serverConfig && db.serverConfig.host) {
-        jsonPayload = buildHappJsonConfig(db.serverConfig, feature);
-    }
-
-    if (!jsonPayload) {
-        return res.status(404).json({ error: "لم يتم إعداد بيانات السيرفر بعد." });
-    }
-
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.setHeader('Profile-Title', `CR7-${feature.toUpperCase()}`);
-    res.setHeader('Profile-Update-Interval', '1');
-    res.send(typeof jsonPayload === 'string' ? jsonPayload : JSON.stringify(jsonPayload, null, 2));
+    res.setHeader('profile-title', `base64:${Buffer.from(title).toString('base64')}`);
+    if (srv.autoUpdate !== false) {
+        res.setHeader('profile-update-interval', String(srv.updateInterval || 1));
+    }
+    if (srv.hideSettings !== false) {
+        res.setHeader('hide-settings', '1');
+    }
+    res.send(JSON.stringify(cleanCfg, null, 2));
 });
 
-// 3. مسار التحقق من المفتاح وإرجاع الرابط الديناميكي لكل ميزة
+// 3. مسار التحقق من المفتاح وربط الجهاز وإرسال الروابط إلى index.html
 app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
 
@@ -312,7 +293,6 @@ app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
     const inputCode = req.body.code || req.body.key || req.body.license || '';
     const rawCode = String(inputCode).replace(/[^A-Za-z0-9]/g, '').toUpperCase();
     const hwid = String(req.body.hwid || req.headers['user-agent'] || 'WEB-CLIENT').trim();
-    const requestedFeature = String(req.body.link || req.body.feature || '').trim();
 
     if (!rawCode || rawCode.length < 13) {
         return res.json({ ok: false, success: false, error: "أدخل مفتاح الدخول كاملاً." });
@@ -339,48 +319,49 @@ app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
     }
 
     const left = Math.max(0, record.expiresAt - now);
-    const proto = req.headers['x-forwarded-proto'] || req.protocol || 'https';
-    const hostHeader = req.get('host');
-    const baseUrl = `${proto}://${hostHeader}`;
-
-    // بناء خريطة الروابط الديناميكية لكل ميزة
-    const dynamicLinks = {};
-    for (const feat of DEFAULT_FEATURES) {
-        if (db.links && db.links[feat] && db.links[feat].trim()) {
-            dynamicLinks[feat] = db.links[feat].trim();
-        } else if ((db.serverConfig && db.serverConfig.host) || db.featureJson[feat]) {
-            const subUrl = `${baseUrl}/api/sub/${feat}?key=${rawCode}`;
-            dynamicLinks[feat] = `happ://add/${subUrl}`;
-        } else if (db.link) {
-            dynamicLinks[feat] = db.link.trim();
+    const baseUrl = getBaseUrl(req);
+    const features = ['aim_gloo', 'hs_medkit_revive', 'aim_climb', 'neck_medkit_revive'];
+    const resolvedLinks = {};
+    features.forEach(f => {
+        if (db.links && db.links[f]) {
+            resolvedLinks[f] = db.links[f];
+        } else if (baseUrl) {
+            resolvedLinks[f] = `happ://add/${baseUrl}/api/sub/${f}`;
+        } else {
+            resolvedLinks[f] = db.link || '';
         }
-    }
+    });
 
-    let selectedLink = "";
-    if (requestedFeature && dynamicLinks[requestedFeature]) {
-        selectedLink = dynamicLinks[requestedFeature];
-    } else {
-        selectedLink = (db.link || '').trim() || Object.values(dynamicLinks)[0] || "";
-    }
+    const activeLink = resolvedLinks.aim_gloo || (db.link || '').trim();
 
     return res.json({
         ok: true,
         success: true,
         left: left,
         total: record.durationMs,
-        link: selectedLink,
-        links: dynamicLinks
+        autoCloseHapp: db.serverConfig ? db.serverConfig.autoCloseHapp !== false : true,
+        link: activeLink,
+        links: resolvedLinks
     });
 });
 
 // 4. مسارات لوحة الإدارة
 app.get('/api/admin/settings', requireAdmin, (req, res) => {
+    const features = ['aim_gloo', 'hs_medkit_revive', 'aim_climb', 'neck_medkit_revive'];
+    features.forEach(f => {
+        if (!db.featureJson[f]) {
+            db.featureJson[f] = buildCleanFeatureJson(db.serverConfig, f);
+        } else {
+            db.featureJson[f] = sanitizeConfigJson(db.featureJson[f]);
+        }
+    });
+
     res.json({
         success: true,
         maint: db.maint,
+        serverConfig: db.serverConfig,
         link: db.link,
         links: db.links,
-        serverConfig: db.serverConfig,
         featureJson: db.featureJson,
         keys: Object.values(db.keys),
         storagePath: DB_FILE
@@ -416,50 +397,43 @@ app.post('/api/admin/maintenance', requireAdmin, (req, res) => {
     res.json({ success: true, maint: db.maint });
 });
 
-// حفظ معلومات السيرفر وتوليد JSON + الروابط الديناميكية لكل ميزة تلقائياً
 app.post('/api/admin/links', requireAdmin, (req, res) => {
-    const proto = req.headers['x-forwarded-proto'] || req.protocol || 'https';
-    const baseUrl = `${proto}://${req.get('host')}`;
-
     if (req.body.serverConfig && typeof req.body.serverConfig === 'object') {
-        db.serverConfig = {
-            host: String(req.body.serverConfig.host || '').trim(),
-            port: String(req.body.serverConfig.port || '443').trim(),
-            uuid: String(req.body.serverConfig.uuid || '').trim(),
-            sni: String(req.body.serverConfig.sni || '').trim(),
-            path: String(req.body.serverConfig.path || '/').trim(),
-            protocol: String(req.body.serverConfig.protocol || 'vless').trim(),
-            network: String(req.body.serverConfig.network || 'ws').trim(),
-            security: String(req.body.serverConfig.security || 'tls').trim()
-        };
+        db.serverConfig = { ...db.serverConfig, ...req.body.serverConfig };
+    }
 
-        if (db.serverConfig.host) {
-            for (const feat of DEFAULT_FEATURES) {
-                db.featureJson[feat] = buildHappJsonConfig(db.serverConfig, feat);
-                db.links[feat] = `happ://add/${baseUrl}/api/sub/${feat}`;
-            }
-            db.link = db.links.aim_gloo;
+    const baseUrl = getBaseUrl(req);
+    const features = ['aim_gloo', 'hs_medkit_revive', 'aim_climb', 'neck_medkit_revive'];
+
+    features.forEach(f => {
+        if (req.body.customJson && f === 'aim_gloo') {
+            db.featureJson[f] = sanitizeConfigJson(req.body.customJson);
+        } else {
+            db.featureJson[f] = buildCleanFeatureJson(db.serverConfig, f);
         }
-    }
+    });
 
-    if (req.body.links && typeof req.body.links === 'object') {
-        for (const [k, v] of Object.entries(req.body.links)) {
-            if (typeof v === 'string' && v.trim()) {
-                db.links[k] = v.trim();
-            }
+    const incomingLinks = (req.body.links && typeof req.body.links === 'object') ? req.body.links : {};
+    features.forEach(f => {
+        const manual = (incomingLinks[f] || '').trim();
+        if (manual && !manual.includes('/api/sub/')) {
+            db.links[f] = manual;
+        } else if (baseUrl) {
+            db.links[f] = `happ://add/${baseUrl}/api/sub/${f}`;
+        } else {
+            db.links[f] = manual;
         }
-    }
+    });
 
-    if (typeof req.body.link === 'string' && req.body.link.trim()) {
-        db.link = req.body.link.trim();
-    }
-
+    db.link = db.links.aim_gloo || '';
     saveDB(db);
+
     res.json({
         success: true,
-        link: db.link,
+        serverConfig: db.serverConfig,
         links: db.links,
-        featureJson: db.featureJson
+        featureJson: db.featureJson,
+        link: db.link
     });
 });
 
@@ -490,6 +464,12 @@ app.post('/api/admin/restore', requireAdmin, (req, res) => {
         return res.json({ success: false, error: "ملف النسخة الاحتياطية غير صالح!" });
     }
     db = incoming;
+    if (!db.serverConfig) db.serverConfig = {};
+    if (!db.links) db.links = {};
+    if (!db.featureJson) db.featureJson = {};
+    if (typeof db.link !== 'string') {
+        db.link = (db.links && (db.links.aim_gloo || db.links.master || Object.values(db.links).find(v => typeof v === 'string' && v.trim()))) || "";
+    }
     saveDB(db);
     res.json({ success: true });
 });

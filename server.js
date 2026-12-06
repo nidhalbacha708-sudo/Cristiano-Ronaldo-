@@ -32,18 +32,17 @@ const DEFAULT_FEATURES = [
     'neck_medkit_revive'
 ];
 
-// تحويل رابط الاشتراك إلى صيغة الاستيراد المباشر الصحيحة لتطبيق Happ (happ://add/...)
-function ensureDirectHappUrl(rawUrl) {
-    const clean = String(rawUrl || '').trim();
+// إبقاء الرابط بصيغة http/https نظيفة بدون happ://
+function cleanHttpUrl(rawUrl) {
+    let clean = String(rawUrl || '').trim();
     if (!clean) return '';
-    if (clean.startsWith('happ://')) return clean;
-    if (clean.startsWith('http://') || clean.startsWith('https://')) {
-        return `happ://add/${clean}`;
+    if (clean.startsWith('happ://add/')) {
+        clean = clean.slice('happ://add/'.length);
     }
     return clean;
 }
 
-// بناء كود JSON نظيف وصحيح 100% متوافق مع نواة Xray / Happ بدون تعارض بورتات أو حجب خاطئ
+// بناء كود JSON قياسي 100% متوافق مع نواة Xray-core / Happ بدون أي حقول تسبب خطأ في النواة
 function buildHappJsonConfig(serverInfo, featureKey) {
     const host = (serverInfo.host || '').trim();
     const port = parseInt(serverInfo.port, 10);
@@ -55,41 +54,37 @@ function buildHappJsonConfig(serverInfo, featureKey) {
     const network = (serverInfo.network || 'ws').toLowerCase();
     const security = (serverInfo.security || 'tls').toLowerCase();
     const fingerprint = (serverInfo.fp || 'chrome').trim();
+    const publicKey = (serverInfo.publicKey || '').trim();
+    const shortId = (serverInfo.shortId || '').trim();
 
-    if (!host || !port) {
+    if (!host || !port || isNaN(port)) {
         return null;
     }
 
     const featureMeta = {
         aim_gloo: {
-            tag: "CR7-AIMBOT-GLOO",
             dns: ["1.1.1.1", "1.0.0.1"],
             strategy: "IPIfNonMatch"
         },
         hs_medkit_revive: {
-            tag: "CR7-HEADSHOT-MEDKIT",
             dns: ["8.8.8.8", "8.8.4.4"],
             strategy: "AsIs"
         },
         aim_climb: {
-            tag: "CR7-AIMBOT-CLIMB",
             dns: ["1.0.0.1", "1.1.1.1"],
             strategy: "IPIfNonMatch"
         },
         neck_medkit_revive: {
-            tag: "CR7-AIMNECK-REVIVE",
             dns: ["9.9.9.9", "149.112.112.112"],
             strategy: "AsIs"
         }
     };
 
     const meta = featureMeta[featureKey] || {
-        tag: "CR7-MASTER",
         dns: ["1.1.1.1", "8.8.8.8"],
         strategy: "IPIfNonMatch"
     };
 
-    // بناء إعدادات Outbound القياسية لنواة Xray
     let outboundSettings = {};
     if (protocol === 'trojan') {
         outboundSettings = {
@@ -102,14 +97,15 @@ function buildHappJsonConfig(serverInfo, featureKey) {
             ]
         };
     } else if (protocol === 'socks') {
+        const serverObj = {
+            address: host,
+            port: port
+        };
+        if (username && password) {
+            serverObj.users = [{ user: username, pass: password }];
+        }
         outboundSettings = {
-            servers: [
-                {
-                    address: host,
-                    port: port,
-                    ...(username && password ? { users: [{ user: username, pass: password }] } : {})
-                }
-            ]
+            servers: [serverObj]
         };
     } else if (protocol === 'vmess') {
         outboundSettings = {
@@ -145,14 +141,15 @@ function buildHappJsonConfig(serverInfo, featureKey) {
         };
     }
 
-    const effectiveSecurity = (protocol === 'socks') ? 'none' : security;
+    // تحديد التشفير الصحيح لتجنب خطأ نواة Xray (مثلاً REALITY بدون publicKey يرفضه Xray)
+    let effectiveSecurity = (protocol === 'socks') ? 'none' : security;
+    if (effectiveSecurity === 'reality' && !publicKey) {
+        effectiveSecurity = 'tls';
+    }
+
     const streamSettings = {
         network: network,
-        security: effectiveSecurity,
-        sockopt: {
-            tcpFastOpen: true,
-            tcpNoDelay: true
-        }
+        security: effectiveSecurity
     };
 
     if (effectiveSecurity === 'tls') {
@@ -165,27 +162,24 @@ function buildHappJsonConfig(serverInfo, featureKey) {
         streamSettings.realitySettings = {
             serverName: sni,
             fingerprint: fingerprint,
-            publicKey: serverInfo.publicKey || "",
-            shortId: serverInfo.shortId || "",
+            publicKey: publicKey,
+            shortId: shortId,
             spiderX: "/"
         };
     }
 
     if (network === 'ws') {
-        streamSettings.wsSettings = {
-            path: wsPath || "/",
-            ...(sni ? { headers: { Host: sni } } : {})
+        const wsObj = {
+            path: wsPath || "/"
         };
+        if (sni) {
+            wsObj.headers = { Host: sni };
+        }
+        streamSettings.wsSettings = wsObj;
     } else if (network === 'grpc') {
         streamSettings.grpcSettings = {
             serviceName: wsPath ? wsPath.replace(/^\//, '') : "",
             multiMode: true
-        };
-    } else if (network === 'tcp') {
-        streamSettings.tcpSettings = {
-            header: {
-                type: "none"
-            }
         };
     }
 
@@ -196,9 +190,8 @@ function buildHappJsonConfig(serverInfo, featureKey) {
         streamSettings: streamSettings
     };
 
-    // هيكل Xray JSON قياسي بدون inbounds ثابتة تسبب تعارض Address already in use في نواة Happ
+    // هيكل Xray JSON صارم وصحيح 100% بدون أي حقول غير مدعومة تسبب خطأ في النواة
     return {
-        remarks: meta.tag,
         log: {
             loglevel: "warning"
         },
@@ -209,13 +202,11 @@ function buildHappJsonConfig(serverInfo, featureKey) {
             outbound,
             {
                 tag: "direct",
-                protocol: "freedom",
-                settings: {}
+                protocol: "freedom"
             },
             {
                 tag: "block",
-                protocol: "blackhole",
-                settings: {}
+                protocol: "blackhole"
             }
         ],
         routing: {
@@ -302,11 +293,13 @@ function loadDB() {
         data.serverConfig.password = data.serverConfig.uuid;
     }
     if (typeof data.serverConfig.bodySubLink !== 'string') {
-        data.serverConfig.bodySubLink = typeof data.link === 'string' ? data.link : "";
+        data.serverConfig.bodySubLink = typeof data.link === 'string' ? cleanHttpUrl(data.link) : "";
     }
     if (!data.featureJson || typeof data.featureJson !== 'object') data.featureJson = {};
     if (typeof data.link !== 'string') {
         data.link = data.serverConfig.bodySubLink || "";
+    } else {
+        data.link = cleanHttpUrl(data.link);
     }
     return data;
 }
@@ -382,7 +375,7 @@ app.get('/api/maint', (req, res) => {
     });
 });
 
-// 2. مسار تقديم ملف JSON لتطبيق Happ مع ترويسات التحديث التلقائي الفوري
+// 2. مسار تقديم ملف JSON لتطبيق Happ بصيغة http/https مباشرة مع التحديث التلقائي
 app.get('/api/sub/:feature', async (req, res) => {
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
     res.setHeader('Pragma', 'no-cache');
@@ -402,8 +395,16 @@ app.get('/api/sub/:feature', async (req, res) => {
         }
     }
 
-    // في حال وجود رابط اشتراك بودي حقيقي مدخل في لوحة الأدمن، نقوم بجلبه وتمريره مع ترويسات التحديث التلقائي
-    const bodySubLink = (db.serverConfig && db.serverConfig.bodySubLink) || db.link || "";
+    const titleMap = {
+        aim_gloo: "CR7-AIMBOT-GLOO",
+        hs_medkit_revive: "CR7-HEADSHOT-MEDKIT",
+        aim_climb: "CR7-AIMBOT-CLIMB",
+        neck_medkit_revive: "CR7-AIMNECK-REVIVE"
+    };
+    const profileTitle = titleMap[feature] || `CR7-${feature.toUpperCase()}`;
+
+    // إذا تم إدخال رابط اشتراك بودي حقيقي في لوحة الأدمن، نقوم بجلبه وتمريره مع ترويسات التحديث التلقائي
+    const bodySubLink = cleanHttpUrl((db.serverConfig && db.serverConfig.bodySubLink) || db.link || "");
     if (bodySubLink && (bodySubLink.startsWith('http://') || bodySubLink.startsWith('https://')) && !bodySubLink.includes('/api/sub/')) {
         try {
             const upstream = await fetch(bodySubLink, {
@@ -414,7 +415,7 @@ app.get('/api/sub/:feature', async (req, res) => {
             const bodyText = await upstream.text();
             const contentType = upstream.headers.get('content-type') || 'text/plain; charset=utf-8';
             res.setHeader('Content-Type', contentType);
-            res.setHeader('Profile-Title', upstream.headers.get('profile-title') || `CR7-${feature.toUpperCase()}`);
+            res.setHeader('Profile-Title', profileTitle);
             res.setHeader('Profile-Update-Interval', '1');
             res.setHeader('Subscription-Auto-Update', '1');
             res.setHeader('Update-On-Open', 'true');
@@ -437,7 +438,7 @@ app.get('/api/sub/:feature', async (req, res) => {
     }
 
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.setHeader('Profile-Title', `CR7-${feature.toUpperCase()}`);
+    res.setHeader('Profile-Title', profileTitle);
     res.setHeader('Profile-Update-Interval', '1');
     res.setHeader('Subscription-Auto-Update', '1');
     res.setHeader('Update-On-Open', 'true');
@@ -445,7 +446,7 @@ app.get('/api/sub/:feature', async (req, res) => {
     res.send(typeof jsonPayload === 'string' ? jsonPayload : JSON.stringify(jsonPayload, null, 2));
 });
 
-// 3. مسار التحقق من المفتاح وإرجاع رابط اشتراك البودي مع الكود في البانل
+// 3. مسار التحقق من المفتاح وإرجاع روابط http/https النظيفة للبانل (تتسجل أوتوماتيكياً في JSON عند فتح المميزات)
 app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
 
@@ -491,23 +492,13 @@ app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
     const hostHeader = req.get('host');
     const baseUrl = `${proto}://${hostHeader}`;
 
-    const bodySubLink = ((db.serverConfig && db.serverConfig.bodySubLink) || db.link || '').trim();
+    const bodySubLink = cleanHttpUrl((db.serverConfig && db.serverConfig.bodySubLink) || db.link || '');
 
-    // بناء خريطة الروابط التي تمشي مع الكود في البانل
+    // توليد روابط http/https نظيفة لكل ميزة في البانل
     const dynamicLinks = {};
     for (const feat of DEFAULT_FEATURES) {
-        if (db.links && db.links[feat] && db.links[feat].trim() && !db.links[feat].includes('/api/sub/')) {
-            dynamicLinks[feat] = ensureDirectHappUrl(db.links[feat].trim());
-        } else if (bodySubLink) {
-            if (bodySubLink.startsWith('happ://')) {
-                dynamicLinks[feat] = bodySubLink;
-            } else {
-                const subProxyUrl = `${baseUrl}/api/sub/${feat}?key=${rawCode}`;
-                dynamicLinks[feat] = ensureDirectHappUrl(subProxyUrl);
-            }
-        } else if ((db.serverConfig && db.serverConfig.host && db.serverConfig.port) || db.featureJson[feat]) {
-            const subUrl = `${baseUrl}/api/sub/${feat}?key=${rawCode}`;
-            dynamicLinks[feat] = ensureDirectHappUrl(subUrl);
+        if (bodySubLink || (db.serverConfig && db.serverConfig.host && db.serverConfig.port) || db.featureJson[feat]) {
+            dynamicLinks[feat] = `${baseUrl}/api/sub/${feat}?key=${rawCode}`;
         }
     }
 
@@ -515,7 +506,7 @@ app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
     if (requestedFeature && dynamicLinks[requestedFeature]) {
         selectedLink = dynamicLinks[requestedFeature];
     } else {
-        selectedLink = Object.values(dynamicLinks)[0] || ensureDirectHappUrl(bodySubLink) || "";
+        selectedLink = Object.values(dynamicLinks)[0] || bodySubLink || "";
     }
 
     return res.json({
@@ -573,14 +564,14 @@ app.post('/api/admin/maintenance', requireAdmin, (req, res) => {
     res.json({ success: true, maint: db.maint });
 });
 
-// حفظ رابط اشتراك البودي ومعلومات السيرفر الحقيقية بدون أي قيم افتراضية وهمية
+// حفظ رابط اشتراك البودي ومعلومات السيرفر وتوليد JSON نظيف بصيغة http/https
 app.post('/api/admin/links', requireAdmin, (req, res) => {
     const proto = req.headers['x-forwarded-proto'] || req.protocol || 'https';
     const baseUrl = `${proto}://${req.get('host')}`;
 
     if (req.body.serverConfig && typeof req.body.serverConfig === 'object') {
         const pwd = String(req.body.serverConfig.password || req.body.serverConfig.uuid || '').trim();
-        const bodySub = String(req.body.serverConfig.bodySubLink || req.body.link || '').trim();
+        const bodySub = cleanHttpUrl(req.body.serverConfig.bodySubLink || req.body.link || '');
 
         db.serverConfig = {
             host: String(req.body.serverConfig.host || '').trim(),
@@ -597,9 +588,7 @@ app.post('/api/admin/links', requireAdmin, (req, res) => {
             bodySubLink: bodySub
         };
 
-        if (bodySub) {
-            db.link = bodySub;
-        }
+        db.link = bodySub;
 
         if (db.serverConfig.host && db.serverConfig.port) {
             for (const feat of DEFAULT_FEATURES) {
@@ -607,30 +596,20 @@ app.post('/api/admin/links', requireAdmin, (req, res) => {
                 if (built) {
                     db.featureJson[feat] = built;
                 }
-                const rawSub = `${baseUrl}/api/sub/${feat}`;
-                db.links[feat] = ensureDirectHappUrl(rawSub);
+                db.links[feat] = `${baseUrl}/api/sub/${feat}`;
             }
             if (!db.link) {
                 db.link = db.links.aim_gloo;
             }
         } else if (bodySub) {
             for (const feat of DEFAULT_FEATURES) {
-                const rawSub = `${baseUrl}/api/sub/${feat}`;
-                db.links[feat] = bodySub.startsWith('happ://') ? bodySub : ensureDirectHappUrl(rawSub);
-            }
-        }
-    }
-
-    if (req.body.links && typeof req.body.links === 'object') {
-        for (const [k, v] of Object.entries(req.body.links)) {
-            if (typeof v === 'string' && v.trim()) {
-                db.links[k] = ensureDirectHappUrl(v.trim());
+                db.links[feat] = `${baseUrl}/api/sub/${feat}`;
             }
         }
     }
 
     if (typeof req.body.link === 'string') {
-        db.link = req.body.link.trim();
+        db.link = cleanHttpUrl(req.body.link);
         if (db.serverConfig) {
             db.serverConfig.bodySubLink = db.link;
         }

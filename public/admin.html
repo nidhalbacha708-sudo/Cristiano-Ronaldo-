@@ -882,58 +882,6 @@
                 </div>
             </div>
 
-            <!-- قسم معلومات الكونفيغ القابل للطي (مغلق افتراضياً) -->
-            <div class="vault-box">
-                <div class="vault-head">
-                    <span>معلومات الكونفيغ والروابط (Config Info)</span>
-                    <div style="display:flex; gap:6px; align-items:center;">
-                        <button type="button" class="mini-btn accent" onclick="refreshConfigData()">تحديث</button>
-                        <button type="button" class="mini-btn" id="toggleConfigBtn" onclick="toggleConfigSection()">إظهار الكونفيغ</button>
-                    </div>
-                </div>
-
-                <div id="configDetailsBody" class="collapsible-body collapsed">
-                    <div class="vault-desc" style="margin-top:8px;">
-                        اختر الميزة لمعاينة كود JSON الكامل الخاص بحجب الاتصال وتوجيه اللعبة، أو انسخ الرابط المباشر:
-                    </div>
-
-                    <label>1. أيم بوت + ثلجة مقلوبة (aim_gloo):</label>
-                    <div class="link-field-row">
-                        <input type="text" class="mono" id="link_aim_gloo" placeholder="يتم التوليد تلقائياً">
-                        <button type="button" class="mini-btn green" onclick="convertAndCopyDirect('link_aim_gloo')">نسخ مباشر</button>
-                    </div>
-
-                    <label>2. هيد شوت + ميدكت + ريفايف (hs_medkit_revive):</label>
-                    <div class="link-field-row">
-                        <input type="text" class="mono" id="link_hs_medkit_revive" placeholder="يتم التوليد تلقائياً">
-                        <button type="button" class="mini-btn green" onclick="convertAndCopyDirect('link_hs_medkit_revive')">نسخ مباشر</button>
-                    </div>
-
-                    <label>3. أيم بوت + تسلق الدروب (aim_climb):</label>
-                    <div class="link-field-row">
-                        <input type="text" class="mono" id="link_aim_climb" placeholder="يتم التوليد تلقائياً">
-                        <button type="button" class="mini-btn green" onclick="convertAndCopyDirect('link_aim_climb')">نسخ مباشر</button>
-                    </div>
-
-                    <label>4. أيم نك + ميدكت + ريفايف (neck_medkit_revive):</label>
-                    <div class="link-field-row">
-                        <input type="text" class="mono" id="link_neck_medkit_revive" placeholder="يتم التوليد تلقائياً">
-                        <button type="button" class="mini-btn green" onclick="convertAndCopyDirect('link_neck_medkit_revive')">نسخ مباشر</button>
-                    </div>
-
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
-                        <label style="margin:0;">معاينة كود JSON الكامل (Full Blocking JSON):</label>
-                        <select id="previewFeatureSelect" class="mono" style="width:auto; padding:5px 8px; font-size:11px;" onchange="updateJsonPreviewBox()">
-                            <option value="aim_gloo">aim_gloo</option>
-                            <option value="hs_medkit_revive">hs_medkit_revive</option>
-                            <option value="aim_climb">aim_climb</option>
-                            <option value="neck_medkit_revive">neck_medkit_revive</option>
-                        </select>
-                    </div>
-                    <textarea id="jsonPreview" class="mono" rows="10" readonly style="font-size: 11px; direction: ltr; text-align: left; margin-top:6px;"></textarea>
-                </div>
-            </div>
-
             <button class="btn btn-primary" type="button" onclick="saveLink()">
                 <span>حفظ وتوليد JSON</span>
             </button>
@@ -1009,40 +957,7 @@
         document.getElementById('duration').value = el.dataset.hrs;
     }
 
-    function toggleConfigSection() {
-        const body = document.getElementById('configDetailsBody');
-        const btn = document.getElementById('toggleConfigBtn');
-        const isCollapsed = body.classList.toggle('collapsed');
-        btn.textContent = isCollapsed ? 'إظهار الكونفيغ' : 'إغلاق الكونفيغ';
-    }
 
-    function updateJsonPreviewBox() {
-        const feat = document.getElementById('previewFeatureSelect').value || 'aim_gloo';
-        if (featureJsonCache && featureJsonCache[feat]) {
-            document.getElementById('jsonPreview').value = JSON.stringify(featureJsonCache[feat], null, 2);
-        }
-    }
-
-    function toDirectHappLink(url) {
-        if (!url) return '';
-        let clean = url.trim();
-        if (clean.startsWith('happ://')) return clean;
-        if (clean.startsWith('http://') || clean.startsWith('https://')) {
-            return 'happ://add/' + clean;
-        }
-        return clean;
-    }
-
-    function convertAndCopyDirect(inputId) {
-        const el = document.getElementById(inputId);
-        if (!el || !el.value.trim()) {
-            showToast('لا يوجد رابط بعد، احفظ السيرفر أولاً');
-            return;
-        }
-        const direct = toDirectHappLink(el.value);
-        el.value = direct;
-        copyText(direct);
-    }
 
     function apiHeaders() {
         return {
@@ -1127,16 +1042,7 @@
                 document.getElementById('srv_path').value = data.serverConfig.path || '';
                 document.getElementById('srv_body_sub_link').value = data.serverConfig.bodySubLink || data.link || '';
             }
-            if (!silentInputs && data.links) {
-                document.getElementById('link_aim_gloo').value = data.links.aim_gloo || '';
-                document.getElementById('link_hs_medkit_revive').value = data.links.hs_medkit_revive || '';
-                document.getElementById('link_aim_climb').value = data.links.aim_climb || '';
-                document.getElementById('link_neck_medkit_revive').value = data.links.neck_medkit_revive || '';
-            }
-            if (data.featureJson) {
-                featureJsonCache = data.featureJson;
-                updateJsonPreviewBox();
-            }
+
 
             allKeysCache = data.keys || [];
             updateStats(allKeysCache);
@@ -1216,30 +1122,16 @@
             bodySubLink: bodySubLink
         };
 
-        const links = {
-            aim_gloo: document.getElementById('link_aim_gloo').value.trim(),
-            hs_medkit_revive: document.getElementById('link_hs_medkit_revive').value.trim(),
-            aim_climb: document.getElementById('link_aim_climb').value.trim(),
-            neck_medkit_revive: document.getElementById('link_neck_medkit_revive').value.trim()
-        };
+
 
         const res = await fetch('/api/admin/links', {
             method: 'POST',
             headers: apiHeaders(),
-            body: JSON.stringify({ serverConfig, links, link: bodySubLink })
+            body: JSON.stringify({ serverConfig, link: bodySubLink })
         });
         const data = await res.json();
         if (data.success) {
-            if (data.links) {
-                document.getElementById('link_aim_gloo').value = data.links.aim_gloo || '';
-                document.getElementById('link_hs_medkit_revive').value = data.links.hs_medkit_revive || '';
-                document.getElementById('link_aim_climb').value = data.links.aim_climb || '';
-                document.getElementById('link_neck_medkit_revive').value = data.links.neck_medkit_revive || '';
-            }
-            if (data.featureJson) {
-                featureJsonCache = data.featureJson;
-                updateJsonPreviewBox();
-            }
+
             showToast('تم حفظ السيرفر وتوليد كود JSON الكامل بنجاح');
         }
     }

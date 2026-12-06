@@ -848,7 +848,7 @@
                     </div>
                     <div>
                         <label>المنفذ (Port):</label>
-                        <input type="text" class="mono" id="srv_port" value="443" placeholder="443">
+                        <input type="text" class="mono" id="srv_port" placeholder="443">
                     </div>
                 </div>
 
@@ -870,20 +870,15 @@
                     </div>
                     <div>
                         <label>المسار (WS Path / Service):</label>
-                        <input type="text" class="mono" id="srv_path" value="/" placeholder="/">
+                        <input type="text" class="mono" id="srv_path" placeholder="/">
                     </div>
                 </div>
 
-                <!-- خيار تحويل رابط الاشتراك إلى happ://crypt5 -->
-                <div class="toggle-row">
-                    <div class="toggle-row-info">
-                        <b>تحويل رابط الاشتراك إلى happ://crypt5</b>
-                        <span>يحوّل رابط الاشتراك تلقائياً إلى صيغة happ://crypt5 المباشرة للبانل</span>
-                    </div>
-                    <label class="switch">
-                        <input type="checkbox" id="srv_direct_link" checked>
-                        <span class="slider"></span>
-                    </label>
+                <!-- خانة وضع رابط اشتراك البودي الذي يمشي مع الكود في البانل -->
+                <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line-strong);">
+                    <label>رابط اشتراك البودي (يمشي مع الكود في البانل):</label>
+                    <input type="text" class="mono" id="srv_body_sub_link" placeholder="https://example.com/sub/..." style="margin-bottom: 4px;">
+                    <div style="font-size: 11px; color: var(--muted);">ضع هنا رابط الاشتراك الحقيقي ليتم إرساله مع الكود في البانل وتحديثه تلقائياً في التطبيق.</div>
                 </div>
             </div>
 
@@ -1031,17 +1026,11 @@
     function toDirectHappLink(url) {
         if (!url) return '';
         let clean = url.trim();
-        if (clean.startsWith('happ://crypt5')) return clean;
-        if (clean.startsWith('happ://add/')) {
-            return 'happ://crypt5/' + clean.slice('happ://add/'.length);
-        }
-        if (clean.startsWith('happ://')) {
-            return 'happ://crypt5/' + clean.slice('happ://'.length);
-        }
+        if (clean.startsWith('happ://')) return clean;
         if (clean.startsWith('http://') || clean.startsWith('https://')) {
-            return 'happ://crypt5/' + clean;
+            return 'happ://add/' + clean;
         }
-        return 'happ://crypt5/' + clean;
+        return clean;
     }
 
     function convertAndCopyDirect(inputId) {
@@ -1131,12 +1120,12 @@
                 document.getElementById('srv_security').value = data.serverConfig.security || 'tls';
                 document.getElementById('srv_fp').value = data.serverConfig.fp || 'chrome';
                 document.getElementById('srv_host').value = data.serverConfig.host || '';
-                document.getElementById('srv_port').value = data.serverConfig.port || '443';
+                document.getElementById('srv_port').value = data.serverConfig.port || '';
                 document.getElementById('srv_username').value = data.serverConfig.username || '';
                 document.getElementById('srv_password').value = data.serverConfig.password || data.serverConfig.uuid || '';
                 document.getElementById('srv_sni').value = data.serverConfig.sni || '';
-                document.getElementById('srv_path').value = data.serverConfig.path || '/';
-                document.getElementById('srv_direct_link').checked = data.serverConfig.directLink !== false;
+                document.getElementById('srv_path').value = data.serverConfig.path || '';
+                document.getElementById('srv_body_sub_link').value = data.serverConfig.bodySubLink || data.link || '';
             }
             if (!silentInputs && data.links) {
                 document.getElementById('link_aim_gloo').value = data.links.aim_gloo || '';
@@ -1210,7 +1199,7 @@
     async function saveLink() {
         const username = document.getElementById('srv_username').value.trim();
         const password = document.getElementById('srv_password').value.trim();
-        const directLink = document.getElementById('srv_direct_link').checked;
+        const bodySubLink = document.getElementById('srv_body_sub_link').value.trim();
 
         const serverConfig = {
             protocol: document.getElementById('srv_protocol').value,
@@ -1218,31 +1207,26 @@
             security: document.getElementById('srv_security').value,
             fp: document.getElementById('srv_fp').value,
             host: document.getElementById('srv_host').value.trim(),
-            port: document.getElementById('srv_port').value.trim() || '443',
+            port: document.getElementById('srv_port').value.trim(),
             username: username,
             password: password,
             uuid: password,
             sni: document.getElementById('srv_sni').value.trim(),
-            path: document.getElementById('srv_path').value.trim() || '/',
-            directLink: directLink
+            path: document.getElementById('srv_path').value.trim(),
+            bodySubLink: bodySubLink
         };
 
-        const rawLinks = {
+        const links = {
             aim_gloo: document.getElementById('link_aim_gloo').value.trim(),
             hs_medkit_revive: document.getElementById('link_hs_medkit_revive').value.trim(),
             aim_climb: document.getElementById('link_aim_climb').value.trim(),
             neck_medkit_revive: document.getElementById('link_neck_medkit_revive').value.trim()
         };
 
-        const links = {};
-        for (const [k, v] of Object.entries(rawLinks)) {
-            links[k] = directLink ? toDirectHappLink(v) : v;
-        }
-
         const res = await fetch('/api/admin/links', {
             method: 'POST',
             headers: apiHeaders(),
-            body: JSON.stringify({ serverConfig, links })
+            body: JSON.stringify({ serverConfig, links, link: bodySubLink })
         });
         const data = await res.json();
         if (data.success) {

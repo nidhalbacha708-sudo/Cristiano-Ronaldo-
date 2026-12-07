@@ -6,7 +6,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // كلمة مرور لوحة الإدارة
-const ADMIN_PASSWORD = process.env.ADMIN_PASS || "CR7ADMIN2026";
+const ADMIN_PASSWORD = process.env.ADMIN_PASS || "CR7";
 
 // مسار حفظ البيانات
 const DATA_DIR = process.env.DATA_DIR || (fs.existsSync('/data') ? '/data' : __dirname);

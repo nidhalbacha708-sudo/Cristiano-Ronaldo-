@@ -405,6 +405,73 @@
             line-height: 1.5;
         }
 
+        /* Collapsible Config Info */
+        .collapsible-body.collapsed {
+            display: none;
+        }
+
+        /* Toggle Switch Row */
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #040913;
+            border: 1px solid var(--line-strong);
+            border-radius: 9px;
+            padding: 11px 13px;
+            margin-top: 12px;
+            gap: 10px;
+        }
+        .toggle-row-info b {
+            display: block;
+            font-size: 13px;
+            color: #fff;
+        }
+        .toggle-row-info span {
+            display: block;
+            font-size: 11px;
+            color: var(--muted);
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 26px;
+            flex-shrink: 0;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #162640;
+            transition: .25s;
+            border-radius: 26px;
+            border: 1px solid var(--line-strong);
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #fff;
+            transition: .25s;
+            border-radius: 50%;
+        }
+        .switch input:checked + .slider {
+            background-color: var(--accent);
+            border-color: var(--accent-bright);
+        }
+        .switch input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
         /* Link row with copy/test */
         .link-field-row {
             display: flex;
@@ -713,24 +780,25 @@
         </div>
     </div>
 
-    <!-- ==================== تبويب 3: السيرفر وروابط الميزات ==================== -->
+    <!-- ==================== تبويب 3: منشئ JSON والسيرفر ==================== -->
     <div class="tab-pane" id="pane-links">
         <div class="card">
             <div class="card-head">
                 <h2 class="card-title">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    <span>إعداد السيرفر وروابط Happ المباشرة</span>
+                    <span>إعداد السيرفر وكونفيغ Happ</span>
                 </h2>
-                <button class="mini-btn accent" onclick="refreshConfigData()">تحديث</button>
+                <button class="mini-btn accent" onclick="refreshConfigData()">تحديث الكونفيغ</button>
             </div>
 
+            <!-- معلومات السيرفر الاساسية -->
             <div class="vault-box">
                 <div class="vault-head">
                     <span>بيانات السيرفر (Server &amp; TLS)</span>
-                    <span class="badge-vault">HTTP/HTTPS + JSON</span>
+                    <span class="badge-vault">TLS + FULL JSON</span>
                 </div>
                 <div class="vault-desc">
-                    أدخل معلومات السيرفر، وسيقوم النظام بتوليد ملف <b>JSON</b> النظيف وإظهار روابط كل ميزة أدناه بصيغة <b>http / https</b> مباشرة مع مسارها (/api/sub/...).
+                    أدخل بيانات السيرفر (بما في ذلك TLS / SNI / Fingerprint / ALPN لتشغيل اللعبة بدون حظر) وسيولّد النظام كود JSON كامل لكل ميزة.
                 </div>
 
                 <div class="row-2">
@@ -780,7 +848,7 @@
                     </div>
                     <div>
                         <label>المنفذ (Port):</label>
-                        <input type="text" class="mono" id="srv_port" placeholder="443">
+                        <input type="text" class="mono" id="srv_port" value="443" placeholder="443">
                     </div>
                 </div>
 
@@ -802,49 +870,94 @@
                     </div>
                     <div>
                         <label>المسار (WS Path / Service):</label>
-                        <input type="text" class="mono" id="srv_path" placeholder="/">
+                        <input type="text" class="mono" id="srv_path" value="/" placeholder="/">
                     </div>
                 </div>
+
+                <!-- خيارات التحديث التلقائي والتحويل إلى رابط مباشر -->
+                <div class="toggle-row">
+                    <div class="toggle-row-info">
+                        <b>Update on Open (تحديث تلقائي عند الفتح)</b>
+                        <span>يجبر تطبيق Happ على تحديث الكونفيغ تلقائياً عند كل فتح للتطبيق</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="srv_update_on_open" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-row">
+                    <div class="toggle-row-info">
+                        <b>تحويل رابط الاشتراك إلى رابط مباشر (Direct Link)</b>
+                        <span>استيراد فوري بدون فتح صفحة الإعدادات أو إغلاقها يدوياً</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="srv_direct_link" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
             </div>
 
-            <!-- روابط المميزات الأربعة قابلة للتعديل والنسخ -->
+            <!-- قسم معلومات الكونفيغ القابل للطي (مغلق افتراضياً) -->
             <div class="vault-box">
                 <div class="vault-head">
-                    <span>روابط الميزات المُولّدة (قابلة للتعديل والنسخ)</span>
-                    <span class="badge-vault">4 FEATURES</span>
-                </div>
-                <div class="vault-desc">
-                    يتم توليد هذه الروابط تلقائياً بعد الحفظ، ويمكنك أيضاً تعديل أي رابط منها يدوياً إذا أردت.
-                </div>
-
-                <label>1. أيم بوت + ثلج مقلوب (aim_gloo):</label>
-                <div class="link-field-row">
-                    <input type="text" class="mono" id="link_aim_gloo" placeholder="https://.../api/sub/aim_gloo">
-                    <button type="button" class="mini-btn accent" onclick="copyText(document.getElementById('link_aim_gloo').value)">نسخ</button>
+                    <span>معلومات الكونفيغ والروابط (Config Info)</span>
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <button type="button" class="mini-btn accent" onclick="refreshConfigData()">تحديث</button>
+                        <button type="button" class="mini-btn" id="toggleConfigBtn" onclick="toggleConfigSection()">إظهار الكونفيغ</button>
+                    </div>
                 </div>
 
-                <label>2. هيدشوت + دم سريع (hs_medkit_revive):</label>
-                <div class="link-field-row">
-                    <input type="text" class="mono" id="link_hs_medkit_revive" placeholder="https://.../api/sub/hs_medkit_revive">
-                    <button type="button" class="mini-btn accent" onclick="copyText(document.getElementById('link_hs_medkit_revive').value)">نسخ</button>
-                </div>
+                <div id="configDetailsBody" class="collapsible-body collapsed">
+                    <div class="vault-desc" style="margin-top:8px;">
+                        اختر الميزة لمعاينة كود JSON الكامل الخاص بحجب الاتصال وتوجيه اللعبة، أو انسخ الرابط المباشر:
+                    </div>
 
-                <label>3. أيم بوت + تسلق (aim_climb):</label>
-                <div class="link-field-row">
-                    <input type="text" class="mono" id="link_aim_climb" placeholder="https://.../api/sub/aim_climb">
-                    <button type="button" class="mini-btn accent" onclick="copyText(document.getElementById('link_aim_climb').value)">نسخ</button>
-                </div>
+                    <label>1. أيم بوت + ثلجة مقلوبة (aim_gloo):</label>
+                    <div class="link-field-row">
+                        <input type="text" class="mono" id="link_aim_gloo" placeholder="يتم التوليد تلقائياً">
+                        <button type="button" class="mini-btn green" onclick="convertAndCopyDirect('link_aim_gloo')">نسخ مباشر</button>
+                    </div>
 
-                <label>4. أيم رقبة + إنعاش (neck_medkit_revive):</label>
-                <div class="link-field-row">
-                    <input type="text" class="mono" id="link_neck_medkit_revive" placeholder="https://.../api/sub/neck_medkit_revive">
-                    <button type="button" class="mini-btn accent" onclick="copyText(document.getElementById('link_neck_medkit_revive').value)">نسخ</button>
+                    <label>2. هيد شوت + ميدكت + ريفايف (hs_medkit_revive):</label>
+                    <div class="link-field-row">
+                        <input type="text" class="mono" id="link_hs_medkit_revive" placeholder="يتم التوليد تلقائياً">
+                        <button type="button" class="mini-btn green" onclick="convertAndCopyDirect('link_hs_medkit_revive')">نسخ مباشر</button>
+                    </div>
+
+                    <label>3. أيم بوت + تسلق الدروب (aim_climb):</label>
+                    <div class="link-field-row">
+                        <input type="text" class="mono" id="link_aim_climb" placeholder="يتم التوليد تلقائياً">
+                        <button type="button" class="mini-btn green" onclick="convertAndCopyDirect('link_aim_climb')">نسخ مباشر</button>
+                    </div>
+
+                    <label>4. أيم نك + ميدكت + ريفايف (neck_medkit_revive):</label>
+                    <div class="link-field-row">
+                        <input type="text" class="mono" id="link_neck_medkit_revive" placeholder="يتم التوليد تلقائياً">
+                        <button type="button" class="mini-btn green" onclick="convertAndCopyDirect('link_neck_medkit_revive')">نسخ مباشر</button>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+                        <label style="margin:0;">معاينة كود JSON الكامل (Full Blocking JSON):</label>
+                        <select id="previewFeatureSelect" class="mono" style="width:auto; padding:5px 8px; font-size:11px;" onchange="updateJsonPreviewBox()">
+                            <option value="aim_gloo">aim_gloo</option>
+                            <option value="hs_medkit_revive">hs_medkit_revive</option>
+                            <option value="aim_climb">aim_climb</option>
+                            <option value="neck_medkit_revive">neck_medkit_revive</option>
+                        </select>
+                    </div>
+                    <textarea id="jsonPreview" class="mono" rows="10" readonly style="font-size: 11px; direction: ltr; text-align: left; margin-top:6px;"></textarea>
                 </div>
             </div>
 
-            <button class="btn btn-primary" type="button" onclick="saveLink()">
-                <span>حفظ السيرفر وتوليد الروابط وملف JSON</span>
-            </button>
+            <div class="row-2">
+                <button class="btn btn-secondary" type="button" onclick="triggerUpdateOnOpenNow()">
+                    <span>Update on Open</span>
+                </button>
+                <button class="btn btn-primary" type="button" onclick="saveLink()">
+                    <span>حفظ وتوليد JSON</span>
+                </button>
+            </div>
         </div>
     </div>
 
@@ -894,6 +1007,7 @@
     let adminPass = sessionStorage.getItem('cr7_admin_pass') || '';
     let isMaintenanceActive = false;
     let allKeysCache = [];
+    let featureJsonCache = {};
     let autoRefreshTimer = null;
 
     let toastTimer;
@@ -914,6 +1028,40 @@
         document.querySelectorAll('.dur-pill').forEach(p => p.classList.remove('active'));
         el.classList.add('active');
         document.getElementById('duration').value = el.dataset.hrs;
+    }
+
+    function toggleConfigSection() {
+        const body = document.getElementById('configDetailsBody');
+        const btn = document.getElementById('toggleConfigBtn');
+        const isCollapsed = body.classList.toggle('collapsed');
+        btn.textContent = isCollapsed ? 'إظهار الكونفيغ' : 'إغلاق الكونفيغ';
+    }
+
+    function updateJsonPreviewBox() {
+        const feat = document.getElementById('previewFeatureSelect').value || 'aim_gloo';
+        if (featureJsonCache && featureJsonCache[feat]) {
+            document.getElementById('jsonPreview').value = JSON.stringify(featureJsonCache[feat], null, 2);
+        }
+    }
+
+    function toDirectHappLink(url) {
+        if (!url) return '';
+        let clean = url.trim();
+        if (clean.startsWith('http://') || clean.startsWith('https://')) {
+            return 'happ://add/' + clean;
+        }
+        return clean;
+    }
+
+    function convertAndCopyDirect(inputId) {
+        const el = document.getElementById(inputId);
+        if (!el || !el.value.trim()) {
+            showToast('لا يوجد رابط بعد، احفظ السيرفر أولاً');
+            return;
+        }
+        const direct = toDirectHappLink(el.value);
+        el.value = direct;
+        copyText(direct);
     }
 
     function apiHeaders() {
@@ -992,18 +1140,23 @@
                 document.getElementById('srv_security').value = data.serverConfig.security || 'tls';
                 document.getElementById('srv_fp').value = data.serverConfig.fp || 'chrome';
                 document.getElementById('srv_host').value = data.serverConfig.host || '';
-                document.getElementById('srv_port').value = data.serverConfig.port || '';
+                document.getElementById('srv_port').value = data.serverConfig.port || '443';
                 document.getElementById('srv_username').value = data.serverConfig.username || '';
                 document.getElementById('srv_password').value = data.serverConfig.password || data.serverConfig.uuid || '';
                 document.getElementById('srv_sni').value = data.serverConfig.sni || '';
-                document.getElementById('srv_path').value = data.serverConfig.path || '';
+                document.getElementById('srv_path').value = data.serverConfig.path || '/';
+                document.getElementById('srv_update_on_open').checked = data.serverConfig.updateOnOpen !== false;
+                document.getElementById('srv_direct_link').checked = data.serverConfig.directLink !== false;
             }
-
             if (!silentInputs && data.links) {
                 document.getElementById('link_aim_gloo').value = data.links.aim_gloo || '';
                 document.getElementById('link_hs_medkit_revive').value = data.links.hs_medkit_revive || '';
                 document.getElementById('link_aim_climb').value = data.links.aim_climb || '';
                 document.getElementById('link_neck_medkit_revive').value = data.links.neck_medkit_revive || '';
+            }
+            if (data.featureJson) {
+                featureJsonCache = data.featureJson;
+                updateJsonPreviewBox();
             }
 
             allKeysCache = data.keys || [];
@@ -1020,8 +1173,14 @@
     async function refreshConfigData() {
         const ok = await loadSettings(false, false);
         if (ok) {
-            showToast('تم تحديث بيانات السيرفر والروابط');
+            showToast('تم تحديث بيانات السيرفر والكونفيغ');
         }
+    }
+
+    async function triggerUpdateOnOpenNow() {
+        document.getElementById('srv_update_on_open').checked = true;
+        document.getElementById('srv_direct_link').checked = true;
+        await saveLink(true);
     }
 
     function updateStats(keys) {
@@ -1056,7 +1215,7 @@
     function copyText(txt) {
         if (!txt) return;
         navigator.clipboard.writeText(txt);
-        showToast('تم النسخ بنجاح');
+        showToast('تم النسخ: ' + txt);
     }
 
     function copyKey() {
@@ -1064,9 +1223,11 @@
         if (txt.startsWith('CR7-')) copyText(txt);
     }
 
-    async function saveLink() {
+    async function saveLink(isUpdateOnOpenAction = false) {
         const username = document.getElementById('srv_username').value.trim();
         const password = document.getElementById('srv_password').value.trim();
+        const directLink = document.getElementById('srv_direct_link').checked;
+        const updateOnOpen = document.getElementById('srv_update_on_open').checked;
 
         const serverConfig = {
             protocol: document.getElementById('srv_protocol').value,
@@ -1074,20 +1235,27 @@
             security: document.getElementById('srv_security').value,
             fp: document.getElementById('srv_fp').value,
             host: document.getElementById('srv_host').value.trim(),
-            port: document.getElementById('srv_port').value.trim(),
+            port: document.getElementById('srv_port').value.trim() || '443',
             username: username,
             password: password,
             uuid: password,
             sni: document.getElementById('srv_sni').value.trim(),
-            path: document.getElementById('srv_path').value.trim()
+            path: document.getElementById('srv_path').value.trim() || '/',
+            updateOnOpen: updateOnOpen,
+            directLink: directLink
         };
 
-        const links = {
+        const rawLinks = {
             aim_gloo: document.getElementById('link_aim_gloo').value.trim(),
             hs_medkit_revive: document.getElementById('link_hs_medkit_revive').value.trim(),
             aim_climb: document.getElementById('link_aim_climb').value.trim(),
             neck_medkit_revive: document.getElementById('link_neck_medkit_revive').value.trim()
         };
+
+        const links = {};
+        for (const [k, v] of Object.entries(rawLinks)) {
+            links[k] = directLink ? toDirectHappLink(v) : v;
+        }
 
         const res = await fetch('/api/admin/links', {
             method: 'POST',
@@ -1102,7 +1270,11 @@
                 document.getElementById('link_aim_climb').value = data.links.aim_climb || '';
                 document.getElementById('link_neck_medkit_revive').value = data.links.neck_medkit_revive || '';
             }
-            showToast('تم حفظ السيرفر وتوليد الروابط وملف JSON بنجاح');
+            if (data.featureJson) {
+                featureJsonCache = data.featureJson;
+                updateJsonPreviewBox();
+            }
+            showToast(isUpdateOnOpenAction ? 'تم تفعيل Update on Open وتحديث الروابط' : 'تم حفظ السيرفر وتوليد كود JSON الكامل بنجاح');
         }
     }
 

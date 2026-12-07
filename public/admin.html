@@ -635,7 +635,7 @@
         </button>
         <button class="nav-btn" data-tab="links" onclick="switchTab('links')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            <span>الاشتراك</span>
+            <span>السيرفر</span>
         </button>
         <button class="nav-btn" data-tab="sys" onclick="switchTab('sys')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -694,32 +694,102 @@
         </div>
     </div>
 
-    <!-- ==================== تبويب 3: رابط الاشتراك فقط ==================== -->
+    <!-- ==================== تبويب 3: معلومات السيرفر فقط ==================== -->
     <div class="tab-pane" id="pane-links">
         <div class="card">
             <div class="card-head">
                 <h2 class="card-title">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    <span>رابط الاشتراك الأساسي (Happ)</span>
+                    <span>إعداد بيانات السيرفر (JSON Auto)</span>
                 </h2>
                 <button class="mini-btn accent" onclick="refreshConfigData()">تحديث</button>
             </div>
 
             <div class="vault-box">
                 <div class="vault-head">
-                    <span>رابط الاشتراك (Subscription URL)</span>
-                    <span class="badge-vault">AUTO-CRYPT5 + JSON</span>
+                    <span>بيانات السيرفر (Server &amp; TLS)</span>
+                    <span class="badge-vault">HTTP /API/SUB + JSON</span>
                 </div>
                 <div class="vault-desc">
-                    ضع رابط الاشتراك الخاص بك هنا فقط. السيرفر سيقوم تلقائياً في الخفاء بتوليد روابط المميزات (JSON) وربطها بهذا الاشتراك وتشفيرها بصيغة <b>happ://crypt5</b>.
+                    أدخل معلومات السيرفر هنا فقط، وسيقوم السيرفر تلقائياً بتوليد روابط <b>http/https/api/sub</b> وملف <b>JSON</b> النظيف والمتوافق مع النواة في الخفاء.
                 </div>
 
-                <label>رابط الاشتراك:</label>
-                <input type="text" class="mono" id="srv_body_sub_link" placeholder="https://example.com/sub/..." style="margin-bottom: 4px;">
+                <div class="row-2">
+                    <div>
+                        <label>البروتوكول:</label>
+                        <select id="srv_protocol" class="mono">
+                            <option value="vless">VLESS</option>
+                            <option value="vmess">VMess</option>
+                            <option value="trojan">Trojan</option>
+                            <option value="socks">SOCKS5</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>نوع الشبكة:</label>
+                        <select id="srv_network" class="mono">
+                            <option value="ws">WebSocket (WS)</option>
+                            <option value="tcp">TCP</option>
+                            <option value="grpc">gRPC</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div>
+                        <label>التشفير (Security / TLS):</label>
+                        <select id="srv_security" class="mono">
+                            <option value="tls">TLS (مُفعّل للعبة)</option>
+                            <option value="reality">REALITY</option>
+                            <option value="none">بدون تشفير (None)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>بصمة TLS (Fingerprint):</label>
+                        <select id="srv_fp" class="mono">
+                            <option value="chrome">chrome</option>
+                            <option value="android">android</option>
+                            <option value="ios">ios</option>
+                            <option value="randomized">randomized</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div>
+                        <label>عنوان السيرفر (Host / IP):</label>
+                        <input type="text" class="mono" id="srv_host" placeholder="example.com">
+                    </div>
+                    <div>
+                        <label>المنفذ (Port):</label>
+                        <input type="text" class="mono" id="srv_port" placeholder="443">
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div>
+                        <label>اسم المستخدم (Username):</label>
+                        <input type="text" class="mono" id="srv_username" placeholder="user_cr7">
+                    </div>
+                    <div>
+                        <label>كلمة المرور (Password / UUID):</label>
+                        <input type="text" class="mono" id="srv_password" placeholder="UUID أو كلمة المرور">
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div>
+                        <label>SNI / Host Header:</label>
+                        <input type="text" class="mono" id="srv_sni" placeholder="sni.example.com">
+                    </div>
+                    <div>
+                        <label>المسار (WS Path / Service):</label>
+                        <input type="text" class="mono" id="srv_path" placeholder="/">
+                    </div>
+                </div>
             </div>
 
             <button class="btn btn-primary" type="button" onclick="saveLink()">
-                <span>حفظ وربط الاشتراك</span>
+                <span>حفظ بيانات السيرفر وتوليد JSON</span>
             </button>
         </div>
     </div>
@@ -862,9 +932,17 @@
             }
             updateMaintenanceUI();
 
-            if (!silentInputs) {
-                const subVal = (data.serverConfig && data.serverConfig.bodySubLink) || data.link || '';
-                document.getElementById('srv_body_sub_link').value = subVal;
+            if (!silentInputs && data.serverConfig) {
+                document.getElementById('srv_protocol').value = data.serverConfig.protocol || 'vless';
+                document.getElementById('srv_network').value = data.serverConfig.network || 'ws';
+                document.getElementById('srv_security').value = data.serverConfig.security || 'tls';
+                document.getElementById('srv_fp').value = data.serverConfig.fp || 'chrome';
+                document.getElementById('srv_host').value = data.serverConfig.host || '';
+                document.getElementById('srv_port').value = data.serverConfig.port || '';
+                document.getElementById('srv_username').value = data.serverConfig.username || '';
+                document.getElementById('srv_password').value = data.serverConfig.password || data.serverConfig.uuid || '';
+                document.getElementById('srv_sni').value = data.serverConfig.sni || '';
+                document.getElementById('srv_path').value = data.serverConfig.path || '';
             }
 
             allKeysCache = data.keys || [];
@@ -881,7 +959,7 @@
     async function refreshConfigData() {
         const ok = await loadSettings(false, false);
         if (ok) {
-            showToast('تم تحديث رابط الاشتراك');
+            showToast('تم تحديث بيانات السيرفر');
         }
     }
 
@@ -926,19 +1004,31 @@
     }
 
     async function saveLink() {
-        const bodySubLink = document.getElementById('srv_body_sub_link').value.trim();
+        const username = document.getElementById('srv_username').value.trim();
+        const password = document.getElementById('srv_password').value.trim();
+
+        const serverConfig = {
+            protocol: document.getElementById('srv_protocol').value,
+            network: document.getElementById('srv_network').value,
+            security: document.getElementById('srv_security').value,
+            fp: document.getElementById('srv_fp').value,
+            host: document.getElementById('srv_host').value.trim(),
+            port: document.getElementById('srv_port').value.trim(),
+            username: username,
+            password: password,
+            uuid: password,
+            sni: document.getElementById('srv_sni').value.trim(),
+            path: document.getElementById('srv_path').value.trim()
+        };
 
         const res = await fetch('/api/admin/links', {
             method: 'POST',
             headers: apiHeaders(),
-            body: JSON.stringify({
-                link: bodySubLink,
-                serverConfig: { bodySubLink: bodySubLink }
-            })
+            body: JSON.stringify({ serverConfig })
         });
         const data = await res.json();
         if (data.success) {
-            showToast('تم حفظ رابط الاشتراك وربطه تلقائياً في الخفاء');
+            showToast('تم حفظ السيرفر وتوليد JSON والروابط في الخفاء بنجاح');
         }
     }
 

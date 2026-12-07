@@ -42,6 +42,15 @@ function cleanHttpUrl(rawUrl) {
     return clean;
 }
 
+// تحويل رابط الاشتراك إلى صيغة happ://crypt5 المشفرة لتطبيق Happ
+function toHappCrypt5(subUrl) {
+    const clean = String(subUrl || '').trim();
+    if (!clean) return '';
+    if (clean.startsWith('happ://')) return clean;
+    const encoded = Buffer.from(clean, 'utf8').toString('base64');
+    return `happ://crypt5/${encoded}`;
+}
+
 // بناء كود JSON قياسي 100% متوافق مع نواة Xray-core / Happ بدون أي حقول تسبب خطأ في النواة
 function buildHappJsonConfig(serverInfo, featureKey) {
     const host = (serverInfo.host || '').trim();
@@ -141,7 +150,6 @@ function buildHappJsonConfig(serverInfo, featureKey) {
         };
     }
 
-    // تحديد التشفير الصحيح لتجنب خطأ نواة Xray (مثلاً REALITY بدون publicKey يرفضه Xray)
     let effectiveSecurity = (protocol === 'socks') ? 'none' : security;
     if (effectiveSecurity === 'reality' && !publicKey) {
         effectiveSecurity = 'tls';
@@ -190,7 +198,6 @@ function buildHappJsonConfig(serverInfo, featureKey) {
         streamSettings: streamSettings
     };
 
-    // هيكل Xray JSON صارم وصحيح 100% بدون أي حقول غير مدعومة تسبب خطأ في النواة
     return {
         log: {
             loglevel: "warning"
@@ -375,7 +382,7 @@ app.get('/api/maint', (req, res) => {
     });
 });
 
-// 2. مسار تقديم ملف JSON لتطبيق Happ بصيغة http/https مباشرة مع التحديث التلقائي
+// 2. مسار تقديم ملف الاشتراك أو JSON لتطبيق Happ تلقائياً في الخفاء
 app.get('/api/sub/:feature', async (req, res) => {
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
     res.setHeader('Pragma', 'no-cache');
@@ -403,7 +410,7 @@ app.get('/api/sub/:feature', async (req, res) => {
     };
     const profileTitle = titleMap[feature] || `CR7-${feature.toUpperCase()}`;
 
-    // إذا تم إدخال رابط اشتراك بودي حقيقي في لوحة الأدمن، نقوم بجلبه وتمريره مع ترويسات التحديث التلقائي
+    // إذا تم وضع رابط الاشتراك في لوحة الأدمن، يرتبط به تلقائياً ويجلب بياناته
     const bodySubLink = cleanHttpUrl((db.serverConfig && db.serverConfig.bodySubLink) || db.link || "");
     if (bodySubLink && (bodySubLink.startsWith('http://') || bodySubLink.startsWith('https://')) && !bodySubLink.includes('/api/sub/')) {
         try {
@@ -434,7 +441,7 @@ app.get('/api/sub/:feature', async (req, res) => {
     }
 
     if (!jsonPayload) {
-        return res.status(404).json({ error: "لم يتم إعداد بيانات السيرفر أو رابط اشتراك البودي بعد." });
+        return res.status(404).json({ error: "لم يتم وضع رابط الاشتراك في لوحة الإدارة بعد." });
     }
 
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -446,7 +453,7 @@ app.get('/api/sub/:feature', async (req, res) => {
     res.send(typeof jsonPayload === 'string' ? jsonPayload : JSON.stringify(jsonPayload, null, 2));
 });
 
-// 3. مسار التحقق من المفتاح وإرجاع روابط http/https النظيفة للبانل (تتسجل أوتوماتيكياً في JSON عند فتح المميزات)
+// 3. مسار التحقق من المفتاح: يولد روابط المميزات في الخفاء ويربطها بالاشتراك ويرجعها بصيغة happ://crypt5
 app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
 
@@ -494,11 +501,12 @@ app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
 
     const bodySubLink = cleanHttpUrl((db.serverConfig && db.serverConfig.bodySubLink) || db.link || '');
 
-    // توليد روابط http/https نظيفة لكل ميزة في البانل
+    // توليد روابط المميزات في الخفاء وتحويلها لصيغة happ://crypt5
     const dynamicLinks = {};
     for (const feat of DEFAULT_FEATURES) {
         if (bodySubLink || (db.serverConfig && db.serverConfig.host && db.serverConfig.port) || db.featureJson[feat]) {
-            dynamicLinks[feat] = `${baseUrl}/api/sub/${feat}?key=${rawCode}`;
+            const rawSubUrl = `${baseUrl}/api/sub/${feat}?key=${rawCode}`;
+            dynamicLinks[feat] = toHappCrypt5(rawSubUrl);
         }
     }
 
@@ -506,7 +514,7 @@ app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
     if (requestedFeature && dynamicLinks[requestedFeature]) {
         selectedLink = dynamicLinks[requestedFeature];
     } else {
-        selectedLink = Object.values(dynamicLinks)[0] || bodySubLink || "";
+        selectedLink = Object.values(dynamicLinks)[0] || (bodySubLink ? toHappCrypt5(bodySubLink) : "");
     }
 
     return res.json({
@@ -564,54 +572,29 @@ app.post('/api/admin/maintenance', requireAdmin, (req, res) => {
     res.json({ success: true, maint: db.maint });
 });
 
-// حفظ رابط اشتراك البودي ومعلومات السيرفر وتوليد JSON نظيف بصيغة http/https
+// حفظ رابط الاشتراك فقط وربط المميزات به تلقائياً في الخفاء بصيغة happ://crypt5
 app.post('/api/admin/links', requireAdmin, (req, res) => {
     const proto = req.headers['x-forwarded-proto'] || req.protocol || 'https';
     const baseUrl = `${proto}://${req.get('host')}`;
 
-    if (req.body.serverConfig && typeof req.body.serverConfig === 'object') {
-        const pwd = String(req.body.serverConfig.password || req.body.serverConfig.uuid || '').trim();
-        const bodySub = cleanHttpUrl(req.body.serverConfig.bodySubLink || req.body.link || '');
+    const incomingSub = (req.body.serverConfig && req.body.serverConfig.bodySubLink) || req.body.link || '';
+    const bodySub = cleanHttpUrl(incomingSub);
 
-        db.serverConfig = {
-            host: String(req.body.serverConfig.host || '').trim(),
-            port: String(req.body.serverConfig.port || '').trim(),
-            username: String(req.body.serverConfig.username || '').trim(),
-            password: pwd,
-            uuid: pwd,
-            sni: String(req.body.serverConfig.sni || '').trim(),
-            path: String(req.body.serverConfig.path || '').trim(),
-            protocol: String(req.body.serverConfig.protocol || 'vless').trim(),
-            network: String(req.body.serverConfig.network || 'ws').trim(),
-            security: String(req.body.serverConfig.security || 'tls').trim(),
-            fp: String(req.body.serverConfig.fp || 'chrome').trim(),
-            bodySubLink: bodySub
-        };
-
-        db.link = bodySub;
-
-        if (db.serverConfig.host && db.serverConfig.port) {
-            for (const feat of DEFAULT_FEATURES) {
-                const built = buildHappJsonConfig(db.serverConfig, feat);
-                if (built) {
-                    db.featureJson[feat] = built;
-                }
-                db.links[feat] = `${baseUrl}/api/sub/${feat}`;
-            }
-            if (!db.link) {
-                db.link = db.links.aim_gloo;
-            }
-        } else if (bodySub) {
-            for (const feat of DEFAULT_FEATURES) {
-                db.links[feat] = `${baseUrl}/api/sub/${feat}`;
-            }
-        }
+    if (!db.serverConfig || typeof db.serverConfig !== 'object') {
+        db.serverConfig = {};
     }
+    db.serverConfig.bodySubLink = bodySub;
+    db.link = bodySub;
 
-    if (typeof req.body.link === 'string') {
-        db.link = cleanHttpUrl(req.body.link);
-        if (db.serverConfig) {
-            db.serverConfig.bodySubLink = db.link;
+    if (bodySub) {
+        for (const feat of DEFAULT_FEATURES) {
+            db.links[feat] = toHappCrypt5(`${baseUrl}/api/sub/${feat}`);
+        }
+    } else if (db.serverConfig.host && db.serverConfig.port) {
+        for (const feat of DEFAULT_FEATURES) {
+            const built = buildHappJsonConfig(db.serverConfig, feat);
+            if (built) db.featureJson[feat] = built;
+            db.links[feat] = toHappCrypt5(`${baseUrl}/api/sub/${feat}`);
         }
     }
 
@@ -619,8 +602,7 @@ app.post('/api/admin/links', requireAdmin, (req, res) => {
     res.json({
         success: true,
         link: db.link,
-        links: db.links,
-        featureJson: db.featureJson
+        links: db.links
     });
 });
 

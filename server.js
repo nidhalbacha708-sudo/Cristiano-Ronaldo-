@@ -32,6 +32,16 @@ const DEFAULT_FEATURES = [
     'neck_medkit_revive'
 ];
 
+// تنظيف رابط الاشتراك وإبقائه بصيغة http:// أو https:// فقط مع مساره بدون أي بادئة happ://
+function formatCleanHttpLink(rawUrl) {
+    let clean = String(rawUrl || '').trim();
+    if (!clean) return '';
+    if (clean.startsWith('happ://add/')) {
+        clean = clean.slice('happ://add/'.length);
+    }
+    return clean;
+}
+
 // بناء كود JSON نظيف 100% متوافق مع نواة Xray-core / Happ بدون أي سطر يعرقل النواة
 function buildHappJsonConfig(serverInfo, featureKey) {
     const host = (serverInfo.host || '').trim();
@@ -396,7 +406,7 @@ app.get('/api/sub/:feature', (req, res) => {
     res.send(typeof jsonPayload === 'string' ? jsonPayload : JSON.stringify(jsonPayload, null, 2));
 });
 
-// 3. مسار التحقق من المفتاح وإرجاع روابط http/https/api/sub النظيفة للبانل
+// 3. مسار التحقق من المفتاح وإرجاع روابط http/https فقط مع مسار /api/sub لكل ميزة
 app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
 
@@ -442,11 +452,18 @@ app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
     const hostHeader = req.get('host');
     const baseUrl = `${proto}://${hostHeader}`;
 
-    // توليد روابط http/https/api/sub نظيفة لكل ميزة في الخفاء
     const dynamicLinks = {};
     for (const feat of DEFAULT_FEATURES) {
-        if ((db.serverConfig && db.serverConfig.host && db.serverConfig.port) || db.featureJson[feat]) {
-            dynamicLinks[feat] = `${baseUrl}/api/sub/${feat}?key=${rawCode}`;
+        const savedCustom = db.links && db.links[feat] ? String(db.links[feat]).trim() : '';
+        if (savedCustom) {
+            let targetUrl = savedCustom;
+            if (targetUrl.includes('/api/sub/')) {
+                const basePart = targetUrl.replace(/^happ:\/\/add\//, '').split('?')[0];
+                targetUrl = `${basePart}?key=${rawCode}`;
+            }
+            dynamicLinks[feat] = formatCleanHttpLink(targetUrl);
+        } else if ((db.serverConfig && db.serverConfig.host && db.serverConfig.port) || db.featureJson[feat]) {
+            dynamicLinks[feat] = formatCleanHttpLink(`${baseUrl}/api/sub/${feat}?key=${rawCode}`);
         }
     }
 
@@ -512,7 +529,7 @@ app.post('/api/admin/maintenance', requireAdmin, (req, res) => {
     res.json({ success: true, maint: db.maint });
 });
 
-// حفظ بيانات السيرفر فقط وتوليد ملفات JSON وروابط http/https/api/sub في الخفاء
+// حفظ بيانات السيرفر وتوليد/تحديث الروابط الأربعة بصيغة http/https فقط مع مسار /api/sub/...
 app.post('/api/admin/links', requireAdmin, (req, res) => {
     const proto = req.headers['x-forwarded-proto'] || req.protocol || 'https';
     const baseUrl = `${proto}://${req.get('host')}`;
@@ -540,11 +557,20 @@ app.post('/api/admin/links', requireAdmin, (req, res) => {
                 if (built) {
                     db.featureJson[feat] = built;
                 }
-                db.links[feat] = `${baseUrl}/api/sub/${feat}`;
             }
-            db.link = db.links.aim_gloo;
         }
     }
+
+    const incomingLinks = (req.body.links && typeof req.body.links === 'object') ? req.body.links : {};
+    for (const feat of DEFAULT_FEATURES) {
+        const manualVal = String(incomingLinks[feat] || '').trim();
+        if (manualVal) {
+            db.links[feat] = formatCleanHttpLink(manualVal);
+        } else if (db.serverConfig && db.serverConfig.host && db.serverConfig.port) {
+            db.links[feat] = formatCleanHttpLink(`${baseUrl}/api/sub/${feat}`);
+        }
+    }
+    db.link = db.links.aim_gloo || '';
 
     saveDB(db);
     res.json({

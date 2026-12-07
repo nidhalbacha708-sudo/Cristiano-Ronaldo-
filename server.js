@@ -32,26 +32,7 @@ const DEFAULT_FEATURES = [
     'neck_medkit_revive'
 ];
 
-// إبقاء الرابط بصيغة http/https نظيفة بدون happ://
-function cleanHttpUrl(rawUrl) {
-    let clean = String(rawUrl || '').trim();
-    if (!clean) return '';
-    if (clean.startsWith('happ://add/')) {
-        clean = clean.slice('happ://add/'.length);
-    }
-    return clean;
-}
-
-// تحويل رابط الاشتراك إلى صيغة happ://crypt5 المشفرة لتطبيق Happ
-function toHappCrypt5(subUrl) {
-    const clean = String(subUrl || '').trim();
-    if (!clean) return '';
-    if (clean.startsWith('happ://')) return clean;
-    const encoded = Buffer.from(clean, 'utf8').toString('base64');
-    return `happ://crypt5/${encoded}`;
-}
-
-// بناء كود JSON قياسي 100% متوافق مع نواة Xray-core / Happ بدون أي حقول تسبب خطأ في النواة
+// بناء كود JSON نظيف 100% متوافق مع نواة Xray-core / Happ بدون أي سطر يعرقل النواة
 function buildHappJsonConfig(serverInfo, featureKey) {
     const host = (serverInfo.host || '').trim();
     const port = parseInt(serverInfo.port, 10);
@@ -198,6 +179,7 @@ function buildHappJsonConfig(serverInfo, featureKey) {
         streamSettings: streamSettings
     };
 
+    // هيكل Xray JSON نظيف بدون geosite/geoip أو حقول خارجية تعرقل النواة
     return {
         log: {
             loglevel: "warning"
@@ -221,13 +203,7 @@ function buildHappJsonConfig(serverInfo, featureKey) {
             rules: [
                 {
                     type: "field",
-                    ip: ["geoip:private"],
-                    outboundTag: "direct"
-                },
-                {
-                    type: "field",
                     domain: [
-                        "geosite:category-ads-all",
                         "domain:crashlytics.com",
                         "domain:app-measurement.com"
                     ],
@@ -272,8 +248,7 @@ function loadDB() {
                 protocol: "vless",
                 network: "ws",
                 security: "tls",
-                fp: "chrome",
-                bodySubLink: ""
+                fp: "chrome"
             },
             featureJson: {}
         };
@@ -292,22 +267,13 @@ function loadDB() {
             protocol: "vless",
             network: "ws",
             security: "tls",
-            fp: "chrome",
-            bodySubLink: ""
+            fp: "chrome"
         };
     }
     if (!data.serverConfig.password && data.serverConfig.uuid) {
         data.serverConfig.password = data.serverConfig.uuid;
     }
-    if (typeof data.serverConfig.bodySubLink !== 'string') {
-        data.serverConfig.bodySubLink = typeof data.link === 'string' ? cleanHttpUrl(data.link) : "";
-    }
     if (!data.featureJson || typeof data.featureJson !== 'object') data.featureJson = {};
-    if (typeof data.link !== 'string') {
-        data.link = data.serverConfig.bodySubLink || "";
-    } else {
-        data.link = cleanHttpUrl(data.link);
-    }
     return data;
 }
 
@@ -382,8 +348,8 @@ app.get('/api/maint', (req, res) => {
     });
 });
 
-// 2. مسار تقديم ملف الاشتراك أو JSON لتطبيق Happ تلقائياً في الخفاء
-app.get('/api/sub/:feature', async (req, res) => {
+// 2. مسار تقديم ملف JSON لتطبيق Happ بصيغة http/https مباشرة مع التحديث التلقائي
+app.get('/api/sub/:feature', (req, res) => {
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
     res.setHeader('Pragma', 'no-cache');
     res.setHeader('Expires', '0');
@@ -410,29 +376,6 @@ app.get('/api/sub/:feature', async (req, res) => {
     };
     const profileTitle = titleMap[feature] || `CR7-${feature.toUpperCase()}`;
 
-    // إذا تم وضع رابط الاشتراك في لوحة الأدمن، يرتبط به تلقائياً ويجلب بياناته
-    const bodySubLink = cleanHttpUrl((db.serverConfig && db.serverConfig.bodySubLink) || db.link || "");
-    if (bodySubLink && (bodySubLink.startsWith('http://') || bodySubLink.startsWith('https://')) && !bodySubLink.includes('/api/sub/')) {
-        try {
-            const upstream = await fetch(bodySubLink, {
-                headers: {
-                    'User-Agent': req.headers['user-agent'] || 'Happ/1.0'
-                }
-            });
-            const bodyText = await upstream.text();
-            const contentType = upstream.headers.get('content-type') || 'text/plain; charset=utf-8';
-            res.setHeader('Content-Type', contentType);
-            res.setHeader('Profile-Title', profileTitle);
-            res.setHeader('Profile-Update-Interval', '1');
-            res.setHeader('Subscription-Auto-Update', '1');
-            res.setHeader('Update-On-Open', 'true');
-            res.setHeader('Subscription-Userinfo', upstream.headers.get('subscription-userinfo') || `upload=0; download=0; total=107374182400; expire=${expireUnix}`);
-            return res.status(upstream.status).send(bodyText);
-        } catch (err) {
-            console.error('Upstream body sub fetch error:', err.message);
-        }
-    }
-
     let jsonPayload = null;
     if (db.serverConfig && db.serverConfig.host && db.serverConfig.port) {
         jsonPayload = buildHappJsonConfig(db.serverConfig, feature);
@@ -441,7 +384,7 @@ app.get('/api/sub/:feature', async (req, res) => {
     }
 
     if (!jsonPayload) {
-        return res.status(404).json({ error: "لم يتم وضع رابط الاشتراك في لوحة الإدارة بعد." });
+        return res.status(404).json({ error: "لم يتم إعداد بيانات السيرفر بعد." });
     }
 
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -453,7 +396,7 @@ app.get('/api/sub/:feature', async (req, res) => {
     res.send(typeof jsonPayload === 'string' ? jsonPayload : JSON.stringify(jsonPayload, null, 2));
 });
 
-// 3. مسار التحقق من المفتاح: يولد روابط المميزات في الخفاء ويربطها بالاشتراك ويرجعها بصيغة happ://crypt5
+// 3. مسار التحقق من المفتاح وإرجاع روابط http/https/api/sub النظيفة للبانل
 app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
 
@@ -499,14 +442,11 @@ app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
     const hostHeader = req.get('host');
     const baseUrl = `${proto}://${hostHeader}`;
 
-    const bodySubLink = cleanHttpUrl((db.serverConfig && db.serverConfig.bodySubLink) || db.link || '');
-
-    // توليد روابط المميزات في الخفاء وتحويلها لصيغة happ://crypt5
+    // توليد روابط http/https/api/sub نظيفة لكل ميزة في الخفاء
     const dynamicLinks = {};
     for (const feat of DEFAULT_FEATURES) {
-        if (bodySubLink || (db.serverConfig && db.serverConfig.host && db.serverConfig.port) || db.featureJson[feat]) {
-            const rawSubUrl = `${baseUrl}/api/sub/${feat}?key=${rawCode}`;
-            dynamicLinks[feat] = toHappCrypt5(rawSubUrl);
+        if ((db.serverConfig && db.serverConfig.host && db.serverConfig.port) || db.featureJson[feat]) {
+            dynamicLinks[feat] = `${baseUrl}/api/sub/${feat}?key=${rawCode}`;
         }
     }
 
@@ -514,7 +454,7 @@ app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
     if (requestedFeature && dynamicLinks[requestedFeature]) {
         selectedLink = dynamicLinks[requestedFeature];
     } else {
-        selectedLink = Object.values(dynamicLinks)[0] || (bodySubLink ? toHappCrypt5(bodySubLink) : "");
+        selectedLink = Object.values(dynamicLinks)[0] || "";
     }
 
     return res.json({
@@ -572,29 +512,37 @@ app.post('/api/admin/maintenance', requireAdmin, (req, res) => {
     res.json({ success: true, maint: db.maint });
 });
 
-// حفظ رابط الاشتراك فقط وربط المميزات به تلقائياً في الخفاء بصيغة happ://crypt5
+// حفظ بيانات السيرفر فقط وتوليد ملفات JSON وروابط http/https/api/sub في الخفاء
 app.post('/api/admin/links', requireAdmin, (req, res) => {
     const proto = req.headers['x-forwarded-proto'] || req.protocol || 'https';
     const baseUrl = `${proto}://${req.get('host')}`;
 
-    const incomingSub = (req.body.serverConfig && req.body.serverConfig.bodySubLink) || req.body.link || '';
-    const bodySub = cleanHttpUrl(incomingSub);
+    if (req.body.serverConfig && typeof req.body.serverConfig === 'object') {
+        const pwd = String(req.body.serverConfig.password || req.body.serverConfig.uuid || '').trim();
 
-    if (!db.serverConfig || typeof db.serverConfig !== 'object') {
-        db.serverConfig = {};
-    }
-    db.serverConfig.bodySubLink = bodySub;
-    db.link = bodySub;
+        db.serverConfig = {
+            host: String(req.body.serverConfig.host || '').trim(),
+            port: String(req.body.serverConfig.port || '').trim(),
+            username: String(req.body.serverConfig.username || '').trim(),
+            password: pwd,
+            uuid: pwd,
+            sni: String(req.body.serverConfig.sni || '').trim(),
+            path: String(req.body.serverConfig.path || '').trim(),
+            protocol: String(req.body.serverConfig.protocol || 'vless').trim(),
+            network: String(req.body.serverConfig.network || 'ws').trim(),
+            security: String(req.body.serverConfig.security || 'tls').trim(),
+            fp: String(req.body.serverConfig.fp || 'chrome').trim()
+        };
 
-    if (bodySub) {
-        for (const feat of DEFAULT_FEATURES) {
-            db.links[feat] = toHappCrypt5(`${baseUrl}/api/sub/${feat}`);
-        }
-    } else if (db.serverConfig.host && db.serverConfig.port) {
-        for (const feat of DEFAULT_FEATURES) {
-            const built = buildHappJsonConfig(db.serverConfig, feat);
-            if (built) db.featureJson[feat] = built;
-            db.links[feat] = toHappCrypt5(`${baseUrl}/api/sub/${feat}`);
+        if (db.serverConfig.host && db.serverConfig.port) {
+            for (const feat of DEFAULT_FEATURES) {
+                const built = buildHappJsonConfig(db.serverConfig, feat);
+                if (built) {
+                    db.featureJson[feat] = built;
+                }
+                db.links[feat] = `${baseUrl}/api/sub/${feat}`;
+            }
+            db.link = db.links.aim_gloo;
         }
     }
 
@@ -602,7 +550,8 @@ app.post('/api/admin/links', requireAdmin, (req, res) => {
     res.json({
         success: true,
         link: db.link,
-        links: db.links
+        links: db.links,
+        featureJson: db.featureJson
     });
 });
 

@@ -42,7 +42,7 @@ function ensureDirectHappUrl(rawUrl) {
     return clean;
 }
 
-// بناء كود JSON كامل ومتوافق 100% مع Xray / Happ مع دعم TLS الكامل وقواعد حجب الاتصال الكاملة
+// بناء كود JSON نظيف ومُحدّث لأحدث نواة Xray-core / Happ بدون أي سطر يعرقل النواة
 function buildHappJsonConfig(serverInfo, featureKey) {
     const host = (serverInfo.host || '').trim();
     const port = parseInt(serverInfo.port, 10) || 443;
@@ -55,61 +55,36 @@ function buildHappJsonConfig(serverInfo, featureKey) {
     const security = (serverInfo.security || 'tls').toLowerCase();
     const fingerprint = (serverInfo.fp || 'chrome').trim() || 'chrome';
 
-    // قواعد حجب الاتصال وتوجيه البورتات/الدومينات الكاملة لكل ميزة في اللعبة
     const featureProfiles = {
         aim_gloo: {
-            tag: "CR7-AIMBOT-GLOO",
             dns: ["1.1.1.1", "1.0.0.1"],
             strategy: "IPIfNonMatch",
-            domainMatcher: "hybrid",
-            blockTcpPorts: "80,443,8080,8443",
-            blockUdpPorts: "443,53",
-            proxyPorts: "10000-65535,30000-45000",
             blockDomains: [
-                "geosite:category-ads-all",
                 "domain:crashlytics.com",
                 "domain:app-measurement.com",
                 "domain:firebaselogging.googleapis.com"
             ]
         },
         hs_medkit_revive: {
-            tag: "CR7-HEADSHOT-MEDKIT",
             dns: ["8.8.8.8", "8.8.4.4"],
             strategy: "AsIs",
-            domainMatcher: "hybrid",
-            blockTcpPorts: "80,8080",
-            blockUdpPorts: "443",
-            proxyPorts: "10000-65535,20000-50000",
             blockDomains: [
-                "geosite:category-ads-all",
                 "domain:crashlytics.com",
                 "domain:sentry.io"
             ]
         },
         aim_climb: {
-            tag: "CR7-AIMBOT-CLIMB",
             dns: ["1.0.0.1", "1.1.1.1"],
             strategy: "IPIfNonMatch",
-            domainMatcher: "hybrid",
-            blockTcpPorts: "80,443,8080",
-            blockUdpPorts: "443",
-            proxyPorts: "10000-65535",
             blockDomains: [
-                "geosite:category-ads-all",
                 "domain:crashlytics.com",
                 "domain:app-measurement.com"
             ]
         },
         neck_medkit_revive: {
-            tag: "CR7-AIMNECK-REVIVE",
             dns: ["9.9.9.9", "149.112.112.112"],
             strategy: "AsIs",
-            domainMatcher: "hybrid",
-            blockTcpPorts: "80,8080,8443",
-            blockUdpPorts: "443",
-            proxyPorts: "10000-65535",
             blockDomains: [
-                "geosite:category-ads-all",
                 "domain:crashlytics.com",
                 "domain:firebaselogging.googleapis.com"
             ]
@@ -117,17 +92,14 @@ function buildHappJsonConfig(serverInfo, featureKey) {
     };
 
     const meta = featureProfiles[featureKey] || {
-        tag: "CR7-MASTER",
         dns: ["1.1.1.1", "8.8.8.8"],
         strategy: "IPIfNonMatch",
-        domainMatcher: "hybrid",
-        blockTcpPorts: "80,8080",
-        blockUdpPorts: "443",
-        proxyPorts: "10000-65535",
-        blockDomains: ["geosite:category-ads-all"]
+        blockDomains: [
+            "domain:crashlytics.com",
+            "domain:app-measurement.com"
+        ]
     };
 
-    // بناء إعدادات Outbound صحيحة 100% حسب البروتوكول
     let outboundSettings = {};
     if (protocol === 'trojan') {
         outboundSettings = {
@@ -135,8 +107,7 @@ function buildHappJsonConfig(serverInfo, featureKey) {
                 {
                     address: host,
                     port: port,
-                    password: password,
-                    ...(username ? { email: username } : {})
+                    password: password
                 }
             ]
         };
@@ -160,15 +131,13 @@ function buildHappJsonConfig(serverInfo, featureKey) {
                         {
                             id: password,
                             alterId: 0,
-                            security: "auto",
-                            ...(username ? { email: username } : {})
+                            security: "auto"
                         }
                     ]
                 }
             ]
         };
     } else {
-        // VLESS (الافتراضي)
         outboundSettings = {
             vnext: [
                 {
@@ -177,8 +146,7 @@ function buildHappJsonConfig(serverInfo, featureKey) {
                     users: [
                         {
                             id: password,
-                            encryption: "none",
-                            ...(username ? { email: username } : {})
+                            encryption: "none"
                         }
                     ]
                 }
@@ -186,16 +154,10 @@ function buildHappJsonConfig(serverInfo, featureKey) {
         };
     }
 
-    // إعدادات TLS و Stream الكاملة لتشغيل اللعبة بدون تقطيع أو رفض شهادة
     const effectiveSecurity = (protocol === 'socks') ? 'none' : security;
     const streamSettings = {
         network: network,
-        security: effectiveSecurity,
-        sockopt: {
-            tcpFastOpen: true,
-            tcpNoDelay: true,
-            tcpKeepAliveInterval: 15
-        }
+        security: effectiveSecurity
     };
 
     if (effectiveSecurity === 'tls') {
@@ -239,16 +201,10 @@ function buildHappJsonConfig(serverInfo, featureKey) {
         tag: "proxy",
         protocol: protocol,
         settings: outboundSettings,
-        streamSettings: streamSettings,
-        mux: {
-            enabled: false,
-            concurrency: -1
-        }
+        streamSettings: streamSettings
     };
 
-    // بناء ملف JSON الكامل (Inbounds + DNS + Outbounds + Routing Rules لحجب الاتصال وتوجيه اللعبة)
     return {
-        remarks: meta.tag,
         log: {
             loglevel: "warning"
         },
@@ -256,31 +212,6 @@ function buildHappJsonConfig(serverInfo, featureKey) {
             servers: meta.dns,
             queryStrategy: "UseIPv4"
         },
-        inbounds: [
-            {
-                tag: "socks-in",
-                port: 10808,
-                listen: "127.0.0.1",
-                protocol: "socks",
-                sniffing: {
-                    enabled: true,
-                    destOverride: ["http", "tls", "quic"]
-                },
-                settings: {
-                    auth: "noauth",
-                    udp: true
-                }
-            },
-            {
-                tag: "http-in",
-                port: 10809,
-                listen: "127.0.0.1",
-                protocol: "http",
-                settings: {
-                    allowTransparent: false
-                }
-            }
-        ],
         outbounds: [
             outbound,
             {
@@ -292,45 +223,16 @@ function buildHappJsonConfig(serverInfo, featureKey) {
             },
             {
                 tag: "block",
-                protocol: "blackhole",
-                settings: {
-                    response: {
-                        type: "http"
-                    }
-                }
+                protocol: "blackhole"
             }
         ],
         routing: {
             domainStrategy: meta.strategy,
-            domainMatcher: meta.domainMatcher,
             rules: [
-                {
-                    type: "field",
-                    ip: ["geoip:private"],
-                    outboundTag: "direct"
-                },
                 {
                     type: "field",
                     domain: meta.blockDomains,
                     outboundTag: "block"
-                },
-                {
-                    type: "field",
-                    network: "udp",
-                    port: meta.blockUdpPorts,
-                    outboundTag: "block"
-                },
-                {
-                    type: "field",
-                    network: "tcp",
-                    port: meta.blockTcpPorts,
-                    outboundTag: "block"
-                },
-                {
-                    type: "field",
-                    network: "tcp,udp",
-                    port: meta.proxyPorts,
-                    outboundTag: "proxy"
                 },
                 {
                     type: "field",

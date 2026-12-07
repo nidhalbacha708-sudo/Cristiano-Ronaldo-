@@ -405,6 +405,16 @@
             line-height: 1.5;
         }
 
+        /* Link row with copy/test */
+        .link-field-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .link-field-row input {
+            flex: 1;
+        }
+
         /* Maintenance Status */
         .maint-banner {
             display: flex;
@@ -514,6 +524,15 @@
         }
         .mini-btn.accent:hover {
             background: rgba(0, 136, 255, 0.28);
+            color: #fff;
+        }
+        .mini-btn.green {
+            background: rgba(0, 230, 118, 0.14);
+            border-color: rgba(0, 230, 118, 0.4);
+            color: var(--green);
+        }
+        .mini-btn.green:hover {
+            background: rgba(0, 230, 118, 0.26);
             color: #fff;
         }
         .mini-btn.del { background: rgba(255, 59, 92, 0.12); border-color: rgba(255, 59, 92, 0.35); color: #ff6b84; }
@@ -694,13 +713,13 @@
         </div>
     </div>
 
-    <!-- ==================== تبويب 3: معلومات السيرفر فقط ==================== -->
+    <!-- ==================== تبويب 3: السيرفر وروابط الميزات ==================== -->
     <div class="tab-pane" id="pane-links">
         <div class="card">
             <div class="card-head">
                 <h2 class="card-title">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    <span>إعداد بيانات السيرفر (JSON Auto)</span>
+                    <span>إعداد السيرفر وروابط Happ المباشرة</span>
                 </h2>
                 <button class="mini-btn accent" onclick="refreshConfigData()">تحديث</button>
             </div>
@@ -708,10 +727,10 @@
             <div class="vault-box">
                 <div class="vault-head">
                     <span>بيانات السيرفر (Server &amp; TLS)</span>
-                    <span class="badge-vault">HTTP /API/SUB + JSON</span>
+                    <span class="badge-vault">HTTP/HTTPS + JSON</span>
                 </div>
                 <div class="vault-desc">
-                    أدخل معلومات السيرفر هنا فقط، وسيقوم السيرفر تلقائياً بتوليد روابط <b>http/https/api/sub</b> وملف <b>JSON</b> النظيف والمتوافق مع النواة في الخفاء.
+                    أدخل معلومات السيرفر، وسيقوم النظام بتوليد ملف <b>JSON</b> النظيف وإظهار روابط كل ميزة أدناه بصيغة <b>http / https</b> مباشرة مع مسارها (/api/sub/...).
                 </div>
 
                 <div class="row-2">
@@ -788,8 +807,43 @@
                 </div>
             </div>
 
+            <!-- روابط المميزات الأربعة قابلة للتعديل والنسخ -->
+            <div class="vault-box">
+                <div class="vault-head">
+                    <span>روابط الميزات المُولّدة (قابلة للتعديل والنسخ)</span>
+                    <span class="badge-vault">4 FEATURES</span>
+                </div>
+                <div class="vault-desc">
+                    يتم توليد هذه الروابط تلقائياً بعد الحفظ، ويمكنك أيضاً تعديل أي رابط منها يدوياً إذا أردت.
+                </div>
+
+                <label>1. أيم بوت + ثلج مقلوب (aim_gloo):</label>
+                <div class="link-field-row">
+                    <input type="text" class="mono" id="link_aim_gloo" placeholder="https://.../api/sub/aim_gloo">
+                    <button type="button" class="mini-btn accent" onclick="copyText(document.getElementById('link_aim_gloo').value)">نسخ</button>
+                </div>
+
+                <label>2. هيدشوت + دم سريع (hs_medkit_revive):</label>
+                <div class="link-field-row">
+                    <input type="text" class="mono" id="link_hs_medkit_revive" placeholder="https://.../api/sub/hs_medkit_revive">
+                    <button type="button" class="mini-btn accent" onclick="copyText(document.getElementById('link_hs_medkit_revive').value)">نسخ</button>
+                </div>
+
+                <label>3. أيم بوت + تسلق (aim_climb):</label>
+                <div class="link-field-row">
+                    <input type="text" class="mono" id="link_aim_climb" placeholder="https://.../api/sub/aim_climb">
+                    <button type="button" class="mini-btn accent" onclick="copyText(document.getElementById('link_aim_climb').value)">نسخ</button>
+                </div>
+
+                <label>4. أيم رقبة + إنعاش (neck_medkit_revive):</label>
+                <div class="link-field-row">
+                    <input type="text" class="mono" id="link_neck_medkit_revive" placeholder="https://.../api/sub/neck_medkit_revive">
+                    <button type="button" class="mini-btn accent" onclick="copyText(document.getElementById('link_neck_medkit_revive').value)">نسخ</button>
+                </div>
+            </div>
+
             <button class="btn btn-primary" type="button" onclick="saveLink()">
-                <span>حفظ بيانات السيرفر وتوليد JSON</span>
+                <span>حفظ السيرفر وتوليد الروابط وملف JSON</span>
             </button>
         </div>
     </div>
@@ -945,6 +999,13 @@
                 document.getElementById('srv_path').value = data.serverConfig.path || '';
             }
 
+            if (!silentInputs && data.links) {
+                document.getElementById('link_aim_gloo').value = data.links.aim_gloo || '';
+                document.getElementById('link_hs_medkit_revive').value = data.links.hs_medkit_revive || '';
+                document.getElementById('link_aim_climb').value = data.links.aim_climb || '';
+                document.getElementById('link_neck_medkit_revive').value = data.links.neck_medkit_revive || '';
+            }
+
             allKeysCache = data.keys || [];
             updateStats(allKeysCache);
             filterKeys();
@@ -959,7 +1020,7 @@
     async function refreshConfigData() {
         const ok = await loadSettings(false, false);
         if (ok) {
-            showToast('تم تحديث بيانات السيرفر');
+            showToast('تم تحديث بيانات السيرفر والروابط');
         }
     }
 
@@ -995,7 +1056,7 @@
     function copyText(txt) {
         if (!txt) return;
         navigator.clipboard.writeText(txt);
-        showToast('تم النسخ: ' + txt);
+        showToast('تم النسخ بنجاح');
     }
 
     function copyKey() {
@@ -1021,14 +1082,27 @@
             path: document.getElementById('srv_path').value.trim()
         };
 
+        const links = {
+            aim_gloo: document.getElementById('link_aim_gloo').value.trim(),
+            hs_medkit_revive: document.getElementById('link_hs_medkit_revive').value.trim(),
+            aim_climb: document.getElementById('link_aim_climb').value.trim(),
+            neck_medkit_revive: document.getElementById('link_neck_medkit_revive').value.trim()
+        };
+
         const res = await fetch('/api/admin/links', {
             method: 'POST',
             headers: apiHeaders(),
-            body: JSON.stringify({ serverConfig })
+            body: JSON.stringify({ serverConfig, links })
         });
         const data = await res.json();
         if (data.success) {
-            showToast('تم حفظ السيرفر وتوليد JSON والروابط في الخفاء بنجاح');
+            if (data.links) {
+                document.getElementById('link_aim_gloo').value = data.links.aim_gloo || '';
+                document.getElementById('link_hs_medkit_revive').value = data.links.hs_medkit_revive || '';
+                document.getElementById('link_aim_climb').value = data.links.aim_climb || '';
+                document.getElementById('link_neck_medkit_revive').value = data.links.neck_medkit_revive || '';
+            }
+            showToast('تم حفظ السيرفر وتوليد الروابط وملف JSON بنجاح');
         }
     }
 

@@ -9,23 +9,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #03060c;
-            --surface: #070d17;
-            --surface-2: #0b1424;
-            --surface-3: #0f1c33;
-            --line: #15253d;
-            --line-strong: #1e3b66;
-            --fg: #e6eef8;
-            --muted: #7388a8;
-            --faint: #3f526e;
-            --accent: #0088ff;
-            --accent-bright: #33a3ff;
-            --accent-deep: #063970;
-            --green: #00e676;
-            --warn: #f0b13c;
-            --danger: #ff3b5c;
-            --font-ar: 'Cairo', Tahoma, sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
+            --bg: #03060c; --surface: #070d17; --surface-2: #0b1424; --surface-3: #0f1c33;
+            --line: #15253d; --line-strong: #1e3b66; --fg: #e6eef8; --muted: #7388a8;
+            --faint: #3f526e; --accent: #0088ff; --accent-bright: #33a3ff;
+            --accent-deep: #063970; --green: #00e676; --warn: #f0b13c; --danger: #ff3b5c;
+            --font-ar: 'Cairo', Tahoma, sans-serif; --font-mono: 'JetBrains Mono', monospace;
         }
         *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         html, body { min-height: 100%; margin: 0; padding: 0; }
@@ -36,66 +24,35 @@
                 linear-gradient(rgba(21, 37, 61, 0.22) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(21, 37, 61, 0.22) 1px, transparent 1px);
             background-size: 100% 100%, 28px 28px, 28px 28px;
-            color: var(--fg);
-            font-family: var(--font-ar);
-            padding: 16px 14px 48px;
-            line-height: 1.55;
+            color: var(--fg); font-family: var(--font-ar);
+            padding: 16px 14px 48px; line-height: 1.55;
         }
         .mono { font-family: var(--font-mono); }
         .container { max-width: 560px; margin: 0 auto; }
 
-        /* ---------- Auth Screen ---------- */
-        .auth-wrap {
-            min-height: calc(100vh - 64px);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
+        .auth-wrap { min-height: calc(100vh - 64px); display: flex; flex-direction: column; justify-content: center; align-items: center; }
         .auth-card {
-            width: 100%;
-            max-width: 420px;
+            width: 100%; max-width: 420px;
             background: linear-gradient(180deg, rgba(11, 20, 36, 0.95), rgba(6, 11, 20, 0.98));
-            border: 1px solid var(--line-strong);
-            border-radius: 14px;
+            border: 1px solid var(--line-strong); border-radius: 14px;
             padding: 28px 22px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 30px rgba(0, 136, 255, 0.12);
-            position: relative;
-            overflow: hidden;
+            position: relative; overflow: hidden;
         }
         .auth-card::before {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 2px;
+            content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
             background: linear-gradient(90deg, transparent, var(--accent), transparent);
         }
-        .emblem-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 22px;
-        }
-        .emblem-svg {
-            width: 84px;
-            height: 84px;
-            filter: drop-shadow(0 0 18px rgba(0, 136, 255, 0.45));
-            animation: floatLogo 5s ease-in-out infinite;
-        }
-        @keyframes floatLogo {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
-        }
+        .emblem-box { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 22px; }
+        .emblem-svg { width: 84px; height: 84px; filter: drop-shadow(0 0 18px rgba(0, 136, 255, 0.45)); animation: floatLogo 5s ease-in-out infinite; }
+        @keyframes floatLogo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
         .brand-title { font-size: 18px; font-weight: 800; letter-spacing: 0.04em; color: #fff; }
         .brand-title span { color: var(--accent); }
         .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.22em; text-transform: uppercase; }
 
-        /* ---------- Top Header ---------- */
         .topbar {
             display: flex; align-items: center; justify-content: space-between;
-            background: rgba(7, 13, 23, 0.88);
-            backdrop-filter: blur(10px);
+            background: rgba(7, 13, 23, 0.88); backdrop-filter: blur(10px);
             border: 1px solid var(--line); border-radius: 12px;
             padding: 10px 14px; margin-bottom: 14px;
             position: sticky; top: 10px; z-index: 30;
@@ -105,39 +62,24 @@
         .topbar-brand svg { width: 32px; height: 32px; filter: drop-shadow(0 0 8px rgba(0, 136, 255, 0.5)); }
         .topbar-info b { display: block; font-size: 14px; color: #fff; line-height: 1.2; }
         .topbar-info span { font-size: 11px; color: var(--accent-bright); display: flex; align-items: center; gap: 5px; }
-        .pulse-dot {
-            width: 6px; height: 6px; border-radius: 50%;
-            background: var(--green);
-            box-shadow: 0 0 8px var(--green);
-            display: inline-block;
-        }
+        .pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); display: inline-block; }
         .btn-logout {
             background: rgba(255, 59, 92, 0.12); color: #ff6b84;
             border: 1px solid rgba(255, 59, 92, 0.35);
-            padding: 7px 12px; border-radius: 8px;
-            font-size: 12px; font-weight: 700; font-family: inherit;
-            cursor: pointer; transition: 0.2s; width: auto;
+            padding: 7px 12px; border-radius: 8px; font-size: 12px;
+            font-weight: 700; font-family: inherit; cursor: pointer; transition: 0.2s; width: auto;
         }
         .btn-logout:hover { background: rgba(255, 59, 92, 0.24); color: #fff; }
 
-        /* ---------- Stats ---------- */
         .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-        .stat-box {
-            background: linear-gradient(180deg, var(--surface-2), var(--surface));
-            border: 1px solid var(--line); border-radius: 10px; padding: 12px 10px; text-align: center;
-        }
+        .stat-box { background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--line); border-radius: 10px; padding: 12px 10px; text-align: center; }
         .stat-val { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: #fff; line-height: 1.2; }
         .stat-val.blue { color: var(--accent-bright); }
         .stat-val.green { color: var(--green); }
         .stat-val.warn { color: var(--warn); }
         .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
 
-        /* ---------- Tabs ---------- */
-        .nav-tabs {
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-            background: var(--surface); border: 1px solid var(--line);
-            padding: 6px; border-radius: 11px; margin-bottom: 16px;
-        }
+        .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--surface); border: 1px solid var(--line); padding: 6px; border-radius: 11px; margin-bottom: 16px; }
         .nav-btn {
             background: transparent; border: 1px solid transparent; color: var(--muted);
             padding: 9px 4px; border-radius: 8px; font-size: 12px; font-weight: 700;
@@ -155,18 +97,13 @@
         .tab-pane.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* ---------- Cards & Forms ---------- */
         .card {
             background: linear-gradient(180deg, #08101e, #050a14);
             border: 1px solid var(--line-strong); border-radius: 12px;
             padding: 18px; margin-bottom: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
-            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55); position: relative;
         }
-        .card-head {
-            display: flex; align-items: center; justify-content: space-between;
-            margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); gap: 8px;
-        }
+        .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); gap: 8px; }
         .card-title { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 800; color: #fff; margin: 0; }
         .card-title svg { width: 20px; height: 20px; color: var(--accent-bright); filter: drop-shadow(0 0 6px rgba(0, 136, 255, 0.4)); }
         label { display: block; margin: 10px 0 5px; font-size: 12px; font-weight: 600; color: var(--muted); }
@@ -178,49 +115,26 @@
             transition: border-color 0.2s, box-shadow 0.2s;
         }
         input.mono { font-family: var(--font-mono); direction: ltr; text-align: left; font-size: 13px; }
-        select:focus, input:focus, textarea:focus {
-            outline: none; border-color: var(--accent);
-            box-shadow: 0 0 0 2px rgba(0, 136, 255, 0.2);
-        }
+        select:focus, input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(0, 136, 255, 0.2); }
 
         .dur-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-        .dur-pill {
-            background: var(--surface-2); border: 1px solid var(--line-strong);
-            color: var(--muted); padding: 10px 6px; border-radius: 8px;
-            font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; transition: 0.18s;
-        }
+        .dur-pill { background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--muted); padding: 10px 6px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; transition: 0.18s; }
         .dur-pill:hover { color: #fff; border-color: var(--accent); }
-        .dur-pill.active {
-            background: rgba(0, 136, 255, 0.2); border-color: var(--accent); color: #fff;
-            box-shadow: 0 0 14px rgba(0, 136, 255, 0.25);
-        }
+        .dur-pill.active { background: rgba(0, 136, 255, 0.2); border-color: var(--accent); color: #fff; box-shadow: 0 0 14px rgba(0, 136, 255, 0.25); }
 
         .btn {
-            width: 100%; padding: 13px 16px; border-radius: 8px;
-            border: 1px solid transparent; font-size: 14px; font-weight: 800;
-            font-family: inherit; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-            transition: all 0.2s;
+            width: 100%; padding: 13px 16px; border-radius: 8px; border: 1px solid transparent;
+            font-size: 14px; font-weight: 800; font-family: inherit; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s;
         }
-        .btn-primary {
-            background: linear-gradient(180deg, #0088ff, #005bb5);
-            border-color: #33a3ff; color: #fff;
-            box-shadow: 0 4px 18px rgba(0, 136, 255, 0.32);
-        }
-        .btn-primary:hover {
-            background: linear-gradient(180deg, #1a94ff, #0066cc);
-            box-shadow: 0 6px 24px rgba(0, 136, 255, 0.48); transform: translateY(-1px);
-        }
+        .btn-primary { background: linear-gradient(180deg, #0088ff, #005bb5); border-color: #33a3ff; color: #fff; box-shadow: 0 4px 18px rgba(0, 136, 255, 0.32); }
+        .btn-primary:hover { background: linear-gradient(180deg, #1a94ff, #0066cc); box-shadow: 0 6px 24px rgba(0, 136, 255, 0.48); transform: translateY(-1px); }
         .btn-primary:active { transform: translateY(0); }
         .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
         .btn-secondary { background: var(--surface-2); color: var(--fg); border-color: var(--line-strong); }
         .btn-secondary:hover { border-color: var(--accent); background: var(--surface-3); }
-        .btn-danger-outline {
-            background: rgba(255, 59, 92, 0.14); color: #ff6b84; border-color: rgba(255, 59, 92, 0.45);
-        }
-        .btn-success-outline {
-            background: rgba(0, 230, 118, 0.14); color: var(--green); border-color: rgba(0, 230, 118, 0.45);
-        }
+        .btn-danger-outline { background: rgba(255, 59, 92, 0.14); color: #ff6b84; border-color: rgba(255, 59, 92, 0.45); }
+        .btn-success-outline { background: rgba(0, 230, 118, 0.14); color: var(--green); border-color: rgba(0, 230, 118, 0.45); }
 
         .result-box {
             margin-top: 14px; background: #02050a; padding: 14px;
@@ -234,54 +148,29 @@
         .result-box:hover { background: rgba(0, 136, 255, 0.08); border-style: solid; }
         .result-box.ready { color: var(--green); border-color: rgba(0, 230, 118, 0.6); }
 
-        .vault-box {
-            background: var(--surface-2); border: 1px solid var(--line-strong);
-            border-radius: 10px; padding: 14px; margin-bottom: 14px;
-        }
+        .vault-box { background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
         .vault-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
         .vault-head span { font-size: 13px; font-weight: 800; color: #fff; }
-        .badge-vault {
-            font-family: var(--font-mono); font-size: 11px; padding: 3px 8px;
-            border-radius: 5px; background: rgba(0, 230, 118, 0.14);
-            color: var(--green); border: 1px solid rgba(0, 230, 118, 0.35);
-        }
-        .badge-admin {
-            font-family: var(--font-mono); font-size: 11px; padding: 3px 8px;
-            border-radius: 5px; background: rgba(0, 136, 255, 0.14);
-            color: var(--accent-bright); border: 1px solid rgba(0, 136, 255, 0.35);
-        }
+        .badge-vault { font-family: var(--font-mono); font-size: 11px; padding: 3px 8px; border-radius: 5px; background: rgba(0, 230, 118, 0.14); color: var(--green); border: 1px solid rgba(0, 230, 118, 0.35); }
+        .badge-admin { font-family: var(--font-mono); font-size: 11px; padding: 3px 8px; border-radius: 5px; background: rgba(0, 136, 255, 0.14); color: var(--accent-bright); border: 1px solid rgba(0, 136, 255, 0.35); }
+        .badge-crypto { font-family: var(--font-mono); font-size: 11px; padding: 3px 8px; border-radius: 5px; background: rgba(240, 177, 60, 0.14); color: var(--warn); border: 1px solid rgba(240, 177, 60, 0.35); }
         .vault-desc { font-size: 12px; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
         .collapsible-body.collapsed { display: none; }
 
-        .toggle-row {
-            display: flex; align-items: center; justify-content: space-between;
-            background: #040913; border: 1px solid var(--line-strong);
-            border-radius: 9px; padding: 11px 13px; margin-top: 12px; gap: 10px;
-        }
+        .toggle-row { display: flex; align-items: center; justify-content: space-between; background: #040913; border: 1px solid var(--line-strong); border-radius: 9px; padding: 11px 13px; margin-top: 12px; gap: 10px; }
         .toggle-row-info b { display: block; font-size: 13px; color: #fff; }
         .toggle-row-info span { display: block; font-size: 11px; color: var(--muted); }
         .switch { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
         .switch input { opacity: 0; width: 0; height: 0; }
-        .slider {
-            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
-            background-color: #162640; transition: .25s; border-radius: 26px;
-            border: 1px solid var(--line-strong);
-        }
-        .slider:before {
-            position: absolute; content: ""; height: 18px; width: 18px;
-            left: 3px; bottom: 3px; background-color: #fff; transition: .25s; border-radius: 50%;
-        }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #162640; transition: .25s; border-radius: 26px; border: 1px solid var(--line-strong); }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: #fff; transition: .25s; border-radius: 50%; }
         .switch input:checked + .slider { background-color: var(--accent); border-color: var(--accent-bright); }
         .switch input:checked + .slider:before { transform: translateX(20px); }
 
         .link-field-row { display: flex; gap: 6px; align-items: center; }
         .link-field-row input { flex: 1; }
 
-        .maint-banner {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 12px 14px; border-radius: 9px; margin-bottom: 12px;
-            font-size: 13px; font-weight: 700;
-        }
+        .maint-banner { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 9px; margin-bottom: 12px; font-size: 13px; font-weight: 700; }
         .maint-banner.off { background: rgba(0, 230, 118, 0.1); border: 1px solid rgba(0, 230, 118, 0.35); color: var(--green); }
         .maint-banner.on { background: rgba(255, 59, 92, 0.12); border: 1px solid rgba(255, 59, 92, 0.4); color: #ff6b84; }
 
@@ -289,17 +178,10 @@
         .key-list { display: flex; flex-direction: column; gap: 10px; max-height: 400px; overflow-y: auto; padding-left: 2px; }
         .key-list::-webkit-scrollbar { width: 4px; }
         .key-list::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 4px; }
-        .key-item {
-            background: var(--surface-2); border: 1px solid var(--line);
-            border-radius: 9px; padding: 12px; display: flex; flex-direction: column;
-            gap: 10px; transition: border-color 0.2s;
-        }
+        .key-item { background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px; padding: 12px; display: flex; flex-direction: column; gap: 10px; transition: border-color 0.2s; }
         .key-item:hover { border-color: var(--line-strong); }
         .key-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-        .key-code {
-            font-family: var(--font-mono); color: #fff; font-weight: 800;
-            font-size: 14px; letter-spacing: 0.05em; direction: ltr; cursor: pointer;
-        }
+        .key-code { font-family: var(--font-mono); color: #fff; font-weight: 800; font-size: 14px; letter-spacing: 0.05em; direction: ltr; cursor: pointer; }
         .key-code:hover { color: var(--accent-bright); }
         .pill-state { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 20px; }
         .pill-unused { background: rgba(0, 136, 255, 0.15); color: var(--accent-bright); border: 1px solid rgba(0, 136, 255, 0.35); }
@@ -318,6 +200,8 @@
         .mini-btn.accent:hover { background: rgba(0, 136, 255, 0.28); color: #fff; }
         .mini-btn.green { background: rgba(0, 230, 118, 0.14); border-color: rgba(0, 230, 118, 0.4); color: var(--green); }
         .mini-btn.green:hover { background: rgba(0, 230, 118, 0.26); color: #fff; }
+        .mini-btn.warn { background: rgba(240, 177, 60, 0.12); border-color: rgba(240, 177, 60, 0.4); color: var(--warn); }
+        .mini-btn.warn:hover { background: rgba(240, 177, 60, 0.25); color: #fff; }
         .mini-btn.del { background: rgba(255, 59, 92, 0.12); border-color: rgba(255, 59, 92, 0.35); color: #ff6b84; }
         .mini-btn.del:hover { background: rgba(255, 59, 92, 0.25); color: #fff; }
 
@@ -334,7 +218,7 @@
             opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 999; white-space: nowrap;
         }
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-        .toast.warn { border-color: var(--warn); box-shadow: 0 10px 30px rgba(0,0,0,.75), 0 0 20px rgba(240,177,60,.3); }
+        .toast.warn { border-color: var(--warn); }
     </style>
 </head>
 <body>
@@ -346,13 +230,10 @@
             <svg class="emblem-svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <linearGradient id="cr7G1" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#33a3ff"/>
-                        <stop offset="50%" stop-color="#0088ff"/>
-                        <stop offset="100%" stop-color="#004499"/>
+                        <stop offset="0%" stop-color="#33a3ff"/><stop offset="50%" stop-color="#0088ff"/><stop offset="100%" stop-color="#004499"/>
                     </linearGradient>
                     <linearGradient id="cr7D1" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#0b192e"/>
-                        <stop offset="100%" stop-color="#040a14"/>
+                        <stop offset="0%" stop-color="#0b192e"/><stop offset="100%" stop-color="#040a14"/>
                     </linearGradient>
                 </defs>
                 <polygon points="120,10 215,58 215,162 120,230 25,162 25,58" fill="url(#cr7D1)" stroke="url(#cr7G1)" stroke-width="4"/>
@@ -366,7 +247,6 @@
             <div class="brand-title mono">CR7 <span>COMMAND</span></div>
             <div class="brand-sub mono">RESTRICTED ACCESS</div>
         </div>
-
         <label>اسم المستخدم:</label>
         <div class="input-group">
             <input type="text" class="mono" id="adminUserInput" placeholder="admin" autocomplete="username" onkeydown="if(event.key==='Enter') document.getElementById('adminPassInput').focus()">
@@ -382,7 +262,7 @@
     </div>
 </div>
 
-<!-- ==================== لوحة التحكم الرئيسية ==================== -->
+<!-- ==================== لوحة التحكم ==================== -->
 <div class="container" id="adminPanel" style="display: none;">
 
     <header class="topbar">
@@ -403,18 +283,9 @@
     </header>
 
     <div class="stats-grid">
-        <div class="stat-box">
-            <div class="stat-val blue" id="statTotal">0</div>
-            <div class="stat-lbl">إجمالي الأكواد</div>
-        </div>
-        <div class="stat-box">
-            <div class="stat-val green" id="statActive">0</div>
-            <div class="stat-lbl">نشطة حالياً</div>
-        </div>
-        <div class="stat-box">
-            <div class="stat-val warn" id="statUnused">0</div>
-            <div class="stat-lbl">جاهزة للبيع</div>
-        </div>
+        <div class="stat-box"><div class="stat-val blue" id="statTotal">0</div><div class="stat-lbl">إجمالي الأكواد</div></div>
+        <div class="stat-box"><div class="stat-val green" id="statActive">0</div><div class="stat-lbl">نشطة حالياً</div></div>
+        <div class="stat-box"><div class="stat-val warn" id="statUnused">0</div><div class="stat-lbl">جاهزة للبيع</div></div>
     </div>
 
     <nav class="nav-tabs">
@@ -436,7 +307,7 @@
         </button>
     </nav>
 
-    <!-- ==================== تبويب 1: توليد ==================== -->
+    <!-- ==================== توليد ==================== -->
     <div class="tab-pane active" id="pane-gen">
         <div class="card">
             <div class="card-head">
@@ -445,7 +316,6 @@
                     <span>مولد مفاتيح CR7</span>
                 </h2>
             </div>
-
             <label>اختر المدة السريعة:</label>
             <div class="dur-pills">
                 <div class="dur-pill" data-hrs="1" onclick="selectDur(this)">ساعة (1H)</div>
@@ -455,20 +325,17 @@
                 <div class="dur-pill" data-hrs="168" onclick="selectDur(this)">أسبوع (7D)</div>
                 <div class="dur-pill" data-hrs="720" onclick="selectDur(this)">شهر (30D)</div>
             </div>
-
             <input type="hidden" id="duration" value="24">
-
             <button class="btn btn-primary" onclick="generateKey()">
                 <span>توليد مفتاح ترخيص جديد</span>
             </button>
-
             <div class="result-box" id="keyResult" onclick="copyKey()" title="اضغط لنسخ الكود">
                 <span>انقر على توليد لإنشاء كود...</span>
             </div>
         </div>
     </div>
 
-    <!-- ==================== تبويب 2: الأكواد ==================== -->
+    <!-- ==================== الأكواد ==================== -->
     <div class="tab-pane" id="pane-keys">
         <div class="card">
             <div class="card-head">
@@ -478,183 +345,175 @@
                 </h2>
                 <button class="mini-btn accent" onclick="loadSettings(true)">تحديث</button>
             </div>
-
             <div class="search-bar">
                 <input type="text" id="keySearch" placeholder="ابحث بالكود أو معرّف الجهاز..." oninput="filterKeys()">
             </div>
-
             <div class="key-list" id="keysList"></div>
         </div>
     </div>
 
-    <!-- ==================== تبويب 3: السيرفر ==================== -->
+    <!-- ==================== السيرفر ==================== -->
     <div class="tab-pane" id="pane-links">
+
+        <!-- قسم روابط Crypto الجديد -->
         <div class="card">
             <div class="card-head">
                 <h2 class="card-title">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    <span>إعداد السيرفر وكونفيغ Happ</span>
+                    <span>روابط اشتراك Crypto (Happ)</span>
                 </h2>
-                <button class="mini-btn accent" onclick="refreshConfigData()">تحديث الكونفيغ</button>
+                <span class="badge-crypto">CRYPTO LINKS</span>
             </div>
 
             <div class="vault-box">
-                <div class="vault-head">
-                    <span>بيانات السيرفر (Server &amp; TLS)</span>
-                    <span class="badge-vault">TLS + FULL JSON</span>
-                </div>
-                <div class="vault-desc">
-                    أدخل بيانات السيرفر (بما في ذلك TLS / SNI / Fingerprint / ALPN لتشغيل اللعبة بدون حظر) وسيولّد النظام كود JSON كامل لكل ميزة.
+                <div class="vault-desc" style="margin-bottom:8px;">
+                    الصق هنا رابط <b>happ://crypto...</b> لكل ميزة (تصدره من مزوّد الـ VPN أو بانل الاشتراكات).
+                    المستخدم بعد إدخال الكود يستلم رابط الميزة مباشرة ويُفتح في Happ.
+                    <br><b style="color:var(--warn);">ملاحظة:</b> لا حاجة لإدخال بيانات سيرفر أدناه إذا تستخدم روابط Crypto — الروابط تُستخدم كأولوية أولى.
                 </div>
 
-                <div class="row-2">
-                    <div>
-                        <label>البروتوكول:</label>
-                        <select id="srv_protocol" class="mono">
-                            <option value="vless">VLESS</option>
-                            <option value="vmess">VMess</option>
-                            <option value="trojan">Trojan</option>
-                            <option value="socks">SOCKS5</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label>نوع الشبكة:</label>
-                        <select id="srv_network" class="mono">
-                            <option value="ws">WebSocket (WS)</option>
-                            <option value="tcp">TCP</option>
-                            <option value="grpc">gRPC</option>
-                        </select>
-                    </div>
+                <label>1. أيم بوت + ثلجة مقلوبة (aim_gloo):</label>
+                <div class="link-field-row">
+                    <input type="text" class="mono" id="link_aim_gloo" placeholder="happ://crypto...">
+                    <button type="button" class="mini-btn warn" onclick="pasteFromClipboard('link_aim_gloo')">لصق</button>
+                    <button type="button" class="mini-btn green" onclick="copyField('link_aim_gloo')">نسخ</button>
                 </div>
 
-                <div class="row-2">
-                    <div>
-                        <label>التشفير (Security / TLS):</label>
-                        <select id="srv_security" class="mono">
-                            <option value="tls">TLS (مُفعّل للعبة)</option>
-                            <option value="reality">REALITY</option>
-                            <option value="none">بدون تشفير (None)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label>بصمة TLS (Fingerprint):</label>
-                        <select id="srv_fp" class="mono">
-                            <option value="chrome">chrome</option>
-                            <option value="android">android</option>
-                            <option value="ios">ios</option>
-                            <option value="randomized">randomized</option>
-                        </select>
-                    </div>
+                <label>2. هيد شوت + ميدكت + ريفايف (hs_medkit_revive):</label>
+                <div class="link-field-row">
+                    <input type="text" class="mono" id="link_hs_medkit_revive" placeholder="happ://crypto...">
+                    <button type="button" class="mini-btn warn" onclick="pasteFromClipboard('link_hs_medkit_revive')">لصق</button>
+                    <button type="button" class="mini-btn green" onclick="copyField('link_hs_medkit_revive')">نسخ</button>
                 </div>
 
-                <div class="row-2">
-                    <div>
-                        <label>عنوان السيرفر (Host / IP):</label>
-                        <input type="text" class="mono" id="srv_host" placeholder="example.com">
-                    </div>
-                    <div>
-                        <label>المنفذ (Port):</label>
-                        <input type="text" class="mono" id="srv_port" value="443" placeholder="443">
-                    </div>
+                <label>3. أيم بوت + تسلق الدروب (aim_climb):</label>
+                <div class="link-field-row">
+                    <input type="text" class="mono" id="link_aim_climb" placeholder="happ://crypto...">
+                    <button type="button" class="mini-btn warn" onclick="pasteFromClipboard('link_aim_climb')">لصق</button>
+                    <button type="button" class="mini-btn green" onclick="copyField('link_aim_climb')">نسخ</button>
                 </div>
 
-                <div class="row-2">
-                    <div>
-                        <label>اسم المستخدم (Username):</label>
-                        <input type="text" class="mono" id="srv_username" placeholder="user_cr7">
-                    </div>
-                    <div>
-                        <label>كلمة المرور (Password / UUID):</label>
-                        <input type="text" class="mono" id="srv_password" placeholder="UUID أو كلمة المرور">
-                    </div>
+                <label>4. أيم نك + ميدكت + ريفايف (neck_medkit_revive):</label>
+                <div class="link-field-row">
+                    <input type="text" class="mono" id="link_neck_medkit_revive" placeholder="happ://crypto...">
+                    <button type="button" class="mini-btn warn" onclick="pasteFromClipboard('link_neck_medkit_revive')">لصق</button>
+                    <button type="button" class="mini-btn green" onclick="copyField('link_neck_medkit_revive')">نسخ</button>
                 </div>
 
-                <div class="row-2">
-                    <div>
-                        <label>SNI / Host Header:</label>
-                        <input type="text" class="mono" id="srv_sni" placeholder="sni.example.com">
-                    </div>
-                    <div>
-                        <label>المسار (WS Path / Service):</label>
-                        <input type="text" class="mono" id="srv_path" value="/" placeholder="/">
-                    </div>
+                <label>رابط رئيسي احتياطي (Master Link — أي ميزة بدون رابط يرجع لهذا):</label>
+                <div class="link-field-row">
+                    <input type="text" class="mono" id="link_master" placeholder="happ://crypto... أو https://...">
+                    <button type="button" class="mini-btn warn" onclick="pasteFromClipboard('link_master')">لصق</button>
                 </div>
 
-                <div class="toggle-row">
-                    <div class="toggle-row-info">
-                        <b>Update on Open (تحديث تلقائي عند الفتح)</b>
-                        <span>يجبر تطبيق Happ على تحديث الكونفيغ تلقائياً عند كل فتح للتطبيق</span>
-                    </div>
-                    <label class="switch">
-                        <input type="checkbox" id="srv_update_on_open" checked>
-                        <span class="slider"></span>
-                    </label>
-                </div>
+                <button class="btn btn-primary" style="margin-top:12px;" onclick="saveCryptoLinks()">
+                    <span>حفظ روابط Crypto</span>
+                </button>
+            </div>
+        </div>
 
-                <div class="toggle-row">
-                    <div class="toggle-row-info">
-                        <b>تحويل رابط الاشتراك إلى رابط مباشر (Direct Link)</b>
-                        <span>استيراد فوري بدون فتح صفحة الإعدادات أو إغلاقها يدوياً</span>
-                    </div>
-                    <label class="switch">
-                        <input type="checkbox" id="srv_direct_link" checked>
-                        <span class="slider"></span>
-                    </label>
-                </div>
+        <!-- إعداد سيرفر خاص (بديل يدوي) -->
+        <div class="card">
+            <div class="card-head">
+                <h2 class="card-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                    <span>إعداد سيرفر خاص وبناء JSON</span>
+                </h2>
+                <span class="badge-vault">TLS + FULL JSON</span>
+            </div>
+            <div class="vault-desc">
+                بديل عن Crypto: أدخل بيانات سيرفرك (VLESS/VMess/Trojan + TLS/SNI/REALITY) وسيبني النظام JSON كامل لكل ميزة ويستضيفه على /api/sub.
             </div>
 
-            <div class="vault-box">
-                <div class="vault-head">
-                    <span>معلومات الكونفيغ والروابط (Config Info)</span>
-                    <div style="display:flex; gap:6px; align-items:center;">
-                        <button type="button" class="mini-btn accent" onclick="refreshConfigData()">تحديث</button>
-                        <button type="button" class="mini-btn" id="toggleConfigBtn" onclick="toggleConfigSection()">إظهار الكونفيغ</button>
-                    </div>
+            <div class="row-2">
+                <div>
+                    <label>البروتوكول:</label>
+                    <select id="srv_protocol" class="mono">
+                        <option value="vless">VLESS</option>
+                        <option value="vmess">VMess</option>
+                        <option value="trojan">Trojan</option>
+                        <option value="socks">SOCKS5</option>
+                    </select>
                 </div>
-
-                <div id="configDetailsBody" class="collapsible-body collapsed">
-                    <div class="vault-desc" style="margin-top:8px;">
-                        اختر الميزة لمعاينة كود JSON الكامل الخاص بحجب الاتصال وتوجيه اللعبة، أو انسخ الرابط المباشر:
-                    </div>
-
-                    <label>1. أيم بوت + ثلجة مقلوبة (aim_gloo):</label>
-                    <div class="link-field-row">
-                        <input type="text" class="mono" id="link_aim_gloo" placeholder="يتم التوليد تلقائياً">
-                        <button type="button" class="mini-btn green" onclick="convertAndCopyDirect('link_aim_gloo')">نسخ مباشر</button>
-                    </div>
-
-                    <label>2. هيد شوت + ميدكت + ريفايف (hs_medkit_revive):</label>
-                    <div class="link-field-row">
-                        <input type="text" class="mono" id="link_hs_medkit_revive" placeholder="يتم التوليد تلقائياً">
-                        <button type="button" class="mini-btn green" onclick="convertAndCopyDirect('link_hs_medkit_revive')">نسخ مباشر</button>
-                    </div>
-
-                    <label>3. أيم بوت + تسلق الدروب (aim_climb):</label>
-                    <div class="link-field-row">
-                        <input type="text" class="mono" id="link_aim_climb" placeholder="يتم التوليد تلقائياً">
-                        <button type="button" class="mini-btn green" onclick="convertAndCopyDirect('link_aim_climb')">نسخ مباشر</button>
-                    </div>
-
-                    <label>4. أيم نك + ميدكت + ريفايف (neck_medkit_revive):</label>
-                    <div class="link-field-row">
-                        <input type="text" class="mono" id="link_neck_medkit_revive" placeholder="يتم التوليد تلقائياً">
-                        <button type="button" class="mini-btn green" onclick="convertAndCopyDirect('link_neck_medkit_revive')">نسخ مباشر</button>
-                    </div>
-
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
-                        <label style="margin:0;">معاينة كود JSON الكامل (Full Blocking JSON):</label>
-                        <select id="previewFeatureSelect" class="mono" style="width:auto; padding:5px 8px; font-size:11px;" onchange="updateJsonPreviewBox()">
-                            <option value="aim_gloo">aim_gloo</option>
-                            <option value="hs_medkit_revive">hs_medkit_revive</option>
-                            <option value="aim_climb">aim_climb</option>
-                            <option value="neck_medkit_revive">neck_medkit_revive</option>
-                        </select>
-                    </div>
-                    <textarea id="jsonPreview" class="mono" rows="10" readonly style="font-size: 11px; direction: ltr; text-align: left; margin-top:6px;"></textarea>
+                <div>
+                    <label>نوع الشبكة:</label>
+                    <select id="srv_network" class="mono">
+                        <option value="ws">WebSocket (WS)</option>
+                        <option value="tcp">TCP</option>
+                        <option value="grpc">gRPC</option>
+                    </select>
                 </div>
             </div>
 
             <div class="row-2">
+                <div>
+                    <label>التشفير (Security):</label>
+                    <select id="srv_security" class="mono">
+                        <option value="tls">TLS</option>
+                        <option value="reality">REALITY</option>
+                        <option value="none">بدون تشفير</option>
+                    </select>
+                </div>
+                <div>
+                    <label>بصمة TLS (Fingerprint):</label>
+                    <select id="srv_fp" class="mono">
+                        <option value="chrome">chrome</option>
+                        <option value="android">android</option>
+                        <option value="ios">ios</option>
+                        <option value="randomized">randomized</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row-2">
+                <div><label>عنوان السيرفر (Host):</label><input type="text" class="mono" id="srv_host" placeholder="example.com"></div>
+                <div><label>المنفذ (Port):</label><input type="text" class="mono" id="srv_port" value="443" placeholder="443"></div>
+            </div>
+
+            <div class="row-2">
+                <div><label>اسم المستخدم:</label><input type="text" class="mono" id="srv_username" placeholder="user_cr7"></div>
+                <div><label>كلمة المرور / UUID:</label><input type="text" class="mono" id="srv_password" placeholder="UUID أو كلمة المرور"></div>
+            </div>
+
+            <div class="row-2">
+                <div><label>SNI / Host Header:</label><input type="text" class="mono" id="srv_sni" placeholder="sni.example.com"></div>
+                <div><label>المسار (WS Path):</label><input type="text" class="mono" id="srv_path" value="/" placeholder="/"></div>
+            </div>
+
+            <div class="toggle-row">
+                <div class="toggle-row-info">
+                    <b>Update on Open</b>
+                    <span>تحديث الكونفيغ تلقائياً عند كل فتح لـ Happ</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="srv_update_on_open" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="toggle-row">
+                <div class="toggle-row-info">
+                    <b>Direct Link</b>
+                    <span>استيراد فوري بدون فتح صفحة إعدادات Happ</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="srv_direct_link" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+                <label style="margin:0;">معاينة JSON:</label>
+                <select id="previewFeatureSelect" class="mono" style="width:auto; padding:5px 8px; font-size:11px;" onchange="updateJsonPreviewBox()">
+                    <option value="aim_gloo">aim_gloo</option>
+                    <option value="hs_medkit_revive">hs_medkit_revive</option>
+                    <option value="aim_climb">aim_climb</option>
+                    <option value="neck_medkit_revive">neck_medkit_revive</option>
+                </select>
+            </div>
+            <textarea id="jsonPreview" class="mono" rows="10" readonly style="font-size: 11px; direction: ltr; text-align: left; margin-top:6px;"></textarea>
+
+            <div class="row-2" style="margin-top:10px;">
                 <button class="btn btn-secondary" type="button" onclick="triggerUpdateOnOpenNow()">
                     <span>Update on Open</span>
                 </button>
@@ -665,24 +524,21 @@
         </div>
     </div>
 
-    <!-- ==================== تبويب 4: النظام ==================== -->
+    <!-- ==================== النظام ==================== -->
     <div class="tab-pane" id="pane-sys">
         <div class="card">
             <div class="card-head">
                 <h2 class="card-title">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                    <span>وضع الصيانة وإيقاف السيرفر</span>
+                    <span>وضع الصيانة</span>
                 </h2>
             </div>
-
             <div id="statusBadge" class="maint-banner off">
                 <span>حالة الموقع: يعمل بشكل طبيعي</span>
                 <span class="mono">ONLINE</span>
             </div>
-
-            <label>رسالة الصيانة التي تظهر للمشتركين:</label>
+            <label>رسالة الصيانة:</label>
             <textarea id="maintenanceMsg" rows="3" style="margin-bottom: 12px;">نقوم بأعمال الصيانة. كل شيء متوقف مؤقتاً حتى نعود.</textarea>
-
             <button id="maintenanceBtn" class="btn btn-danger-outline" onclick="toggleMaintenance()">
                 <span>تفعيل وضع الصيانة</span>
             </button>
@@ -692,7 +548,7 @@
             <div class="card-head">
                 <h2 class="card-title">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    <span>النسخ الاحتياطي والاستعادة</span>
+                    <span>النسخ الاحتياطي</span>
                 </h2>
             </div>
             <div class="row-2">
@@ -714,9 +570,7 @@
                     <span>الحساب الحالي</span>
                     <span class="badge-admin mono" id="sessionUserBadge">غير معروف</span>
                 </div>
-                <div class="vault-desc" id="sessionInfo" style="margin-bottom:0;">
-                    الجلسة صالحة 12 ساعة، وبعد انتهائها تُطلب كلمة المرور من جديد.
-                </div>
+                <div class="vault-desc" style="margin-bottom:0;">الجلسة صالحة 12 ساعة.</div>
             </div>
         </div>
     </div>
@@ -754,13 +608,6 @@
         document.getElementById('duration').value = el.dataset.hrs;
     }
 
-    function toggleConfigSection() {
-        const body = document.getElementById('configDetailsBody');
-        const btn = document.getElementById('toggleConfigBtn');
-        const isCollapsed = body.classList.toggle('collapsed');
-        btn.textContent = isCollapsed ? 'إظهار الكونفيغ' : 'إغلاق الكونفيغ';
-    }
-
     function updateJsonPreviewBox() {
         const feat = document.getElementById('previewFeatureSelect').value || 'aim_gloo';
         if (featureJsonCache && featureJsonCache[feat]) {
@@ -771,24 +618,27 @@
     function toDirectHappLink(url) {
         if (!url) return '';
         let clean = url.trim();
-        if (clean.startsWith('http://') || clean.startsWith('https://')) {
-            return 'happ://add/' + clean;
-        }
+        if (clean.startsWith('http://') || clean.startsWith('https://')) return 'happ://add/' + clean;
         return clean;
     }
 
-    function convertAndCopyDirect(inputId) {
-        const el = document.getElementById(inputId);
-        if (!el || !el.value.trim()) {
-            showToast('لا يوجد رابط بعد، احفظ السيرفر أولاً', true);
-            return;
-        }
-        const direct = toDirectHappLink(el.value);
-        el.value = direct;
-        copyText(direct);
+    function copyField(id) {
+        const el = document.getElementById(id);
+        if (!el || !el.value.trim()) { showToast('الخانة فارغة', true); return; }
+        copyText(el.value.trim());
     }
 
-    /* الكوكي cr7_admin (HttpOnly) يُرسل تلقائياً مع كل طلب من نفس النطاق — لا حاجة لأي هيدر */
+    async function pasteFromClipboard(id) {
+        try {
+            const txt = await navigator.clipboard.readText();
+            if (!txt || !txt.trim()) { showToast('الحافظة فارغة', true); return; }
+            document.getElementById(id).value = txt.trim();
+            showToast('تم اللصق');
+        } catch {
+            showToast('المتصفح منع اللصق — الصق يدوياً', true);
+        }
+    }
+
     function apiFetch(url, opts = {}) {
         return fetch(url, { credentials: 'same-origin', cache: 'no-store', ...opts });
     }
@@ -803,10 +653,7 @@
     }
 
     function stopAutoRefresh() {
-        if (autoRefreshTimer) {
-            clearInterval(autoRefreshTimer);
-            autoRefreshTimer = null;
-        }
+        if (autoRefreshTimer) { clearInterval(autoRefreshTimer); autoRefreshTimer = null; }
     }
 
     function showPanel() {
@@ -846,8 +693,7 @@
         btn.disabled = true;
         try {
             const res = await fetch('/api/admin/login', {
-                method: 'POST',
-                credentials: 'same-origin',
+                method: 'POST', credentials: 'same-origin',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ username: user, password: pass })
             });
@@ -864,9 +710,7 @@
             }
         } catch {
             document.getElementById('authErr').innerText = 'تعذر الاتصال بالسيرفر.';
-        } finally {
-            btn.disabled = false;
-        }
+        } finally { btn.disabled = false; }
     }
 
     async function adminLogout() {
@@ -878,11 +722,7 @@
     async function loadSettings(notify = false, silentInputs = false) {
         try {
             const res = await apiFetch('/api/admin/settings');
-            if (res.status === 401) {
-                showAuth();
-                showToast('انتهت الجلسة، سجل الدخول من جديد', true);
-                return false;
-            }
+            if (res.status === 401) { showAuth(); showToast('انتهت الجلسة، سجل الدخول من جديد', true); return false; }
             if (!res.ok) return false;
             const data = await res.json();
             if (!data.success) return false;
@@ -913,6 +753,9 @@
                 document.getElementById('link_aim_climb').value = data.links.aim_climb || '';
                 document.getElementById('link_neck_medkit_revive').value = data.links.neck_medkit_revive || '';
             }
+            if (!silentInputs && typeof data.link === 'string') {
+                document.getElementById('link_master').value = data.link || '';
+            }
             if (data.featureJson) {
                 featureJsonCache = data.featureJson;
                 updateJsonPreviewBox();
@@ -931,7 +774,7 @@
 
     async function refreshConfigData() {
         const ok = await loadSettings(false, false);
-        if (ok) showToast('تم تحديث بيانات السيرفر والكونفيغ');
+        if (ok) showToast('تم تحديث البيانات والكونفيغ');
     }
 
     async function triggerUpdateOnOpenNow() {
@@ -975,12 +818,42 @@
     function copyText(txt) {
         if (!txt) return;
         navigator.clipboard.writeText(txt);
-        showToast('تم النسخ: ' + txt);
+        showToast('تم النسخ');
     }
 
     function copyKey() {
         const txt = document.getElementById('keyResult').innerText.trim();
         if (txt.startsWith('CR7-')) copyText(txt);
+    }
+
+    /* حفظ روابط Crypto فقط (بدون المس ببيانات السيرفر) */
+    async function saveCryptoLinks() {
+        const links = {
+            aim_gloo: document.getElementById('link_aim_gloo').value.trim(),
+            hs_medkit_revive: document.getElementById('link_hs_medkit_revive').value.trim(),
+            aim_climb: document.getElementById('link_aim_climb').value.trim(),
+            neck_medkit_revive: document.getElementById('link_neck_medkit_revive').value.trim()
+        };
+        const master = document.getElementById('link_master').value.trim();
+
+        try {
+            const res = await apiFetch('/api/admin/links', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ links, link: master })
+            });
+            if (res.status === 401) { showAuth(); showToast('انتهت الجلسة', true); return; }
+            const data = await res.json();
+            if (data.success) {
+                if (data.links) {
+                    document.getElementById('link_aim_gloo').value = data.links.aim_gloo || '';
+                    document.getElementById('link_hs_medkit_revive').value = data.links.hs_medkit_revive || '';
+                    document.getElementById('link_aim_climb').value = data.links.aim_climb || '';
+                    document.getElementById('link_neck_medkit_revive').value = data.links.neck_medkit_revive || '';
+                }
+                showToast('تم حفظ روابط Crypto — ستصبح متاحة للمشتركين فوراً');
+            }
+        } catch { showToast('تعذر الحفظ', true); }
     }
 
     async function saveLink(isUpdateOnOpenAction = false) {
@@ -1005,23 +878,11 @@
             directLink: directLink
         };
 
-        const rawLinks = {
-            aim_gloo: document.getElementById('link_aim_gloo').value.trim(),
-            hs_medkit_revive: document.getElementById('link_hs_medkit_revive').value.trim(),
-            aim_climb: document.getElementById('link_aim_climb').value.trim(),
-            neck_medkit_revive: document.getElementById('link_neck_medkit_revive').value.trim()
-        };
-
-        const links = {};
-        for (const [k, v] of Object.entries(rawLinks)) {
-            links[k] = directLink ? toDirectHappLink(v) : v;
-        }
-
         try {
             const res = await apiFetch('/api/admin/links', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ serverConfig, links })
+                body: JSON.stringify({ serverConfig })
             });
             if (res.status === 401) { showAuth(); showToast('انتهت الجلسة', true); return; }
             const data = await res.json();
@@ -1036,7 +897,7 @@
                     featureJsonCache = data.featureJson;
                     updateJsonPreviewBox();
                 }
-                showToast(isUpdateOnOpenAction ? 'تم تفعيل Update on Open وتحديث الروابط' : 'تم حفظ السيرفر وتوليد كود JSON الكامل بنجاح');
+                showToast(isUpdateOnOpenAction ? 'تم تفعيل Update on Open' : 'تم حفظ السيرفر وتوليد JSON بنجاح');
             }
         } catch { showToast('تعذر الحفظ', true); }
     }
@@ -1077,15 +938,16 @@
 
     function filterKeys() {
         const q = (document.getElementById('keySearch').value || '').trim().toUpperCase();
-        if (!q) {
-            renderKeys(allKeysCache);
-            return;
-        }
+        if (!q) { renderKeys(allKeysCache); return; }
         const filtered = allKeysCache.filter(k =>
             (k.code && k.code.toUpperCase().includes(q)) ||
             (k.hwid && k.hwid.toUpperCase().includes(q))
         );
         renderKeys(filtered);
+    }
+
+    function escapeHtml(s) {
+        return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     }
 
     function renderKeys(keys) {
@@ -1126,10 +988,6 @@
             `;
             list.appendChild(div);
         });
-    }
-
-    function escapeHtml(s) {
-        return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     }
 
     async function keyAction(code, action) {
@@ -1175,18 +1033,13 @@
                 });
                 if (res.status === 401) { showAuth(); showToast('انتهت الجلسة', true); return; }
                 const data = await res.json();
-                if (data.success) {
-                    showToast('تمت استعادة البيانات بنجاح');
-                    loadSettings();
-                } else {
-                    showToast(data.error || 'فشل الاستعادة', true);
-                }
+                if (data.success) { showToast('تمت استعادة البيانات بنجاح'); loadSettings(); }
+                else showToast(data.error || 'فشل الاستعادة', true);
             } catch { showToast('ملف JSON غير صحيح', true); }
         };
         reader.readAsText(file);
     }
 
-    /* عند فتح الصفحة: نتحقق من الكوكي (HttpOnly) مباشرة */
     (async () => {
         const ok = await checkSession();
         if (ok) {

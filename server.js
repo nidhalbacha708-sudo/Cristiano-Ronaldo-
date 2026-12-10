@@ -133,231 +133,873 @@ function ensureDirectHappUrl(rawUrl) {
     return clean;
 }
 
-/* بناء كود JSON نظيف لـ Xray-core / Happ مع دعم Hysteria2 الكامل ومميزات CR7 */
-function buildHappJsonConfig(serverInfo, featureKey) {
-    const host = (serverInfo.host || 'proxy-eu.dripwire.cc').trim();
-    const port = parseInt(serverInfo.port, 10) || 443;
-    const username = (serverInfo.username || '').trim();
-    const password = (serverInfo.password || serverInfo.uuid || '').trim();
-    const authValue = (serverInfo.auth || (username && password ? `${username}:${password}` : password) || '4242787533:9d2ace2a47e24284').trim();
-    const sni = (serverInfo.sni || host).trim();
-    const wsPath = (serverInfo.path || '/').trim() || '/';
-    const rawProto = (serverInfo.protocol || 'hysteria2').toLowerCase();
-    const protocol = (rawProto === 'hysteria2') ? 'hysteria' : rawProto;
-    const network = (protocol === 'hysteria') ? 'hysteria' : (serverInfo.network || 'ws').toLowerCase();
-    const security = (serverInfo.security || 'tls').toLowerCase();
-    const fingerprint = (serverInfo.fp || 'chrome').trim() || 'chrome';
-    const alpnList = (protocol === 'hysteria') ? ["h3"] : ["h2", "http/1.1"];
-
-    const featureProfiles = {
-        aim_gloo: {
-            label: "CR7 - AIM BOT + GLOO",
-            dns: ["1.1.1.1", "1.0.0.1"],
-            strategy: "IPIfNonMatch",
-            blockDomains: ["domain:crashlytics.com", "domain:app-measurement.com", "domain:firebaselogging.googleapis.com"]
+/* قاعدة كود JSON الخاصة بـ CR7 (قابلة للتعديل لكل ميزة من لوحة الأدمن) */
+const CR7_HAPP_CONFIG = {
+  "dns": {
+    "tag": "dns-query",
+    "hosts": {
+      "gstatic.com": "172.217.16.131",
+      "lkfl2.nalog.ru": "213.24.64.175",
+      "lknpd.nalog.ru": "213.24.64.181",
+      "www.gstatic.com": "172.217.16.131",
+      "cp.cloudflare.com": "104.16.132.229",
+      "remn2.telegavpn.org": "45.139.26.204",
+      "connectivitycheck.gstatic.com": "172.217.16.131"
+    },
+    "servers": [
+      {
+        "address": "77.88.8.8",
+        "domains": [
+          "geosite:private",
+          "geosite:category-ru",
+          "geosite:whitelist",
+          "geosite:microsoft",
+          "geosite:apple",
+          "geosite:epicgames",
+          "geosite:origin",
+          "geosite:riot",
+          "geosite:escapefromtarkov",
+          "geosite:steam",
+          "geosite:twitch",
+          "geosite:pinterest",
+          "geosite:faceit",
+          "domain:ru",
+          "domain:xn--p1ai",
+          "yastatic.net",
+          "yandexcloud.net",
+          "naydex.net",
+          "yndx.net",
+          "yandex.net",
+          "yantp.net",
+          "static-storage.net",
+          "yandex-images.clstorage.net",
+          "smartcaptcha.yandexcloud.net",
+          "wildberries.com",
+          "wbstatic.net",
+          "wbwh.tech",
+          "paywb.com",
+          "motiv.me",
+          "vk.com",
+          "vk.me",
+          "vk.cc",
+          "userapi.com",
+          "vkuseraudio.net",
+          "vk-portal.net",
+          "vkuser.net",
+          "vk-cdn.net",
+          "cdn-vk.net",
+          "netmonet.co",
+          "whoosh.bike",
+          "kaspersky.com",
+          "ds.kaspersky.com",
+          "ksn-ca-geo.kaspersky-labs.com",
+          "ksn-ml-geo.kaspersky-labs.com",
+          "ksn-cinfo-geo.kaspersky-labs.com",
+          "domain:wylsa.com",
+          "domain:t-bank-app.su",
+          "domain:web-cabinet-online.com",
+          "domain:cabinet-web-service.com",
+          "domain:web-cabinet-service.com",
+          "domain:online-service-account.com",
+          "domain:service-account-online.com",
+          "domain:t-static-online.com",
+          "domain:t.finance",
+          "domain:tinkoff-group.com",
+          "domain:tinkoff.ai",
+          "domain:t-tech.dev",
+          "domain:koshelek.app",
+          "domain:sberbank.com",
+          "domain:sber.me",
+          "domain:spasibo.digital",
+          "domain:spasibo.market",
+          "domain:wibes.com",
+          "domain:mp.world",
+          "domain:xn--90ab.com",
+          "domain:ozon.com",
+          "domain:ozon.by",
+          "domain:ozon.travel",
+          "domain:ozon.tech",
+          "domain:ozon.dev",
+          "domain:ozon.express",
+          "domain:tvoyodbo.online",
+          "domain:mts.investments",
+          "domain:alfaonline.org",
+          "domain:alfabank.st",
+          "domain:alfa.me",
+          "domain:alfa-bank.info",
+          "domain:ametrica.org",
+          "domain:pushserver.edna.id",
+          "domain:f6.security",
+          "domain:dion.vc",
+          "domain:t1.cloud",
+          "domain:inplat-tech.com",
+          "domain:servicepipe.tech",
+          "domain:ok.me",
+          "domain:ok.games",
+          "domain:rutube.sport",
+          "domain:avito.com",
+          "domain:ya.cc",
+          "domain:yadi.sk",
+          "domain:moosic.io",
+          "domain:vkontakte.com",
+          "domain:vk.kz",
+          "domain:vkclips.app",
+          "domain:vkuserlive.com",
+          "domain:vkplay.com",
+          "domain:vkplay.live",
+          "domain:vkpay.io",
+          "domain:vkpay.com",
+          "domain:vkpay.app",
+          "domain:payservice.io",
+          "domain:odnoklassniki.by",
+          "domain:odnoklassniki.am",
+          "domain:odnoklassniki.eu",
+          "domain:odnoklassniki.lv",
+          "domain:odnoklassniki.tj",
+          "domain:odnoklassniki.co.ee",
+          "domain:odnoklasniki.by",
+          "domain:odnoklasniki.ua",
+          "domain:my.com",
+          "domain:mytopf.com",
+          "domain:mytrk.link",
+          "domain:smailru.net",
+          "domain:vmailru.net",
+          "domain:staticmy.com",
+          "domain:attachmy.com",
+          "domain:datacloudmy.com",
+          "domain:mpgw-my.com",
+          "domain:vkcs.cloud",
+          "domain:bizmrg.com",
+          "domain:mcs.st",
+          "domain:tarantool.io",
+          "domain:vkcloud.kz",
+          "domain:vkcloud-static.kz",
+          "domain:vkworkspace.kz",
+          "domain:armgs.team",
+          "domain:cups.online",
+          "domain:yclients.com",
+          "domain:movika.com",
+          "domain:viqeo.tv",
+          "domain:skillbox.pro",
+          "domain:skbx.pro",
+          "domain:playkey.net",
+          "domain:mrgcdn.net",
+          "domain:astrum.top",
+          "domain:gmru.net",
+          "domain:ru.warface.com",
+          "domain:su",
+          "domain:by",
+          "domain:ookcdn.ru",
+          "domain:yabenzin.app",
+          "domain:telecomnetwork.me"
+        ],
+        "expectIPs": [
+          "geoip:!private"
+        ],
+        "skipFallback": false
+      },
+      {
+        "address": "https://8.8.8.8/dns-query",
+        "skipFallback": false
+      },
+      {
+        "address": "https://1.1.1.1/dns-query",
+        "skipFallback": false
+      }
+    ],
+    "serveStale": true,
+    "disableCache": false,
+    "queryStrategy": "UseIPv4",
+    "disableFallbackIfMatch": false
+  },
+  "log": {
+    "loglevel": "warning"
+  },
+  "stats": {},
+  "policy": {
+    "levels": {
+      "0": {
+        "connIdle": 120,
+        "handshake": 4,
+        "uplinkOnly": 1,
+        "downlinkOnly": 1
+      },
+      "8": {
+        "connIdle": 120,
+        "handshake": 4,
+        "uplinkOnly": 1,
+        "downlinkOnly": 1
+      }
+    },
+    "system": {
+      "statsOutboundUplink": true,
+      "statsOutboundDownlink": true
+    }
+  },
+  "routing": {
+    "rules": [
+      {
+        "type": "field",
+        "inboundTag": [
+          "primary-balancer-random-in"
+        ],
+        "balancerTag": "Primary_Balancer_Random"
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "chained-in"
+        ],
+        "balancerTag": "Chained_Balancer"
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "emergency-in"
+        ],
+        "balancerTag": "Emergency_Balancer"
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "emergency-balancer-random-in"
+        ],
+        "balancerTag": "Emergency_Balancer_Random"
+      },
+      {
+        "ip": [
+          "77.88.8.8",
+          "77.88.8.1"
+        ],
+        "type": "field",
+        "inboundTag": [
+          "dns-query"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "ip": [
+          "8.8.8.8",
+          "1.1.1.1"
+        ],
+        "type": "field",
+        "inboundTag": [
+          "dns-query"
+        ],
+        "balancerTag": "Primary_Balancer"
+      },
+      {
+        "port": 53,
+        "outboundTag": "dns-out"
+      },
+      {
+        "ip": [
+          "77.88.8.8",
+          "77.88.8.1"
+        ],
+        "type": "field",
+        "outboundTag": "direct"
+      },
+      {
+        "ip": [
+          "8.8.8.8",
+          "1.1.1.1"
+        ],
+        "type": "field",
+        "balancerTag": "Primary_Balancer"
+      },
+      {
+        "ip": [
+          "172.217.16.131",
+          "104.16.132.229"
+        ],
+        "type": "field",
+        "domain": [
+          "www.gstatic.com",
+          "gstatic.com",
+          "connectivitycheck.gstatic.com",
+          "cp.cloudflare.com"
+        ],
+        "balancerTag": "Primary_Balancer"
+      },
+      {
+        "domain": [
+          "geosite:win-spy",
+          "geosite:torrent",
+          "geosite:category-ads",
+          "domain:an.yandex.ru",
+          "domain:an.yandex.com",
+          "domain:mobileads.yandex.ru",
+          "domain:adfox.yandex.ru",
+          "domain:adfox.ru",
+          "domain:ads.yandex.ru",
+          "domain:ads.yandex.com",
+          "domain:bs.yandex.ru",
+          "domain:bs.yandex.com",
+          "domain:yandexadexchange.net",
+          "domain:appmetrica.yandex.ru",
+          "domain:appmetrica.yandex.net",
+          "domain:appmetrica.yandex.com",
+          "domain:pagead2.googlesyndication.com",
+          "domain:googleads.g.doubleclick.net",
+          "domain:adservice.google.com"
+        ],
+        "outboundTag": "block"
+      },
+      {
+        "port": "443",
+        "type": "field",
+        "domain": [
+          "geosite:google-play",
+          "geosite:github",
+          "geosite:twitch-ads",
+          "geosite:youtube",
+          "geosite:telegram",
+          "clients6.google.com",
+          "gemini.google.com",
+          "s.youtube.com",
+          "www.artstation.com",
+          "geosite:google-deepmind",
+          "forums.plutonium.pw",
+          "flow.google.com",
+          "aistudio.google.com",
+          "generativelanguage.googleapis.com",
+          "alkalimakersuite-pa.clients6.google.com",
+          "domain:telegavpn.org",
+          "remn2.telegavpn.org",
+          "domain:openai.com",
+          "domain:chatgpt.com",
+          "domain:claude.ai",
+          "domain:anthropic.com"
+        ],
+        "network": "udp",
+        "outboundTag": "block"
+      },
+      {
+        "domain": [
+          "geosite:google-play",
+          "geosite:github",
+          "geosite:twitch-ads",
+          "geosite:youtube",
+          "geosite:telegram",
+          "clients6.google.com",
+          "gemini.google.com",
+          "s.youtube.com",
+          "www.artstation.com",
+          "geosite:google-deepmind",
+          "forums.plutonium.pw",
+          "flow.google.com",
+          "aistudio.google.com",
+          "generativelanguage.googleapis.com",
+          "alkalimakersuite-pa.clients6.google.com",
+          "domain:telegavpn.org",
+          "remn2.telegavpn.org",
+          "domain:openai.com",
+          "domain:chatgpt.com",
+          "domain:claude.ai",
+          "domain:anthropic.com"
+        ],
+        "balancerTag": "Primary_Balancer"
+      },
+      {
+        "domain": [
+          "geosite:private",
+          "geosite:category-ru",
+          "geosite:whitelist",
+          "geosite:microsoft",
+          "geosite:apple",
+          "geosite:epicgames",
+          "geosite:origin",
+          "geosite:riot",
+          "geosite:escapefromtarkov",
+          "geosite:steam",
+          "geosite:twitch",
+          "geosite:pinterest",
+          "geosite:faceit",
+          "domain:ru",
+          "domain:xn--p1ai",
+          "yastatic.net",
+          "yandexcloud.net",
+          "naydex.net",
+          "yndx.net",
+          "yandex.net",
+          "yantp.net",
+          "static-storage.net",
+          "yandex-images.clstorage.net",
+          "smartcaptcha.yandexcloud.net",
+          "wildberries.com",
+          "wbstatic.net",
+          "wbwh.tech",
+          "paywb.com",
+          "motiv.me",
+          "vk.com",
+          "vk.me",
+          "vk.cc",
+          "userapi.com",
+          "vkuseraudio.net",
+          "vk-portal.net",
+          "vkuser.net",
+          "vk-cdn.net",
+          "cdn-vk.net",
+          "netmonet.co",
+          "whoosh.bike",
+          "kaspersky.com",
+          "ds.kaspersky.com",
+          "ksn-ca-geo.kaspersky-labs.com",
+          "ksn-ml-geo.kaspersky-labs.com",
+          "ksn-cinfo-geo.kaspersky-labs.com",
+          "domain:wylsa.com",
+          "domain:t-bank-app.su",
+          "domain:web-cabinet-online.com",
+          "domain:cabinet-web-service.com",
+          "domain:web-cabinet-service.com",
+          "domain:online-service-account.com",
+          "domain:service-account-online.com",
+          "domain:t-static-online.com",
+          "domain:t.finance",
+          "domain:tinkoff-group.com",
+          "domain:tinkoff.ai",
+          "domain:t-tech.dev",
+          "domain:koshelek.app",
+          "domain:sberbank.com",
+          "domain:sber.me",
+          "domain:spasibo.digital",
+          "domain:spasibo.market",
+          "domain:wibes.com",
+          "domain:mp.world",
+          "domain:xn--90ab.com",
+          "domain:ozon.com",
+          "domain:ozon.by",
+          "domain:ozon.travel",
+          "domain:ozon.tech",
+          "domain:ozon.dev",
+          "domain:ozon.express",
+          "domain:tvoyodbo.online",
+          "domain:mts.investments",
+          "domain:alfaonline.org",
+          "domain:alfabank.st",
+          "domain:alfa.me",
+          "domain:alfa-bank.info",
+          "domain:ametrica.org",
+          "domain:pushserver.edna.id",
+          "domain:f6.security",
+          "domain:dion.vc",
+          "domain:t1.cloud",
+          "domain:inplat-tech.com",
+          "domain:servicepipe.tech",
+          "domain:ok.me",
+          "domain:ok.games",
+          "domain:rutube.sport",
+          "domain:avito.com",
+          "domain:ya.cc",
+          "domain:yadi.sk",
+          "domain:moosic.io",
+          "domain:vkontakte.com",
+          "domain:vk.kz",
+          "domain:vkclips.app",
+          "domain:vkuserlive.com",
+          "domain:vkplay.com",
+          "domain:vkplay.live",
+          "domain:vkpay.io",
+          "domain:vkpay.com",
+          "domain:vkpay.app",
+          "domain:payservice.io",
+          "domain:odnoklassniki.by",
+          "domain:odnoklassniki.am",
+          "domain:odnoklassniki.eu",
+          "domain:odnoklassniki.lv",
+          "domain:odnoklassniki.tj",
+          "domain:odnoklassniki.co.ee",
+          "domain:odnoklasniki.by",
+          "domain:odnoklasniki.ua",
+          "domain:my.com",
+          "domain:mytopf.com",
+          "domain:mytrk.link",
+          "domain:smailru.net",
+          "domain:vmailru.net",
+          "domain:staticmy.com",
+          "domain:attachmy.com",
+          "domain:datacloudmy.com",
+          "domain:mpgw-my.com",
+          "domain:vkcs.cloud",
+          "domain:bizmrg.com",
+          "domain:mcs.st",
+          "domain:tarantool.io",
+          "domain:vkcloud.kz",
+          "domain:vkcloud-static.kz",
+          "domain:vkworkspace.kz",
+          "domain:armgs.team",
+          "domain:cups.online",
+          "domain:yclients.com",
+          "domain:movika.com",
+          "domain:viqeo.tv",
+          "domain:skillbox.pro",
+          "domain:skbx.pro",
+          "domain:playkey.net",
+          "domain:mrgcdn.net",
+          "domain:astrum.top",
+          "domain:gmru.net",
+          "domain:ru.warface.com",
+          "domain:su",
+          "domain:by",
+          "domain:ookcdn.ru",
+          "domain:yabenzin.app",
+          "domain:telecomnetwork.me"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "ip": [
+          "45.139.26.204"
+        ],
+        "type": "field",
+        "balancerTag": "Primary_Balancer"
+      },
+      {
+        "ip": [
+          "geoip:private",
+          "geoip:direct"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "port": "443",
+        "type": "field",
+        "network": "udp",
+        "outboundTag": "block"
+      },
+      {
+        "type": "field",
+        "network": "tcp,udp",
+        "balancerTag": "Primary_Balancer"
+      }
+    ],
+    "balancers": [
+      {
+        "tag": "Primary_Balancer",
+        "selector": [
+          "proxy",
+          "chain-node"
+        ],
+        "strategy": {
+          "type": "leastPing"
         },
-        hs_medkit_revive: {
-            label: "CR7 - HEADSHOT + MEDKIT",
-            dns: ["8.8.8.8", "8.8.4.4"],
-            strategy: "IPIfNonMatch",
-            blockDomains: ["domain:crashlytics.com", "domain:sentry.io"]
+        "fallbackTag": "fallback-emergency-loop"
+      },
+      {
+        "tag": "Primary_Balancer_Random",
+        "selector": [
+          "proxy",
+          "chain-node"
+        ],
+        "strategy": {
+          "type": "random"
         },
-        aim_climb: {
-            label: "CR7 - AIM + DROP CLIMB",
-            dns: ["1.0.0.1", "1.1.1.1"],
-            strategy: "IPIfNonMatch",
-            blockDomains: ["domain:crashlytics.com", "domain:app-measurement.com"]
+        "fallbackTag": "fallback-emergency-loop"
+      },
+      {
+        "tag": "Chained_Balancer",
+        "selector": [
+          "chain-node"
+        ],
+        "strategy": {
+          "type": "leastPing"
         },
-        neck_medkit_revive: {
-            label: "CR7 - NECK AIM + REVIVE",
-            dns: ["9.9.9.9", "149.112.112.112"],
-            strategy: "IPIfNonMatch",
-            blockDomains: ["domain:crashlytics.com", "domain:firebaselogging.googleapis.com"]
+        "fallbackTag": "fallback-emergency-loop"
+      },
+      {
+        "tag": "Emergency_Balancer",
+        "selector": [
+          "backup-node"
+        ],
+        "strategy": {
+          "type": "leastPing"
+        },
+        "fallbackTag": "chain-node"
+      },
+      {
+        "tag": "Emergency_Balancer_Random",
+        "selector": [
+          "backup-node"
+        ],
+        "strategy": {
+          "type": "random"
+        },
+        "fallbackTag": "chain-node"
+      }
+    ],
+    "domainStrategy": "IPIfNonMatch"
+  },
+  "inbounds": [
+    {
+      "tag": "socks",
+      "port": 10808,
+      "listen": "127.0.0.1",
+      "protocol": "socks",
+      "settings": {
+        "udp": true,
+        "auth": "noauth",
+        "userLevel": 8
+      },
+      "sniffing": {
+        "enabled": true,
+        "routeOnly": true,
+        "destOverride": [
+          "http",
+          "quic",
+          "tls"
+        ]
+      }
+    },
+    {
+      "tag": "http",
+      "port": 10809,
+      "listen": "127.0.0.1",
+      "protocol": "http",
+      "settings": {
+        "userLevel": 8
+      },
+      "sniffing": {
+        "enabled": true,
+        "routeOnly": true,
+        "destOverride": [
+          "http",
+          "quic",
+          "tls"
+        ]
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "tag": "proxy",
+      "protocol": "hysteria",
+      "settings": {
+        "address": "cdn10.yabenzin.app",
+        "port": 8443,
+        "version": 2
+      },
+      "streamSettings": {
+        "network": "hysteria",
+        "hysteriaSettings": {
+          "version": 2,
+          "auth": "7f762b0d-e6a6-40df-afbf-4b91b9f8f45e"
+        },
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "cdn10.yabenzin.app",
+          "enableSessionResumption": false,
+          "fingerprint": "firefox",
+          "alpn": [
+            "h3"
+          ]
+        },
+        "sockopt": {
+          "tcpMaxSeg": 1400,
+          "tcpNoDelay": true,
+          "tcpCongestion": "bbr",
+          "tcpKeepAliveIdle": 60,
+          "tcpKeepAliveInterval": 15
+        },
+        "finalmask": {
+          "udp": [
+            {
+              "type": "salamander",
+              "settings": {
+                "password": "x9KvL2mP4nC72H3w"
+              }
+            }
+          ],
+          "quicParams": {
+            "debug": false,
+            "congestion": "bbr"
+          }
         }
-    };
-
-    const meta = featureProfiles[featureKey] || {
-        label: `CR7 - ${String(featureKey || 'VIP').toUpperCase()}`,
-        dns: ["1.1.1.1", "8.8.8.8"],
-        strategy: "IPIfNonMatch",
-        blockDomains: ["domain:crashlytics.com", "domain:app-measurement.com"]
-    };
-
-    let outboundSettings = {};
-    if (protocol === 'hysteria') {
-        outboundSettings = {
-            address: host,
-            level: 8,
-            port: port,
-            security: "auto",
-            version: 2
-        };
-    } else if (protocol === 'trojan') {
-        outboundSettings = { servers: [{ address: host, port, password }] };
-    } else if (protocol === 'socks') {
-        outboundSettings = {
-            servers: [{
-                address: host,
-                port,
-                ...(username && password ? { users: [{ user: username, pass: password }] } : {})
-            }]
-        };
-    } else if (protocol === 'vmess') {
-        outboundSettings = {
-            vnext: [{ address: host, port, users: [{ id: password, alterId: 0, security: "auto" }] }]
-        };
-    } else {
-        outboundSettings = {
-            vnext: [{ address: host, port, users: [{ id: password, encryption: "none" }] }]
-        };
-    }
-
-    const effectiveSecurity = (protocol === 'socks') ? 'none' : security;
-    const streamSettings = {
-        finalmask: {},
-        network,
-        security: effectiveSecurity
-    };
-
-    if (protocol === 'hysteria') {
-        streamSettings.hysteriaSettings = {
-            auth: authValue,
-            version: 2
-        };
-    }
-
-    if (effectiveSecurity === 'tls') {
-        streamSettings.tlsSettings = {
-            alpn: alpnList,
-            serverName: sni,
-            show: false,
-            ...(protocol !== 'hysteria' ? { allowInsecure: true, fingerprint } : {})
-        };
-    } else if (effectiveSecurity === 'reality') {
-        streamSettings.realitySettings = {
-            serverName: sni,
-            fingerprint,
-            publicKey: serverInfo.publicKey || "",
-            shortId: serverInfo.shortId || "",
-            spiderX: "/"
-        };
-    }
-
-    if (network === 'ws') {
-        streamSettings.wsSettings = { path: wsPath, headers: { Host: sni } };
-    } else if (network === 'grpc') {
-        streamSettings.grpcSettings = { serviceName: wsPath.replace(/^\//, '') || 'grpc', multiMode: true };
-    } else if (network === 'tcp') {
-        streamSettings.tcpSettings = { header: { type: "none" } };
-    }
-
-    return {
-        api: {
-            listen: "[::1]:10085",
-            services: ["StatsService"],
-            tag: "api"
-        },
-        dns: {
-            hosts: {
-                "domain:googleapis.cn": "googleapis.com"
-            },
-            queryStrategy: "UseIP",
-            servers: [
-                meta.dns[0] || "1.1.1.1",
-                { address: meta.dns[0] || "1.1.1.1", domains: [], port: 53 },
-                { address: meta.dns[1] || "8.8.8.8", domains: [], port: 53 }
+      },
+      "mux": {
+        "enabled": false,
+        "concurrency": -1,
+        "xudpConcurrency": 16,
+        "xudpProxyUDP443": "reject"
+      }
+    },
+    {
+      "tag": "chain-node",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "all.cdn.telecomnetwork.me",
+            "port": 443,
+            "users": [
+              {
+                "id": "7f762b0d-e6a6-40df-afbf-4b91b9f8f45e",
+                "encryption": "none",
+                "flow": ""
+              }
             ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "xhttpSettings": {
+          "mode": "packet-up",
+          "host": "all.cdn.telecomnetwork.me",
+          "path": "/api/v2/world"
         },
-        inbounds: [
-            {
-                listen: "127.0.0.1",
-                port: 10808,
-                protocol: "socks",
-                settings: {
-                    auth: "noauth",
-                    udp: true,
-                    userLevel: 8
-                },
-                sniffing: {
-                    destOverride: ["http", "tls", "quic"],
-                    enabled: true
-                },
-                tag: "socks"
-            }
-        ],
-        log: {
-            loglevel: "warning"
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "all.cdn.telecomnetwork.me",
+          "enableSessionResumption": false,
+          "fingerprint": "firefox",
+          "alpn": [
+            "h2"
+          ]
         },
-        outbounds: [
-            {
-                mux: {
-                    concurrency: -1,
-                    enabled: false,
-                    xudpConcurrency: 8,
-                    xudpProxyUDP443: ""
-                },
-                protocol,
-                settings: outboundSettings,
-                streamSettings,
-                tag: "proxy"
-            },
-            {
-                protocol: "freedom",
-                tag: "direct"
-            },
-            {
-                protocol: "blackhole",
-                tag: "block"
-            }
-        ],
-        policy: {
-            levels: {
-                "8": {
-                    connIdle: 300,
-                    downlinkOnly: 1,
-                    handshake: 4,
-                    uplinkOnly: 1
-                }
-            },
-            system: {
-                statsOutboundUplink: true,
-                statsOutboundDownlink: true
-            }
-        },
-        remarks: meta.label,
-        routing: {
-            domainStrategy: meta.strategy,
-            rules: [
-                {
-                    type: "field",
-                    domain: meta.blockDomains,
-                    outboundTag: "block"
-                },
-                {
-                    ip: ["1.1.1.1"],
-                    outboundTag: "proxy",
-                    port: "53"
-                },
-                {
-                    ip: ["8.8.8.8"],
-                    outboundTag: "direct",
-                    port: "53"
-                },
-                {
-                    ip: [
-                        "10.0.0.0/8",
-                        "172.16.0.0/12",
-                        "192.168.0.0/16",
-                        "169.254.0.0/16",
-                        "224.0.0.0/4",
-                        "255.255.255.255"
-                    ],
-                    outboundTag: "direct"
-                }
-            ]
-        },
-        stats: {}
+        "sockopt": {
+          "tcpMptcp": false,
+          "tcpMaxSeg": 1200,
+          "tcpNoDelay": true,
+          "tcpFastOpen": false,
+          "tcpCongestion": "bbr",
+          "tcpUserTimeout": 10000,
+          "tcpKeepAliveIdle": 30,
+          "tcpKeepAliveInterval": 15
+        }
+      },
+      "mux": {
+        "enabled": false,
+        "concurrency": -1,
+        "xudpConcurrency": 16,
+        "xudpProxyUDP443": "reject"
+      }
+    },
+    {
+      "tag": "direct",
+      "protocol": "freedom"
+    },
+    {
+      "tag": "block",
+      "protocol": "blackhole"
+    },
+    {
+      "tag": "dns-out",
+      "protocol": "dns"
+    }
+  ]
+};
+
+const FEATURE_PROFILES = {
+    aim_gloo: {
+        remarks: "CR7_AIM_GLOO_HAPP",
+        label: "أيم بوت + ثلجة مقلوبة",
+        dnsStrategy: "UseIPv4",
+        domainStrategy: "IPIfNonMatch",
+        priorityServers: ["1.1.1.1", "8.8.8.8"]
+    },
+    hs_medkit_revive: {
+        remarks: "CR7_HS_MEDKIT_REVIVE_HAPP",
+        label: "هيد شوت حلال + ميدكت سريع + ريفايف",
+        dnsStrategy: "UseIPv4",
+        domainStrategy: "IPIfNonMatch",
+        priorityServers: ["8.8.8.8", "1.1.1.1"]
+    },
+    aim_climb: {
+        remarks: "CR7_AIM_CLIMB_HAPP",
+        label: "أيم بوت + تسلّق الدروب الحلال",
+        dnsStrategy: "UseIPv4",
+        domainStrategy: "IPIfNonMatch",
+        priorityServers: ["1.0.0.1", "1.1.1.1"]
+    },
+    neck_medkit_revive: {
+        remarks: "CR7_NECK_MEDKIT_REVIVE_HAPP",
+        label: "أيم نك + ميدكت سريع + ريفايف",
+        dnsStrategy: "UseIPv4",
+        domainStrategy: "IPIfNonMatch",
+        priorityServers: ["9.9.9.9", "1.1.1.1"]
+    }
+};
+
+function cloneJson(obj) {
+    return JSON.parse(JSON.stringify(obj));
+}
+
+/* بناء كود JSON للميزة: يستخدم التعديل المخصص إن وُجد، وإلا يبني من CR7_HAPP_CONFIG وبيانات السيرفر */
+function buildHappJsonConfig(serverInfo, featureKey, customJsonMap) {
+    const feat = String(featureKey || 'aim_gloo').trim();
+    if (customJsonMap && customJsonMap[feat]) {
+        const customObj = (typeof customJsonMap[feat] === 'string')
+            ? JSON.parse(customJsonMap[feat])
+            : cloneJson(customJsonMap[feat]);
+        if (!customObj.remarks) {
+            customObj.remarks = (FEATURE_PROFILES[feat] && FEATURE_PROFILES[feat].remarks) || `CR7_${feat.toUpperCase()}_HAPP`;
+        }
+        return customObj;
+    }
+
+    const cfg = cloneJson(CR7_HAPP_CONFIG);
+    const prof = FEATURE_PROFILES[feat] || {
+        remarks: `CR7_${feat.toUpperCase()}_HAPP`,
+        label: feat.toUpperCase(),
+        dnsStrategy: "UseIPv4",
+        domainStrategy: "IPIfNonMatch",
+        priorityServers: ["1.1.1.1", "8.8.8.8"]
     };
+
+    cfg.remarks = prof.remarks;
+    cfg.cr7Feature = feat;
+    cfg.cr7FeatureName = prof.label;
+
+    if (cfg.dns) {
+        cfg.dns.queryStrategy = prof.dnsStrategy || "UseIPv4";
+        if (Array.isArray(cfg.dns.servers)) {
+            const primaryDns = prof.priorityServers[0] || "1.1.1.1";
+            cfg.dns.servers.unshift({
+                address: primaryDns,
+                port: 53,
+                skipFallback: false
+            });
+        }
+    }
+
+    if (cfg.routing) {
+        cfg.routing.domainStrategy = prof.domainStrategy || "IPIfNonMatch";
+    }
+
+    if (serverInfo && Array.isArray(cfg.outbounds)) {
+        const host = String(serverInfo.host || '').trim();
+        const port = parseInt(serverInfo.port, 10);
+        const sni = String(serverInfo.sni || host || '').trim();
+        const auth = String(serverInfo.auth || '').trim();
+        const uuid = String(serverInfo.uuid || serverInfo.password || '').trim();
+
+        for (const ob of cfg.outbounds) {
+            if (ob && ob.tag === 'proxy' && ob.protocol === 'hysteria') {
+                if (host && ob.settings) ob.settings.address = host;
+                if (port > 0 && ob.settings) ob.settings.port = port;
+                if (sni && ob.streamSettings && ob.streamSettings.tlsSettings) {
+                    ob.streamSettings.tlsSettings.serverName = sni;
+                }
+                if (auth && ob.streamSettings && ob.streamSettings.hysteriaSettings) {
+                    ob.streamSettings.hysteriaSettings.auth = auth;
+                }
+            }
+            if (ob && ob.tag === 'chain-node' && ob.protocol === 'vless' && uuid) {
+                if (ob.settings && Array.isArray(ob.settings.vnext)) {
+                    for (const vn of ob.settings.vnext) {
+                        if (Array.isArray(vn.users)) {
+                            for (const u of vn.users) {
+                                u.id = uuid;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    return cfg;
 }
 
 /* ------------------------- اشتراك Crypto وتوجيه التطبيق ------------------------- */
@@ -422,6 +1064,7 @@ function normalizeDB(data) {
 
     if (!data.links || typeof data.links !== 'object' || Array.isArray(data.links)) data.links = {};
     if (!data.featureJson || typeof data.featureJson !== 'object' || Array.isArray(data.featureJson)) data.featureJson = {};
+    if (!data.customFeatureJson || typeof data.customFeatureJson !== 'object' || Array.isArray(data.customFeatureJson)) data.customFeatureJson = {};
 
     if (!data.serverConfig || typeof data.serverConfig !== 'object') data.serverConfig = EMPTY_SERVER_CONFIG();
     const sc = data.serverConfig;
@@ -480,9 +1123,9 @@ function saveDB(data) {
 }
 
 let db = loadDB();
-if (db.serverConfig && db.serverConfig.host && Object.keys(db.featureJson).length === 0) {
-    for (const feat of DEFAULT_FEATURES) {
-        db.featureJson[feat] = buildHappJsonConfig(db.serverConfig, feat);
+for (const feat of DEFAULT_FEATURES) {
+    if (!db.featureJson[feat] || db.customFeatureJson[feat]) {
+        db.featureJson[feat] = buildHappJsonConfig(db.serverConfig, feat, db.customFeatureJson);
     }
 }
 if (!fs.existsSync(DB_FILE)) saveDB(db);
@@ -571,10 +1214,12 @@ app.get('/api/sub/:feature', apiLimiter, (req, res) => {
     }
 
     let jsonPayload = null;
-    if (db.serverConfig && db.serverConfig.host) {
-        jsonPayload = buildHappJsonConfig(db.serverConfig, feature);
+    if (db.customFeatureJson && db.customFeatureJson[feature]) {
+        jsonPayload = buildHappJsonConfig(db.serverConfig, feature, db.customFeatureJson);
     } else if (db.featureJson[feature]) {
         jsonPayload = db.featureJson[feature];
+    } else {
+        jsonPayload = buildHappJsonConfig(db.serverConfig, feature, db.customFeatureJson);
     }
 
     if (!jsonPayload) {
@@ -641,15 +1286,8 @@ function handleRedeem(req, res) {
 
     const dynamicLinks = {};
     for (const feat of DEFAULT_FEATURES) {
-        const saved = db.links && db.links[feat] && String(db.links[feat]).trim();
-        if (saved && !saved.includes('/api/sub/')) {
-            dynamicLinks[feat] = useDirect ? ensureDirectHappUrl(saved) : saved;
-        } else if ((db.serverConfig && db.serverConfig.host) || db.featureJson[feat]) {
-            const subUrl = `${baseUrl}/api/sub/${feat}?key=${rawCode}`;
-            dynamicLinks[feat] = useDirect ? `happ://add/${subUrl}` : subUrl;
-        } else if (db.link) {
-            dynamicLinks[feat] = useDirect ? ensureDirectHappUrl(db.link) : db.link;
-        }
+        const subUrl = `${baseUrl}/api/sub/${feat}?key=${rawCode}`;
+        dynamicLinks[feat] = useDirect ? `happ://add/${subUrl}` : subUrl;
     }
 
     let selectedLink = "";
@@ -716,6 +1354,7 @@ app.get('/api/admin/settings', requireAdmin, (req, res) => {
         links: db.links,
         serverConfig: db.serverConfig,
         featureJson: db.featureJson,
+        customFeatureJson: db.customFeatureJson,
         keys: Object.values(db.keys),
         storagePath: DB_FILE
     });
@@ -780,14 +1419,12 @@ app.post('/api/admin/links', requireAdmin, (req, res) => {
             directLink: src.directLink !== false
         };
 
-        if (db.serverConfig.host) {
-            for (const feat of DEFAULT_FEATURES) {
-                db.featureJson[feat] = buildHappJsonConfig(db.serverConfig, feat);
-                const rawSub = `${baseUrl}/api/sub/${feat}`;
-                db.links[feat] = db.serverConfig.directLink ? `happ://add/${rawSub}` : rawSub;
-            }
-            db.link = db.links.aim_gloo || db.link;
+        for (const feat of DEFAULT_FEATURES) {
+            db.featureJson[feat] = buildHappJsonConfig(db.serverConfig, feat, db.customFeatureJson);
+            const rawSub = `${baseUrl}/api/sub/${feat}`;
+            db.links[feat] = db.serverConfig.directLink ? `happ://add/${rawSub}` : rawSub;
         }
+        db.link = db.links.aim_gloo || db.link;
     }
 
     if (req.body && req.body.links && typeof req.body.links === 'object') {
@@ -846,6 +1483,43 @@ app.post('/api/admin/restore', requireAdmin, (req, res) => {
     res.json({ success: true });
 });
 
+
+app.post('/api/admin/feature-json', requireAdmin, (req, res) => {
+    const feature = String((req.body && req.body.feature) || 'aim_gloo').trim();
+    const rawJson = req.body && req.body.json;
+    const resetDefault = !!(req.body && req.body.resetDefault);
+    const baseUrl = baseUrlOf(req);
+    const useDirect = !db.serverConfig || db.serverConfig.directLink !== false;
+
+    if (resetDefault) {
+        delete db.customFeatureJson[feature];
+        db.featureJson[feature] = buildHappJsonConfig(db.serverConfig, feature, db.customFeatureJson);
+    } else {
+        let parsedObj = null;
+        try {
+            parsedObj = (typeof rawJson === 'string') ? JSON.parse(rawJson) : rawJson;
+        } catch (err) {
+            return res.json({ success: false, error: "صيغة JSON غير صحيحة: " + err.message });
+        }
+        if (!parsedObj || typeof parsedObj !== 'object' || Array.isArray(parsedObj)) {
+            return res.json({ success: false, error: "يجب أن يكون كود JSON كائناً صالحاً." });
+        }
+        db.customFeatureJson[feature] = parsedObj;
+        db.featureJson[feature] = buildHappJsonConfig(db.serverConfig, feature, db.customFeatureJson);
+    }
+
+    const rawSub = `${baseUrl}/api/sub/${encodeURIComponent(feature)}`;
+    db.links[feature] = useDirect ? `happ://add/${rawSub}` : rawSub;
+    saveDB(db);
+
+    res.json({
+        success: true,
+        feature,
+        featureJson: db.featureJson,
+        customFeatureJson: db.customFeatureJson,
+        links: db.links
+    });
+});
 
 app.post('/api/admin/crypto-sub', requireAdmin, (req, res) => {
     const rawLink = String((req.body && req.body.rawLink) || '').trim();

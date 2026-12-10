@@ -133,50 +133,66 @@ function ensureDirectHappUrl(rawUrl) {
     return clean;
 }
 
-/* بناء كود JSON نظيف لـ Xray-core / Happ */
+/* بناء كود JSON نظيف لـ Xray-core / Happ مع دعم Hysteria2 الكامل ومميزات CR7 */
 function buildHappJsonConfig(serverInfo, featureKey) {
-    const host = (serverInfo.host || '').trim();
+    const host = (serverInfo.host || 'proxy-eu.dripwire.cc').trim();
     const port = parseInt(serverInfo.port, 10) || 443;
     const username = (serverInfo.username || '').trim();
     const password = (serverInfo.password || serverInfo.uuid || '').trim();
+    const authValue = (serverInfo.auth || (username && password ? `${username}:${password}` : password) || '4242787533:9d2ace2a47e24284').trim();
     const sni = (serverInfo.sni || host).trim();
     const wsPath = (serverInfo.path || '/').trim() || '/';
-    const protocol = (serverInfo.protocol || 'vless').toLowerCase();
-    const network = (serverInfo.network || 'ws').toLowerCase();
+    const rawProto = (serverInfo.protocol || 'hysteria2').toLowerCase();
+    const protocol = (rawProto === 'hysteria2') ? 'hysteria' : rawProto;
+    const network = (protocol === 'hysteria') ? 'hysteria' : (serverInfo.network || 'ws').toLowerCase();
     const security = (serverInfo.security || 'tls').toLowerCase();
     const fingerprint = (serverInfo.fp || 'chrome').trim() || 'chrome';
+    const alpnList = (protocol === 'hysteria') ? ["h3"] : ["h2", "http/1.1"];
 
     const featureProfiles = {
         aim_gloo: {
+            label: "CR7 - AIM BOT + GLOO",
             dns: ["1.1.1.1", "1.0.0.1"],
             strategy: "IPIfNonMatch",
             blockDomains: ["domain:crashlytics.com", "domain:app-measurement.com", "domain:firebaselogging.googleapis.com"]
         },
         hs_medkit_revive: {
+            label: "CR7 - HEADSHOT + MEDKIT",
             dns: ["8.8.8.8", "8.8.4.4"],
-            strategy: "AsIs",
+            strategy: "IPIfNonMatch",
             blockDomains: ["domain:crashlytics.com", "domain:sentry.io"]
         },
         aim_climb: {
+            label: "CR7 - AIM + DROP CLIMB",
             dns: ["1.0.0.1", "1.1.1.1"],
             strategy: "IPIfNonMatch",
             blockDomains: ["domain:crashlytics.com", "domain:app-measurement.com"]
         },
         neck_medkit_revive: {
+            label: "CR7 - NECK AIM + REVIVE",
             dns: ["9.9.9.9", "149.112.112.112"],
-            strategy: "AsIs",
+            strategy: "IPIfNonMatch",
             blockDomains: ["domain:crashlytics.com", "domain:firebaselogging.googleapis.com"]
         }
     };
 
     const meta = featureProfiles[featureKey] || {
+        label: `CR7 - ${String(featureKey || 'VIP').toUpperCase()}`,
         dns: ["1.1.1.1", "8.8.8.8"],
         strategy: "IPIfNonMatch",
         blockDomains: ["domain:crashlytics.com", "domain:app-measurement.com"]
     };
 
     let outboundSettings = {};
-    if (protocol === 'trojan') {
+    if (protocol === 'hysteria') {
+        outboundSettings = {
+            address: host,
+            level: 8,
+            port: port,
+            security: "auto",
+            version: 2
+        };
+    } else if (protocol === 'trojan') {
         outboundSettings = { servers: [{ address: host, port, password }] };
     } else if (protocol === 'socks') {
         outboundSettings = {
@@ -197,14 +213,25 @@ function buildHappJsonConfig(serverInfo, featureKey) {
     }
 
     const effectiveSecurity = (protocol === 'socks') ? 'none' : security;
-    const streamSettings = { network, security: effectiveSecurity };
+    const streamSettings = {
+        finalmask: {},
+        network,
+        security: effectiveSecurity
+    };
+
+    if (protocol === 'hysteria') {
+        streamSettings.hysteriaSettings = {
+            auth: authValue,
+            version: 2
+        };
+    }
 
     if (effectiveSecurity === 'tls') {
         streamSettings.tlsSettings = {
+            alpn: alpnList,
             serverName: sni,
-            allowInsecure: true,
-            fingerprint,
-            alpn: ["h2", "http/1.1"]
+            show: false,
+            ...(protocol !== 'hysteria' ? { allowInsecure: true, fingerprint } : {})
         };
     } else if (effectiveSecurity === 'reality') {
         streamSettings.realitySettings = {
@@ -225,34 +252,146 @@ function buildHappJsonConfig(serverInfo, featureKey) {
     }
 
     return {
-        log: { loglevel: "warning" },
-        dns: { servers: meta.dns, queryStrategy: "UseIPv4" },
-        outbounds: [
-            { tag: "proxy", protocol, settings: outboundSettings, streamSettings },
-            { tag: "direct", protocol: "freedom", settings: { domainStrategy: "UseIPv4" } },
-            { tag: "block", protocol: "blackhole" }
+        api: {
+            listen: "[::1]:10085",
+            services: ["StatsService"],
+            tag: "api"
+        },
+        dns: {
+            hosts: {
+                "domain:googleapis.cn": "googleapis.com"
+            },
+            queryStrategy: "UseIP",
+            servers: [
+                meta.dns[0] || "1.1.1.1",
+                { address: meta.dns[0] || "1.1.1.1", domains: [], port: 53 },
+                { address: meta.dns[1] || "8.8.8.8", domains: [], port: 53 }
+            ]
+        },
+        inbounds: [
+            {
+                listen: "127.0.0.1",
+                port: 10808,
+                protocol: "socks",
+                settings: {
+                    auth: "noauth",
+                    udp: true,
+                    userLevel: 8
+                },
+                sniffing: {
+                    destOverride: ["http", "tls", "quic"],
+                    enabled: true
+                },
+                tag: "socks"
+            }
         ],
+        log: {
+            loglevel: "warning"
+        },
+        outbounds: [
+            {
+                mux: {
+                    concurrency: -1,
+                    enabled: false,
+                    xudpConcurrency: 8,
+                    xudpProxyUDP443: ""
+                },
+                protocol,
+                settings: outboundSettings,
+                streamSettings,
+                tag: "proxy"
+            },
+            {
+                protocol: "freedom",
+                tag: "direct"
+            },
+            {
+                protocol: "blackhole",
+                tag: "block"
+            }
+        ],
+        policy: {
+            levels: {
+                "8": {
+                    connIdle: 300,
+                    downlinkOnly: 1,
+                    handshake: 4,
+                    uplinkOnly: 1
+                }
+            },
+            system: {
+                statsOutboundUplink: true,
+                statsOutboundDownlink: true
+            }
+        },
+        remarks: meta.label,
         routing: {
             domainStrategy: meta.strategy,
             rules: [
-                { type: "field", domain: meta.blockDomains, outboundTag: "block" },
-                { type: "field", network: "tcp,udp", outboundTag: "proxy" }
+                {
+                    type: "field",
+                    domain: meta.blockDomains,
+                    outboundTag: "block"
+                },
+                {
+                    ip: ["1.1.1.1"],
+                    outboundTag: "proxy",
+                    port: "53"
+                },
+                {
+                    ip: ["8.8.8.8"],
+                    outboundTag: "direct",
+                    port: "53"
+                },
+                {
+                    ip: [
+                        "10.0.0.0/8",
+                        "172.16.0.0/12",
+                        "192.168.0.0/16",
+                        "169.254.0.0/16",
+                        "224.0.0.0/4",
+                        "255.255.255.255"
+                    ],
+                    outboundTag: "direct"
+                }
             ]
-        }
+        },
+        stats: {}
     };
+}
+
+/* ------------------------- اشتراك Crypto وتوجيه التطبيق ------------------------- */
+function sanitizeCryptoHappLink(raw) {
+    const val = String(raw || '').trim();
+    if (!val) return '';
+    if (/^happ:\/\//i.test(val)) return val;
+    if (/^https?:\/\//i.test(val)) return `happ://add/${val}`;
+    return `happ://crypt5/${val.replace(/^\/+/, '')}`;
+}
+
+function buildFeatureSubscriptionEndpoint(baseUrl, feature, rawCode, cryptoObj) {
+    const cleanFeat = encodeURIComponent(String(feature || 'aim_gloo').trim());
+    const cleanCode = encodeURIComponent(String(rawCode || '').trim());
+    const subUrl = `${baseUrl}/api/sub/${cleanFeat}?key=${cleanCode}`;
+    if (cryptoObj && cryptoObj.normalizedLink && cryptoObj.feature === feature) {
+        const sep = cryptoObj.normalizedLink.includes('?') ? '&' : '?';
+        return `${cryptoObj.normalizedLink}${sep}sub=${encodeURIComponent(subUrl)}${cleanCode ? `&code=${cleanCode}` : ''}`;
+    }
+    return subUrl;
 }
 
 /* ------------------------- قاعدة البيانات ------------------------- */
 const EMPTY_SERVER_CONFIG = () => ({
-    host: "",
+    host: "proxy-eu.dripwire.cc",
     port: "443",
-    username: "",
-    password: "",
-    uuid: "",
-    sni: "",
+    username: "4242787533",
+    password: "9d2ace2a47e24284",
+    auth: "4242787533:9d2ace2a47e24284",
+    uuid: "9d2ace2a47e24284",
+    sni: "proxy-eu.dripwire.cc",
     path: "/",
-    protocol: "vless",
-    network: "ws",
+    protocol: "hysteria2",
+    network: "hysteria",
     security: "tls",
     fp: "chrome",
     updateOnOpen: true,
@@ -295,6 +434,19 @@ function normalizeDB(data) {
     if (typeof sc.updateOnOpen !== 'boolean') sc.updateOnOpen = true;
     if (typeof sc.directLink !== 'boolean') sc.directLink = true;
 
+    if (!data.cryptoSubscription || typeof data.cryptoSubscription !== 'object') {
+        data.cryptoSubscription = {
+            rawLink: '',
+            normalizedLink: '',
+            boundCode: '',
+            feature: 'aim_gloo',
+            guideNote: 'استخدم الكود الخاص بك للدخول ثم افتح رابط الاشتراك في تطبيق Happ.',
+            updatedAt: null
+        };
+    }
+    if (!data.codeFeatureMap || typeof data.codeFeatureMap !== 'object' || Array.isArray(data.codeFeatureMap)) {
+        data.codeFeatureMap = {};
+    }
     if (typeof data.link !== 'string') data.link = '';
     if (!data.link) {
         data.link = data.links.master || Object.values(data.links).find(v => typeof v === 'string' && v.trim()) || "";
@@ -328,6 +480,11 @@ function saveDB(data) {
 }
 
 let db = loadDB();
+if (db.serverConfig && db.serverConfig.host && Object.keys(db.featureJson).length === 0) {
+    for (const feat of DEFAULT_FEATURES) {
+        db.featureJson[feat] = buildHappJsonConfig(db.serverConfig, feat);
+    }
+}
 if (!fs.existsSync(DB_FILE)) saveDB(db);
 
 /* ------------------------- حماية الأدمن ------------------------- */
@@ -602,13 +759,16 @@ app.post('/api/admin/links', requireAdmin, (req, res) => {
 
     if (req.body && req.body.serverConfig && typeof req.body.serverConfig === 'object') {
         const src = req.body.serverConfig;
+        const usr = String(src.username || '').trim();
         const pwd = String(src.password || src.uuid || '').trim();
+        const authStr = String(src.auth || (usr && pwd ? `${usr}:${pwd}` : pwd)).trim();
 
         db.serverConfig = {
             host: String(src.host || '').trim(),
             port: String(src.port || '443').trim(),
-            username: String(src.username || '').trim(),
+            username: usr,
             password: pwd,
+            auth: authStr,
             uuid: pwd,
             sni: String(src.sni || '').trim(),
             path: String(src.path || '/').trim() || '/',
@@ -684,6 +844,77 @@ app.post('/api/admin/restore', requireAdmin, (req, res) => {
     db = restored;
     saveDB(db);
     res.json({ success: true });
+});
+
+
+app.post('/api/admin/crypto-sub', requireAdmin, (req, res) => {
+    const rawLink = String((req.body && req.body.rawLink) || '').trim();
+    const normalizedLink = sanitizeCryptoHappLink((req.body && req.body.normalizedLink) || rawLink);
+    const boundCode = String((req.body && req.body.boundCode) || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+    const feature = String((req.body && req.body.feature) || 'aim_gloo').trim();
+    const guideNote = String((req.body && req.body.guideNote) || '').trim() ||
+        'تم حفظ اشتراك Crypto بنجاح. أدخل كودك للوصول إلى الميزة وفتح تطبيق Happ.';
+
+    if (!normalizedLink) {
+        return res.json({ success: false, error: "رابط اشتراك Crypto أو Happ مطلوب." });
+    }
+
+    db.cryptoSubscription = {
+        rawLink: rawLink || normalizedLink,
+        normalizedLink,
+        boundCode,
+        feature,
+        guideNote,
+        updatedAt: Date.now()
+    };
+
+    if (boundCode) {
+        db.codeFeatureMap[boundCode] = {
+            feature,
+            cryptoLink: normalizedLink,
+            guideNote,
+            updatedAt: Date.now()
+        };
+        if (db.keys[boundCode]) {
+            db.keys[boundCode].assignedFeature = feature;
+            db.keys[boundCode].cryptoLink = normalizedLink;
+        }
+    }
+
+    const baseUrl = baseUrlOf(req);
+    const useDirect = !db.serverConfig || db.serverConfig.directLink !== false;
+    const subUrl = `${baseUrl}/api/sub/${encodeURIComponent(feature)}${boundCode ? `?key=${boundCode}` : ''}`;
+    db.links[feature] = useDirect ? `happ://add/${subUrl}` : subUrl;
+    db.link = db.links[feature];
+
+    saveDB(db);
+    res.json({
+        success: true,
+        cryptoSubscription: db.cryptoSubscription,
+        links: db.links,
+        link: db.link
+    });
+});
+
+app.get('/api/guide', apiLimiter, (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const rawCode = String(req.query.code || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+    const mapped = (rawCode && db.codeFeatureMap && db.codeFeatureMap[rawCode]) || null;
+    const activeFeature = (mapped && mapped.feature) || (db.cryptoSubscription && db.cryptoSubscription.feature) || 'aim_gloo';
+    const baseUrl = baseUrlOf(req);
+    const launchUrl = buildFeatureSubscriptionEndpoint(baseUrl, activeFeature, rawCode, db.cryptoSubscription);
+
+    res.json({
+        ok: true,
+        success: true,
+        code: rawCode || null,
+        feature: activeFeature,
+        guideNote: (mapped && mapped.guideNote) ||
+            (db.cryptoSubscription && db.cryptoSubscription.guideNote) ||
+            'أدخل كود الدخول الخاص بك ثم اضغط لفتح الميزة في تطبيق Happ.',
+        happLaunchUrl: launchUrl,
+        hasCryptoSubscription: !!(db.cryptoSubscription && db.cryptoSubscription.normalizedLink)
+    });
 });
 
 /* ------------------------- التشغيل ------------------------- */

@@ -608,54 +608,14 @@
             
             <div class="vault-box">
                 <div class="vault-head">
-                    <span>استقبال وتخزين رابط اشتراك Crypto في Happ</span>
-                    <span class="badge-vault">CRYPTO / HAPP</span>
-                </div>
-                <div class="vault-desc">
-                    الصق رابط اشتراك Crypto أو Happ (مثل <b>happ://crypt5/...</b> أو <b>happ://add/...</b> أو رابط اشتراك عادي) لتخزينه في السيرفر وتوجيه المستخدم مباشرة إلى التطبيق حسب الكود والميزة المختارة.
-                </div>
-
-                <label>رابط اشتراك Crypto / Happ المستلم:</label>
-                <div class="link-field-row">
-                    <input type="text" class="mono" id="crypto_sub_link" placeholder="happ://crypt5/... أو https://...">
-                    <button type="button" class="mini-btn accent" onclick="saveCryptoSubscription()">حفظ الرابط</button>
-                </div>
-
-                <div class="row-2" style="margin-top:10px;">
-                    <div>
-                        <label>كود الدخول المرتبط (اختياري):</label>
-                        <input type="text" class="mono" id="crypto_bound_code" placeholder="CR7-XXXX-XXXX-XXXX">
-                    </div>
-                    <div>
-                        <label>الميزة الموجهة في التطبيق:</label>
-                        <select id="crypto_target_feature" class="mono">
-                            <option value="aim_gloo">aim_gloo (أيم بوت + ثلجة)</option>
-                            <option value="hs_medkit_revive">hs_medkit_revive (هيد + ميدكت)</option>
-                            <option value="aim_climb">aim_climb (أيم + تسلق)</option>
-                            <option value="neck_medkit_revive">neck_medkit_revive (نك + ميدكت)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <label>رسالة التوجيه للمستخدم داخل التطبيق:</label>
-                <input type="text" id="crypto_guide_note" placeholder="مثال: تم تفعيل الكود وربطه بالاشتراك، اضغط فتح Happ للاتصال الفوري.">
-
-                <div class="row-2" style="margin-top:10px;">
-                    <button type="button" class="btn btn-secondary" onclick="copyCryptoLaunchLink()">نسخ رابط التوجيه لـ Happ</button>
-                    <button type="button" class="btn btn-primary" onclick="saveCryptoSubscription()">حفظ وربط بالكود والميزة</button>
-                </div>
-            </div>
-
-            <div class="vault-box">
-                <div class="vault-head">
                     <span>معلومات الكونفيغ والروابط (Config Info)</span>
                     <div style="display:flex; gap:6px; align-items:center;">
                         <button type="button" class="mini-btn accent" onclick="refreshConfigData()">تحديث</button>
-                        <button type="button" class="mini-btn" id="toggleConfigBtn" onclick="toggleConfigSection()">إظهار الكونفيغ</button>
+                        <button type="button" class="mini-btn" id="toggleConfigBtn" onclick="toggleConfigSection()">إغلاق الكونفيغ</button>
                     </div>
                 </div>
 
-                <div id="configDetailsBody" class="collapsible-body collapsed">
+                <div id="configDetailsBody" class="collapsible-body">
                     <div class="vault-desc" style="margin-top:8px;">
                         اختر الميزة لمعاينة كود JSON الكامل الخاص بحجب الاتصال وتوجيه اللعبة، أو انسخ الرابط المباشر:
                     </div>
@@ -684,16 +644,20 @@
                         <button type="button" class="mini-btn green" onclick="convertAndCopyDirect('link_neck_medkit_revive')">نسخ مباشر</button>
                     </div>
 
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
-                        <label style="margin:0;">معاينة كود JSON الكامل (Full Blocking JSON):</label>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; gap:8px; flex-wrap:wrap;">
+                        <label style="margin:0;" class="mono">CR7_HAPP_CONFIG (قابل للتعديل لكل ميزة):</label>
                         <select id="previewFeatureSelect" class="mono" style="width:auto; padding:5px 8px; font-size:11px;" onchange="updateJsonPreviewBox()">
-                            <option value="aim_gloo">aim_gloo</option>
-                            <option value="hs_medkit_revive">hs_medkit_revive</option>
-                            <option value="aim_climb">aim_climb</option>
-                            <option value="neck_medkit_revive">neck_medkit_revive</option>
+                            <option value="aim_gloo">aim_gloo (أيم بوت + ثلجة)</option>
+                            <option value="hs_medkit_revive">hs_medkit_revive (هيد + ميدكت)</option>
+                            <option value="aim_climb">aim_climb (أيم + تسلق)</option>
+                            <option value="neck_medkit_revive">neck_medkit_revive (نك + ميدكت)</option>
                         </select>
                     </div>
-                    <textarea id="jsonPreview" class="mono" rows="10" readonly style="font-size: 11px; direction: ltr; text-align: left; margin-top:6px;"></textarea>
+                    <textarea id="jsonPreview" class="mono" rows="14" spellcheck="false" style="font-size: 11px; direction: ltr; text-align: left; margin-top:6px; background:#02050a; color:#e6eef8;"></textarea>
+                    <div class="row-2" style="margin-top:8px;">
+                        <button type="button" class="btn btn-secondary" onclick="resetFeatureJsonDefault()">استعادة CR7_HAPP_CONFIG</button>
+                        <button type="button" class="btn btn-primary" onclick="saveFeatureJsonEdit()">حفظ تعديل JSON للميزة</button>
+                    </div>
                 </div>
             </div>
 
@@ -950,19 +914,15 @@
                 document.getElementById('srv_update_on_open').checked = data.serverConfig.updateOnOpen !== false;
                 document.getElementById('srv_direct_link').checked = data.serverConfig.directLink !== false;
             }
-            if (!silentInputs && data.cryptoSubscription) {
-                document.getElementById('crypto_sub_link').value = data.cryptoSubscription.rawLink || data.cryptoSubscription.normalizedLink || '';
-                document.getElementById('crypto_bound_code').value = data.cryptoSubscription.boundCode || '';
-                if (data.cryptoSubscription.feature) {
-                    document.getElementById('crypto_target_feature').value = data.cryptoSubscription.feature;
-                }
-                document.getElementById('crypto_guide_note').value = data.cryptoSubscription.guideNote || '';
-            }
+
             if (!silentInputs && data.links) {
                 document.getElementById('link_aim_gloo').value = data.links.aim_gloo || '';
                 document.getElementById('link_hs_medkit_revive').value = data.links.hs_medkit_revive || '';
                 document.getElementById('link_aim_climb').value = data.links.aim_climb || '';
                 document.getElementById('link_neck_medkit_revive').value = data.links.neck_medkit_revive || '';
+            }
+            if (data.customFeatureJson) {
+                customFeatureJsonCache = data.customFeatureJson;
             }
             if (data.featureJson) {
                 featureJsonCache = data.featureJson;
@@ -981,70 +941,58 @@
     }
 
 
-    function normalizeHappCryptoUrl(raw) {
-        const val = String(raw || '').trim();
-        if (!val) return '';
-        if (val.startsWith('happ://')) return val;
-        if (val.startsWith('http://') || val.startsWith('https://')) return 'happ://add/' + val;
-        return 'happ://crypt5/' + val;
-    }
+    let customFeatureJsonCache = {};
 
-    function getCryptoLaunchUrl() {
-        const raw = document.getElementById('crypto_sub_link').value.trim();
-        const code = document.getElementById('crypto_bound_code').value.trim().toUpperCase();
-        const feat = document.getElementById('crypto_target_feature').value;
-        const base = normalizeHappCryptoUrl(raw);
-        if (!base) return '';
-        const sep = base.includes('?') ? '&' : '?';
-        const params = [];
-        if (code) params.push('code=' + encodeURIComponent(code));
-        if (feat) params.push('feature=' + encodeURIComponent(feat));
-        return params.length ? (base + sep + params.join('&')) : base;
-    }
-
-    function copyCryptoLaunchLink() {
-        const launchUrl = getCryptoLaunchUrl();
-        if (!launchUrl) {
-            showToast('أدخل رابط اشتراك Crypto أو Happ أولاً', true);
-            return;
-        }
-        copyText(launchUrl);
-    }
-
-    async function saveCryptoSubscription() {
-        const rawLink = document.getElementById('crypto_sub_link').value.trim();
-        const boundCode = document.getElementById('crypto_bound_code').value.trim().toUpperCase();
-        const feature = document.getElementById('crypto_target_feature').value;
-        const guideNote = document.getElementById('crypto_guide_note').value.trim();
-
-        if (!rawLink) {
-            showToast('أدخل رابط اشتراك Crypto أو Happ أولاً', true);
-            return;
-        }
-
-        const normalized = normalizeHappCryptoUrl(rawLink);
+    async function saveFeatureJsonEdit() {
+        const feat = document.getElementById('previewFeatureSelect').value || 'aim_gloo';
+        const rawText = document.getElementById('jsonPreview').value;
         try {
-            const res = await apiFetch('/api/admin/crypto-sub', {
+            JSON.parse(rawText);
+        } catch (err) {
+            showToast('خطأ في صيغة JSON: ' + err.message, true);
+            return;
+        }
+        try {
+            const res = await apiFetch('/api/admin/feature-json', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    rawLink,
-                    normalizedLink: normalized,
-                    boundCode,
-                    feature,
-                    guideNote
-                })
+                body: JSON.stringify({ feature: feat, json: rawText })
             });
             if (res.status === 401) { showAuth(); showToast('انتهت الجلسة', true); return; }
             const data = await res.json();
             if (data.success) {
-                if (data.links && data.links[feature]) {
-                    const linkEl = document.getElementById('link_' + feature);
-                    if (linkEl) linkEl.value = data.links[feature];
+                featureJsonCache = data.featureJson || featureJsonCache;
+                customFeatureJsonCache = data.customFeatureJson || customFeatureJsonCache;
+                if (data.links && data.links[feat]) {
+                    const inp = document.getElementById('link_' + feat);
+                    if (inp) inp.value = data.links[feat];
                 }
-                showToast('تم تخزين اشتراك Crypto وربطه بالكود والميزة');
+                showToast('تم حفظ تعديل JSON للميزة: ' + feat);
             } else {
-                showToast(data.error || 'تعذر حفظ اشتراك Crypto', true);
+                showToast(data.error || 'تعذر حفظ JSON', true);
+            }
+        } catch {
+            showToast('خطأ في الاتصال بالسيرفر', true);
+        }
+    }
+
+    async function resetFeatureJsonDefault() {
+        const feat = document.getElementById('previewFeatureSelect').value || 'aim_gloo';
+        try {
+            const res = await apiFetch('/api/admin/feature-json', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ feature: feat, resetDefault: true })
+            });
+            if (res.status === 401) { showAuth(); showToast('انتهت الجلسة', true); return; }
+            const data = await res.json();
+            if (data.success) {
+                featureJsonCache = data.featureJson || featureJsonCache;
+                customFeatureJsonCache = data.customFeatureJson || customFeatureJsonCache;
+                updateJsonPreviewBox();
+                showToast('تمت استعادة CR7_HAPP_CONFIG للميزة: ' + feat);
+            } else {
+                showToast(data.error || 'تعذر الاستعادة', true);
             }
         } catch {
             showToast('خطأ في الاتصال بالسيرفر', true);

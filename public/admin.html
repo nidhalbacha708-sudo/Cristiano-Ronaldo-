@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CR7 ADMIN — مركز توليد والتحكم</title>
+    <title>CR7 ADMIN — مركز القيادة والتحكم</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
@@ -87,21 +87,41 @@
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-5px); }
         }
-        .brand-title { font-size: 18px; font-weight: 800; letter-spacing: 0.04em; color: #fff; }
+        .brand-title {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: #fff;
+        }
         .brand-title span { color: var(--accent); }
-        .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.22em; text-transform: uppercase; }
+        .brand-sub {
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+        }
 
         /* ---------- Top Header ---------- */
         .topbar {
-            display: flex; align-items: center; justify-content: space-between;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             background: rgba(7, 13, 23, 0.88);
             backdrop-filter: blur(10px);
-            border: 1px solid var(--line); border-radius: 12px;
-            padding: 10px 14px; margin-bottom: 14px;
-            position: sticky; top: 10px; z-index: 30;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            position: sticky;
+            top: 10px;
+            z-index: 30;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
         }
-        .topbar-brand { display: flex; align-items: center; gap: 10px; }
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
         .topbar-brand svg { width: 32px; height: 32px; filter: drop-shadow(0 0 8px rgba(0, 136, 255, 0.5)); }
         .topbar-info b { display: block; font-size: 14px; color: #fff; line-height: 1.2; }
         .topbar-info span { font-size: 11px; color: var(--accent-bright); display: flex; align-items: center; gap: 5px; }
@@ -112,45 +132,82 @@
             display: inline-block;
         }
         .btn-logout {
-            background: rgba(255, 59, 92, 0.12); color: #ff6b84;
+            background: rgba(255, 59, 92, 0.12);
+            color: #ff6b84;
             border: 1px solid rgba(255, 59, 92, 0.35);
-            padding: 7px 12px; border-radius: 8px;
-            font-size: 12px; font-weight: 700; font-family: inherit;
-            cursor: pointer; transition: 0.2s; width: auto;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: 0.2s;
+            width: auto;
         }
         .btn-logout:hover { background: rgba(255, 59, 92, 0.24); color: #fff; }
 
-        /* ---------- Stats ---------- */
-        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+        /* ---------- Stats Strip ---------- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
         .stat-box {
             background: linear-gradient(180deg, var(--surface-2), var(--surface));
-            border: 1px solid var(--line); border-radius: 10px; padding: 12px 10px; text-align: center;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px 10px;
+            text-align: center;
         }
-        .stat-val { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: #fff; line-height: 1.2; }
+        .stat-val {
+            font-family: var(--font-mono);
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.2;
+        }
         .stat-val.blue { color: var(--accent-bright); }
         .stat-val.green { color: var(--green); }
         .stat-val.warn { color: var(--warn); }
         .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
 
-        /* ---------- Tabs ---------- */
+        /* ---------- Navigation Tabs ---------- */
         .nav-tabs {
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-            background: var(--surface); border: 1px solid var(--line);
-            padding: 6px; border-radius: 11px; margin-bottom: 16px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            padding: 6px;
+            border-radius: 11px;
+            margin-bottom: 16px;
         }
         .nav-btn {
-            background: transparent; border: 1px solid transparent; color: var(--muted);
-            padding: 9px 4px; border-radius: 8px; font-size: 12px; font-weight: 700;
-            font-family: inherit; cursor: pointer; transition: 0.2s;
-            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--muted);
+            padding: 9px 4px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
         }
         .nav-btn svg { width: 16px; height: 16px; }
         .nav-btn:hover { color: var(--fg); background: rgba(255, 255, 255, 0.03); }
         .nav-btn.active {
             background: linear-gradient(180deg, rgba(0, 136, 255, 0.22), rgba(0, 136, 255, 0.08));
-            border-color: rgba(0, 136, 255, 0.55); color: #fff;
+            border-color: rgba(0, 136, 255, 0.55);
+            color: #fff;
             box-shadow: 0 0 16px rgba(0, 136, 255, 0.18);
         }
+
         .tab-pane { display: none; animation: fadeIn 0.25s ease; }
         .tab-pane.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -158,188 +215,318 @@
         /* ---------- Cards & Forms ---------- */
         .card {
             background: linear-gradient(180deg, #08101e, #050a14);
-            border: 1px solid var(--line-strong); border-radius: 12px;
-            padding: 18px; margin-bottom: 16px;
+            border: 1px solid var(--line-strong);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
             position: relative;
         }
         .card-head {
-            display: flex; align-items: center; justify-content: space-between;
-            margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); gap: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--line);
         }
-        .card-title { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 800; color: #fff; margin: 0; }
-        .card-title svg { width: 20px; height: 20px; color: var(--accent-bright); filter: drop-shadow(0 0 6px rgba(0, 136, 255, 0.4)); }
-        label { display: block; margin: 10px 0 5px; font-size: 12px; font-weight: 600; color: var(--muted); }
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 16px;
+            font-weight: 800;
+            color: #fff;
+            margin: 0;
+        }
+        .card-title svg {
+            width: 20px; height: 20px;
+            color: var(--accent-bright);
+            filter: drop-shadow(0 0 6px rgba(0, 136, 255, 0.4));
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+        }
         .input-group { position: relative; margin-bottom: 12px; }
         select, input[type="text"], input[type="password"], textarea {
-            width: 100%; padding: 12px 14px; border-radius: 8px;
-            border: 1px solid var(--line-strong); background: #02050a;
-            color: #fff; font-size: 14px; font-family: inherit;
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--line-strong);
+            background: #02050a;
+            color: #fff;
+            font-size: 14px;
+            font-family: inherit;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
-        input.mono, textarea.mono { font-family: var(--font-mono); direction: ltr; text-align: left; font-size: 12px; }
+        input.mono { font-family: var(--font-mono); direction: ltr; text-align: left; font-size: 13px; }
         select:focus, input:focus, textarea:focus {
-            outline: none; border-color: var(--accent);
+            outline: none;
+            border-color: var(--accent);
             box-shadow: 0 0 0 2px rgba(0, 136, 255, 0.2);
         }
 
-        .dur-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+        /* Duration Preset Pills */
+        .dur-pills {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
         .dur-pill {
-            background: var(--surface-2); border: 1px solid var(--line-strong);
-            color: var(--muted); padding: 10px 6px; border-radius: 8px;
-            font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; transition: 0.18s;
+            background: var(--surface-2);
+            border: 1px solid var(--line-strong);
+            color: var(--muted);
+            padding: 10px 6px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.18s;
         }
         .dur-pill:hover { color: #fff; border-color: var(--accent); }
         .dur-pill.active {
-            background: rgba(0, 136, 255, 0.2); border-color: var(--accent); color: #fff;
+            background: rgba(0, 136, 255, 0.2);
+            border-color: var(--accent);
+            color: #fff;
             box-shadow: 0 0 14px rgba(0, 136, 255, 0.25);
         }
 
+        /* Buttons */
         .btn {
-            width: 100%; padding: 13px 16px; border-radius: 8px;
-            border: 1px solid transparent; font-size: 14px; font-weight: 800;
-            font-family: inherit; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            font-size: 14px;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             transition: all 0.2s;
         }
         .btn-primary {
             background: linear-gradient(180deg, #0088ff, #005bb5);
-            border-color: #33a3ff; color: #fff;
+            border-color: #33a3ff;
+            color: #fff;
             box-shadow: 0 4px 18px rgba(0, 136, 255, 0.32);
         }
         .btn-primary:hover {
             background: linear-gradient(180deg, #1a94ff, #0066cc);
-            box-shadow: 0 6px 24px rgba(0, 136, 255, 0.48); transform: translateY(-1px);
+            box-shadow: 0 6px 24px rgba(0, 136, 255, 0.48);
+            transform: translateY(-1px);
         }
         .btn-primary:active { transform: translateY(0); }
-        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-        .btn-secondary { background: var(--surface-2); color: var(--fg); border-color: var(--line-strong); }
+        .btn-secondary {
+            background: var(--surface-2);
+            color: var(--fg);
+            border-color: var(--line-strong);
+        }
         .btn-secondary:hover { border-color: var(--accent); background: var(--surface-3); }
         .btn-danger-outline {
-            background: rgba(255, 59, 92, 0.14); color: #ff6b84; border-color: rgba(255, 59, 92, 0.45);
+            background: rgba(255, 59, 92, 0.14);
+            color: #ff6b84;
+            border-color: rgba(255, 59, 92, 0.45);
         }
         .btn-success-outline {
-            background: rgba(0, 230, 118, 0.14); color: var(--green); border-color: rgba(0, 230, 118, 0.45);
+            background: rgba(0, 230, 118, 0.14);
+            color: var(--green);
+            border-color: rgba(0, 230, 118, 0.45);
         }
 
+        /* Generated Key Result Box */
         .result-box {
-            margin-top: 14px; background: #02050a; padding: 14px;
-            color: var(--accent-bright); border-radius: 8px;
-            font-family: var(--font-mono); font-size: 16px; font-weight: 800;
-            letter-spacing: 0.08em; text-align: center;
+            margin-top: 14px;
+            background: #02050a;
+            padding: 14px;
+            color: var(--accent-bright);
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-align: center;
             border: 1px dashed rgba(0, 136, 255, 0.55);
-            cursor: pointer; display: flex; align-items: center; justify-content: center;
-            gap: 10px; transition: 0.2s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.2s;
         }
-        .result-box:hover { background: rgba(0, 136, 255, 0.08); border-style: solid; }
+        .result-box:hover {
+            background: rgba(0, 136, 255, 0.08);
+            border-style: solid;
+        }
         .result-box.ready { color: var(--green); border-color: rgba(0, 230, 118, 0.6); }
 
+        /* Single Vault Link Box */
         .vault-box {
-            background: var(--surface-2); border: 1px solid var(--line-strong);
-            border-radius: 10px; padding: 14px; margin-bottom: 14px;
-        }
-        .vault-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
-        .vault-head span { font-size: 13px; font-weight: 800; color: #fff; }
-        .badge-vault {
-            font-family: var(--font-mono); font-size: 11px; padding: 3px 8px;
-            border-radius: 5px; background: rgba(0, 230, 118, 0.14);
-            color: var(--green); border: 1px solid rgba(0, 230, 118, 0.35);
-        }
-        .badge-warn {
-            font-family: var(--font-mono); font-size: 11px; padding: 3px 8px;
-            border-radius: 5px; background: rgba(240, 177, 60, 0.14);
-            color: var(--warn); border: 1px solid rgba(240, 177, 60, 0.35);
-        }
-        .badge-admin {
-            font-family: var(--font-mono); font-size: 11px; padding: 3px 8px;
-            border-radius: 5px; background: rgba(0, 136, 255, 0.14);
-            color: var(--accent-bright); border: 1px solid rgba(0, 136, 255, 0.35);
-        }
-        .vault-desc { font-size: 12px; color: var(--muted); margin-bottom: 12px; line-height: 1.55; }
-        .collapsible-body.collapsed { display: none; }
-
-        .toggle-row {
-            display: flex; align-items: center; justify-content: space-between;
-            background: #040913; border: 1px solid var(--line-strong);
-            border-radius: 9px; padding: 11px 13px; margin-top: 10px; gap: 10px;
-        }
-        .toggle-row-info b { display: block; font-size: 13px; color: #fff; }
-        .toggle-row-info span { display: block; font-size: 11px; color: var(--muted); }
-        .switch { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
-        .switch input { opacity: 0; width: 0; height: 0; }
-        .slider {
-            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
-            background-color: #162640; transition: .25s; border-radius: 26px;
+            background: var(--surface-2);
             border: 1px solid var(--line-strong);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
         }
-        .slider:before {
-            position: absolute; content: ""; height: 18px; width: 18px;
-            left: 3px; bottom: 3px; background-color: #fff; transition: .25s; border-radius: 50%;
+        .vault-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
         }
-        .switch input:checked + .slider { background-color: var(--accent); border-color: var(--accent-bright); }
-        .switch input:checked + .slider:before { transform: translateX(20px); }
+        .vault-head span {
+            font-size: 13px;
+            font-weight: 800;
+            color: #fff;
+        }
+        .badge-vault {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 5px;
+            background: rgba(0, 230, 118, 0.14);
+            color: var(--green);
+            border: 1px solid rgba(0, 230, 118, 0.35);
+        }
+        .vault-desc {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
 
-        .link-field-row { display: flex; gap: 6px; align-items: center; }
-        .link-field-row input { flex: 1; }
-
+        /* Maintenance Status */
         .maint-banner {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 12px 14px; border-radius: 9px; margin-bottom: 12px;
-            font-size: 13px; font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            border-radius: 9px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            font-weight: 700;
         }
-        .maint-banner.off { background: rgba(0, 230, 118, 0.1); border: 1px solid rgba(0, 230, 118, 0.35); color: var(--green); }
-        .maint-banner.on { background: rgba(255, 59, 92, 0.12); border: 1px solid rgba(255, 59, 92, 0.4); color: #ff6b84; }
+        .maint-banner.off {
+            background: rgba(0, 230, 118, 0.1);
+            border: 1px solid rgba(0, 230, 118, 0.35);
+            color: var(--green);
+        }
+        .maint-banner.on {
+            background: rgba(255, 59, 92, 0.12);
+            border: 1px solid rgba(255, 59, 92, 0.4);
+            color: #ff6b84;
+        }
 
+        /* Keys List & Search */
         .search-bar { margin-bottom: 12px; }
-        .key-list { display: flex; flex-direction: column; gap: 10px; max-height: 400px; overflow-y: auto; padding-left: 2px; }
+        .key-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-left: 2px;
+        }
         .key-list::-webkit-scrollbar { width: 4px; }
         .key-list::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 4px; }
         .key-item {
-            background: var(--surface-2); border: 1px solid var(--line);
-            border-radius: 9px; padding: 12px; display: flex; flex-direction: column;
-            gap: 10px; transition: border-color 0.2s;
+            background: var(--surface-2);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: border-color 0.2s;
         }
         .key-item:hover { border-color: var(--line-strong); }
-        .key-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .key-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
         .key-code {
-            font-family: var(--font-mono); color: #fff; font-weight: 800;
-            font-size: 14px; letter-spacing: 0.05em; direction: ltr; cursor: pointer;
+            font-family: var(--font-mono);
+            color: #fff;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 0.05em;
+            direction: ltr;
+            cursor: pointer;
         }
         .key-code:hover { color: var(--accent-bright); }
-        .pill-state { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 20px; }
+        .pill-state {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 20px;
+        }
         .pill-unused { background: rgba(0, 136, 255, 0.15); color: var(--accent-bright); border: 1px solid rgba(0, 136, 255, 0.35); }
         .pill-active { background: rgba(0, 230, 118, 0.15); color: var(--green); border: 1px solid rgba(0, 230, 118, 0.35); }
         .pill-expired { background: rgba(255, 59, 92, 0.15); color: #ff6b84; border: 1px solid rgba(255, 59, 92, 0.35); }
-        .key-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--muted); }
-        .key-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding-top: 8px; border-top: 1px solid rgba(21, 37, 61, 0.6); }
+        .key-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+        .key-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(21, 37, 61, 0.6);
+        }
         .mini-btn {
-            padding: 7px 10px; font-size: 11px; font-weight: 700; border-radius: 6px;
-            border: 1px solid var(--line-strong); background: var(--surface);
-            color: var(--fg); cursor: pointer; font-family: inherit; transition: 0.15s;
-            display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
+            padding: 7px 8px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 6px;
+            border: 1px solid var(--line-strong);
+            background: var(--surface);
+            color: var(--fg);
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.15s;
         }
         .mini-btn:hover { border-color: var(--accent); color: #fff; }
-        .mini-btn.accent { background: rgba(0, 136, 255, 0.15); border-color: rgba(0, 136, 255, 0.45); color: var(--accent-bright); }
-        .mini-btn.accent:hover { background: rgba(0, 136, 255, 0.28); color: #fff; }
-        .mini-btn.green { background: rgba(0, 230, 118, 0.14); border-color: rgba(0, 230, 118, 0.4); color: var(--green); }
-        .mini-btn.green:hover { background: rgba(0, 230, 118, 0.26); color: #fff; }
         .mini-btn.del { background: rgba(255, 59, 92, 0.12); border-color: rgba(255, 59, 92, 0.35); color: #ff6b84; }
         .mini-btn.del:hover { background: rgba(255, 59, 92, 0.25); color: #fff; }
 
         .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .err-txt { color: var(--danger); font-size: 13px; margin-top: 10px; text-align: center; font-weight: 600; }
 
+        /* Toast Notification */
         .toast {
-            position: fixed; bottom: 22px; left: 50%;
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
             transform: translateX(-50%) translateY(24px);
-            background: var(--surface-3); border: 1px solid var(--accent);
-            color: #fff; padding: 11px 20px; border-radius: 8px;
-            font-size: 13px; font-weight: 700;
+            background: var(--surface-3);
+            border: 1px solid var(--accent);
+            color: #fff;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), 0 0 20px rgba(0, 136, 255, 0.3);
-            opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 999; white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            z-index: 999;
+            white-space: nowrap;
         }
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-        .toast.warn { border-color: var(--warn); box-shadow: 0 10px 30px rgba(0,0,0,.75), 0 0 20px rgba(240,177,60,.3); }
     </style>
 </head>
 <body>
@@ -372,13 +559,9 @@
             <div class="brand-sub mono">RESTRICTED ACCESS</div>
         </div>
 
-        <label>اسم المستخدم:</label>
+        <label>كلمة مرور الإدارة:</label>
         <div class="input-group">
-            <input type="text" class="mono" id="adminUserInput" placeholder="admin" autocomplete="username" onkeydown="if(event.key==='Enter') document.getElementById('adminPassInput').focus()">
-        </div>
-        <label>كلمة المرور:</label>
-        <div class="input-group">
-            <input type="password" class="mono" id="adminPassInput" placeholder="••••••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter') unlockAdmin()">
+            <input type="password" class="mono" id="adminPassInput" placeholder="••••••••••••" onkeydown="if(event.key==='Enter') unlockAdmin()">
         </div>
         <button class="btn btn-primary" id="loginBtn" onclick="unlockAdmin()">
             <span>دخول لوحة القيادة</span>
@@ -390,6 +573,7 @@
 <!-- ==================== لوحة التحكم الرئيسية ==================== -->
 <div class="container" id="adminPanel" style="display: none;">
 
+    <!-- الشريط العلوي -->
     <header class="topbar">
         <div class="topbar-brand">
             <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
@@ -398,15 +582,13 @@
             </svg>
             <div class="topbar-info">
                 <b class="mono">CR7 RONALDO</b>
-                <span><i class="pulse-dot"></i> تحديث تلقائي نشط</span>
+                <span><i class="pulse-dot"></i> النظام متصل وجاهز</span>
             </div>
         </div>
-        <div style="display:flex; gap:6px; align-items:center;">
-            <button class="mini-btn accent" onclick="loadSettings(true)" title="تحديث فوري">تحديث</button>
-            <button class="btn-logout" onclick="adminLogout()">خروج</button>
-        </div>
+        <button class="btn-logout" onclick="adminLogout()">تسجيل خروج</button>
     </header>
 
+    <!-- شريط الإحصائيات السريعة -->
     <div class="stats-grid">
         <div class="stat-box">
             <div class="stat-val blue" id="statTotal">0</div>
@@ -422,6 +604,7 @@
         </div>
     </div>
 
+    <!-- شريط التنقل بين الأقسام -->
     <nav class="nav-tabs">
         <button class="nav-btn active" data-tab="gen" onclick="switchTab('gen')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
@@ -433,15 +616,15 @@
         </button>
         <button class="nav-btn" data-tab="links" onclick="switchTab('links')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            <span>السيرفر</span>
+            <span>الرابط</span>
         </button>
         <button class="nav-btn" data-tab="sys" onclick="switchTab('sys')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             <span>النظام</span>
         </button>
     </nav>
 
-    <!-- ==================== تبويب 1: توليد ==================== -->
+    <!-- ==================== تبويب 1: توليد الأكواد ==================== -->
     <div class="tab-pane active" id="pane-gen">
         <div class="card">
             <div class="card-head">
@@ -473,7 +656,7 @@
         </div>
     </div>
 
-    <!-- ==================== تبويب 2: الأكواد ==================== -->
+    <!-- ==================== تبويب 2: إدارة الأكواد ==================== -->
     <div class="tab-pane" id="pane-keys">
         <div class="card">
             <div class="card-head">
@@ -481,7 +664,7 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
                     <span>سجل المفاتيح (<span id="keysCount">0</span>)</span>
                 </h2>
-                <button class="mini-btn accent" onclick="loadSettings(true)">تحديث</button>
+                <button class="mini-btn" onclick="loadSettings(true)">تحديث</button>
             </div>
 
             <div class="search-bar">
@@ -492,140 +675,34 @@
         </div>
     </div>
 
-    <!-- ==================== تبويب 3: السيرفر (JSON فقط + happ://crypto + Update on Open) ==================== -->
+    <!-- ==================== تبويب 3: رابط الاشتراك المباشر ==================== -->
     <div class="tab-pane" id="pane-links">
         <div class="card">
             <div class="card-head">
                 <h2 class="card-title">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                    <span>إعداد السيرفر عبر كود JSON</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span>رابط الاشتراك المباشر (VPN)</span>
                 </h2>
-                <span class="badge-warn" id="jsonStatusBadge">بانتظار JSON</span>
             </div>
 
             <div class="vault-box">
                 <div class="vault-head">
-                    <span>كود JSON الخاص بك (مرتبط تلقائياً بكل كود يتولد)</span>
-                    <button type="button" class="mini-btn accent" onclick="formatJsonEditor()">تنسيق JSON</button>
+                    <span>رابط الاشتراك (Subscription Link)</span>
+                    <span class="badge-vault">DIRECT LINK</span>
                 </div>
                 <div class="vault-desc">
-                    الصق كود JSON هنا واضغط حفظ؛ أي مفتاح يتم توليده أو تفعيله سيُربط تلقائياً بهذا الكونفيغ مع توجيه <b>happ://crypto</b> والتحديث التلقائي.
+                    ضع رابط الاشتراك هنا فقط، وسيقوم السيرفر بإرساله مباشرة إلى ملف الواجهة (index.html) ليتحكم به ويشغّله تلقائياً عند تفعيل أي ميزة.
                 </div>
-
-                <label>نطاق تطبيق كود JSON:</label>
-                <select id="jsonTargetSelect" class="mono" onchange="onTargetJsonChange()">
-                    <option value="all" selected>الكونفيغ العام للجميع (كل الأكواد والميزات)</option>
-                    <option value="aim_gloo">aim_gloo — أيم بوت + ثلجة مقلوبة</option>
-                    <option value="hs_medkit_revive">hs_medkit_revive — هيد شوت + ميدكت + ريفايف</option>
-                    <option value="aim_climb">aim_climb — أيم بوت + تسلق الدروب</option>
-                    <option value="neck_medkit_revive">neck_medkit_revive — أيم نك + ميدكت + ريفايف</option>
-                </select>
-
-                <label>كود JSON (الصق الكود الكامل هنا):</label>
-                <textarea id="jsonEditor" class="mono" rows="15" spellcheck="false" placeholder='{\n  "dns": { ... },\n  "routing": { ... },\n  "inbounds": [ ... ],\n  "outbounds": [ ... ]\n}'></textarea>
-
-                <div class="row-2" style="margin-top:10px;">
-                    <button type="button" class="btn btn-secondary" onclick="clearJsonEditor()">
-                        <span>تفريغ المحرر</span>
-                    </button>
-                    <button type="button" class="btn btn-primary" onclick="saveJsonAndLinks()">
-                        <span>حفظ JSON وربطه بالأكواد</span>
-                    </button>
-                </div>
+                <input type="text" class="mono" id="master_vault_link" placeholder="happ://crypt5/...">
             </div>
 
-            <div class="vault-box">
-                <div class="vault-head">
-                    <span>توجيه happ://crypto والتحديث التلقائي</span>
-                    <span class="badge-vault">HAPP CRYPTO + AUTO</span>
-                </div>
-
-                <div class="toggle-row">
-                    <div class="toggle-row-info">
-                        <b>توجيه happ://crypto التلقائي</b>
-                        <span>يوجّه رابط الاشتراك مباشرة بصيغة <span class="mono">happ://crypto/...</span> عند فتح التطبيق</span>
-                    </div>
-                    <label class="switch">
-                        <input type="checkbox" id="srv_crypto_redirect" checked onchange="saveJsonAndLinks(true)">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-
-                <label>بادئة / رابط happ://crypto مخصص (اختياري):</label>
-                <input type="text" class="mono" id="srv_crypto_prefix" placeholder="happ://crypto/ (اتركه فارغاً للتوليد التلقائي)">
-
-                <div class="toggle-row">
-                    <div class="toggle-row-info">
-                        <b>Update on Open (تحديث مهم عند الفتح)</b>
-                        <span>يجبر تطبيق Happ على سحب آخر تحديث لكود JSON وانتهاء المدة تلقائياً عند كل فتح</span>
-                    </div>
-                    <label class="switch">
-                        <input type="checkbox" id="srv_update_on_open" checked onchange="saveJsonAndLinks(true)">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-
-                <div class="toggle-row">
-                    <div class="toggle-row-info">
-                        <b>استيراد مباشر بدون تأكيد (Direct Link)</b>
-                        <span>تفعيل الإضافة الفورية داخل Happ عند إيقاف وضع crypto</span>
-                    </div>
-                    <label class="switch">
-                        <input type="checkbox" id="srv_direct_link" checked onchange="saveJsonAndLinks(true)">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-
-                <div class="row-2" style="margin-top:12px;">
-                    <button class="btn btn-secondary" type="button" onclick="triggerUpdateOnOpenNow()">
-                        <span>تفعيل Update on Open الآن</span>
-                    </button>
-                    <button class="btn btn-primary" type="button" onclick="saveJsonAndLinks()">
-                        <span>حفظ الكل وتحديث الروابط</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="vault-box" style="margin-bottom:0;">
-                <div class="vault-head">
-                    <span>الروابط المربوطة بكود JSON (happ://crypto)</span>
-                    <button type="button" class="mini-btn" id="toggleLinksBtn" onclick="toggleLinksSection()">إخفاء الروابط</button>
-                </div>
-
-                <div id="linksDetailsBody" class="collapsible-body">
-                    <div class="vault-desc" style="margin-top:6px;">
-                        هذه الروابط مرتبطة تلقائياً بكود JSON الذي وضعته وبأي كود ترخيص يتم توليده:
-                    </div>
-
-                    <label>1. أيم بوت + ثلجة مقلوبة (aim_gloo):</label>
-                    <div class="link-field-row">
-                        <input type="text" class="mono" id="link_aim_gloo" readonly>
-                        <button type="button" class="mini-btn green" onclick="copyInput('link_aim_gloo')">نسخ</button>
-                    </div>
-
-                    <label>2. هيد شوت + ميدكت + ريفايف (hs_medkit_revive):</label>
-                    <div class="link-field-row">
-                        <input type="text" class="mono" id="link_hs_medkit_revive" readonly>
-                        <button type="button" class="mini-btn green" onclick="copyInput('link_hs_medkit_revive')">نسخ</button>
-                    </div>
-
-                    <label>3. أيم بوت + تسلق الدروب (aim_climb):</label>
-                    <div class="link-field-row">
-                        <input type="text" class="mono" id="link_aim_climb" readonly>
-                        <button type="button" class="mini-btn green" onclick="copyInput('link_aim_climb')">نسخ</button>
-                    </div>
-
-                    <label>4. أيم نك + ميدكت + ريفايف (neck_medkit_revive):</label>
-                    <div class="link-field-row">
-                        <input type="text" class="mono" id="link_neck_medkit_revive" readonly>
-                        <button type="button" class="mini-btn green" onclick="copyInput('link_neck_medkit_revive')">نسخ</button>
-                    </div>
-                </div>
-            </div>
+            <button class="btn btn-primary" onclick="saveLink()">
+                <span>حفظ وتحديث الرابط</span>
+            </button>
         </div>
     </div>
 
-    <!-- ==================== تبويب 4: النظام ==================== -->
+    <!-- ==================== تبويب 4: الصيانة والنسخ الاحتياطي ==================== -->
     <div class="tab-pane" id="pane-sys">
         <div class="card">
             <div class="card-head">
@@ -661,24 +738,6 @@
             </div>
             <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="uploadBackup(event)">
         </div>
-
-        <div class="card">
-            <div class="card-head">
-                <h2 class="card-title">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M21 12c.552 0 1-.448 1-1V7c0-1.66-1.34-3-3-3H5c-1.66 0-3 1.34-3 3v10c0 1.66 1.34 3 3 3h14c1.66 0 3-1.34 3-3v-1"/></svg>
-                    <span>حالة الجلسة</span>
-                </h2>
-            </div>
-            <div class="vault-box" style="margin-bottom:0;">
-                <div class="vault-head">
-                    <span>الحساب الحالي</span>
-                    <span class="badge-admin mono" id="sessionUserBadge">غير معروف</span>
-                </div>
-                <div class="vault-desc" id="sessionInfo" style="margin-bottom:0;">
-                    الجلسة صالحة 12 ساعة، وبعد انتهائها تُطلب كلمة المرور من جديد.
-                </div>
-            </div>
-        </div>
     </div>
 
 </div>
@@ -686,20 +745,14 @@
 <div class="toast" id="toast"></div>
 
 <script>
-    let authed = false;
+    let adminPass = sessionStorage.getItem('cr7_admin_pass') || '';
     let isMaintenanceActive = false;
     let allKeysCache = [];
-    let masterJsonCache = null;
-    let featureJsonCache = {};
-    let customFeatureJsonCache = {};
-    let autoRefreshTimer = null;
-    let currentAdminUser = '';
 
     let toastTimer;
-    function showToast(msg, warn = false) {
+    function showToast(msg) {
         const t = document.getElementById('toast');
         t.textContent = msg;
-        t.classList.toggle('warn', warn);
         t.classList.add('show');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
@@ -716,272 +769,71 @@
         document.getElementById('duration').value = el.dataset.hrs;
     }
 
-    function toggleLinksSection() {
-        const body = document.getElementById('linksDetailsBody');
-        const btn = document.getElementById('toggleLinksBtn');
-        const isCollapsed = body.classList.toggle('collapsed');
-        btn.textContent = isCollapsed ? 'إظهار الروابط' : 'إخفاء الروابط';
-    }
-
-    function updateJsonStatusBadge() {
-        const badge = document.getElementById('jsonStatusBadge');
-        const hasAny = !!(masterJsonCache || Object.keys(customFeatureJsonCache || {}).length);
-        if (hasAny) {
-            badge.textContent = 'JSON مربوط ونشط';
-            badge.className = 'badge-vault';
-        } else {
-            badge.textContent = 'بانتظار JSON';
-            badge.className = 'badge-warn';
-        }
-    }
-
-    function onTargetJsonChange() {
-        const target = document.getElementById('jsonTargetSelect').value || 'all';
-        const editor = document.getElementById('jsonEditor');
-        if (target === 'all') {
-            editor.value = masterJsonCache ? JSON.stringify(masterJsonCache, null, 2) : '';
-        } else {
-            const obj = (customFeatureJsonCache && customFeatureJsonCache[target]) ||
-                        (featureJsonCache && featureJsonCache[target]) ||
-                        masterJsonCache;
-            editor.value = obj ? JSON.stringify(obj, null, 2) : '';
-        }
-    }
-
-    function formatJsonEditor() {
-        const editor = document.getElementById('jsonEditor');
-        const raw = editor.value.trim();
-        if (!raw) {
-            showToast('مربع JSON فارغ', true);
-            return;
-        }
-        try {
-            const parsed = JSON.parse(raw);
-            editor.value = JSON.stringify(parsed, null, 2);
-            showToast('تم تنسيق كود JSON بنجاح');
-        } catch (err) {
-            showToast('صيغة JSON غير صحيحة: ' + err.message, true);
-        }
-    }
-
-    function clearJsonEditor() {
-        document.getElementById('jsonEditor').value = '';
-        showToast('تم تفريغ محرر JSON');
-    }
-
-    function copyInput(inputId) {
-        const el = document.getElementById(inputId);
-        if (!el || !el.value.trim()) {
-            showToast('لا يوجد رابط بعد', true);
-            return;
-        }
-        copyText(el.value.trim());
-    }
-
-    function apiFetch(url, opts = {}) {
-        return fetch(url, { credentials: 'same-origin', cache: 'no-store', ...opts });
-    }
-
-    function startAutoRefresh() {
-        stopAutoRefresh();
-        autoRefreshTimer = setInterval(async () => {
-            if (authed && document.getElementById('adminPanel').style.display !== 'none') {
-                await loadSettings(false, true);
-            }
-        }, 8000);
-    }
-
-    function stopAutoRefresh() {
-        if (autoRefreshTimer) {
-            clearInterval(autoRefreshTimer);
-            autoRefreshTimer = null;
-        }
-    }
-
-    function showPanel() {
-        document.getElementById('authBox').style.display = 'none';
-        document.getElementById('adminPanel').style.display = 'block';
-        authed = true;
-        startAutoRefresh();
-    }
-
-    function showAuth() {
-        document.getElementById('adminPanel').style.display = 'none';
-        document.getElementById('authBox').style.display = 'flex';
-        document.getElementById('adminPassInput').value = '';
-        authed = false;
-        stopAutoRefresh();
-    }
-
-    async function checkSession() {
-        try {
-            const res = await apiFetch('/api/admin/session');
-            if (!res.ok) return false;
-            const d = await res.json();
-            if (!d.success) return false;
-            currentAdminUser = d.user || 'admin';
-            return true;
-        } catch { return false; }
+    function apiHeaders() {
+        return {
+            'Content-Type': 'application/json',
+            'x-admin-pass': adminPass
+        };
     }
 
     async function unlockAdmin() {
-        const user = document.getElementById('adminUserInput').value.trim();
-        const pass = document.getElementById('adminPassInput').value;
-        if (!user || !pass) {
-            document.getElementById('authErr').innerText = 'أدخل اسم المستخدم وكلمة المرور.';
-            return;
-        }
+        const input = document.getElementById('adminPassInput').value.trim();
+        if (!input) return;
         const btn = document.getElementById('loginBtn');
         btn.disabled = true;
-        try {
-            const res = await fetch('/api/admin/login', {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username: user, password: pass })
-            });
-            const d = await res.json();
-            if (d.success) {
-                currentAdminUser = user;
-                document.getElementById('sessionUserBadge').textContent = '@' + user;
-                document.getElementById('authErr').innerText = '';
-                showPanel();
-                const ok = await loadSettings();
-                if (ok) showToast('مرحباً بك في مركز قيادة CR7');
-            } else {
-                document.getElementById('authErr').innerText = d.error || 'بيانات الدخول غير صحيحة!';
-            }
-        } catch {
-            document.getElementById('authErr').innerText = 'تعذر الاتصال بالسيرفر.';
-        } finally {
-            btn.disabled = false;
+        adminPass = input;
+        const ok = await loadSettings();
+        btn.disabled = false;
+        if (ok) {
+            sessionStorage.setItem('cr7_admin_pass', adminPass);
+            document.getElementById('authBox').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'block';
+            document.getElementById('authErr').innerText = '';
+            showToast('مرحباً بك في مركز قيادة CR7');
+        } else {
+            adminPass = '';
+            sessionStorage.removeItem('cr7_admin_pass');
+            document.getElementById('authErr').innerText = 'كلمة المرور غير صحيحة!';
         }
     }
 
-    async function adminLogout() {
-        try { await apiFetch('/api/admin/logout', { method: 'POST' }); } catch {}
-        showAuth();
-        showToast('تم تسجيل الخروج');
+    function adminLogout() {
+        adminPass = '';
+        sessionStorage.removeItem('cr7_admin_pass');
+        document.getElementById('adminPanel').style.display = 'none';
+        document.getElementById('authBox').style.display = 'flex';
+        document.getElementById('adminPassInput').value = '';
     }
 
-    function applyLinksToInputs(links) {
-        if (!links) return;
-        document.getElementById('link_aim_gloo').value = links.aim_gloo || '';
-        document.getElementById('link_hs_medkit_revive').value = links.hs_medkit_revive || '';
-        document.getElementById('link_aim_climb').value = links.aim_climb || '';
-        document.getElementById('link_neck_medkit_revive').value = links.neck_medkit_revive || '';
-    }
-
-    async function loadSettings(notify = false, silentInputs = false) {
+    async function loadSettings(notify = false) {
         try {
-            const res = await apiFetch('/api/admin/settings');
-            if (res.status === 401) {
-                showAuth();
-                showToast('انتهت الجلسة، سجل الدخول من جديد', true);
-                return false;
-            }
+            const res = await fetch('/api/admin/settings', {
+                headers: { 'x-admin-pass': adminPass },
+                cache: 'no-store'
+            });
             if (!res.ok) return false;
             const data = await res.json();
             if (!data.success) return false;
 
             isMaintenanceActive = !!(data.maint && data.maint.on);
-            if (!silentInputs && data.maint && data.maint.msg) {
+            if (data.maint && data.maint.msg) {
                 document.getElementById('maintenanceMsg').value = data.maint.msg;
             }
             updateMaintenanceUI();
 
-            if (!silentInputs && data.serverConfig) {
-                document.getElementById('srv_crypto_redirect').checked = data.serverConfig.cryptoRedirect !== false;
-                document.getElementById('srv_crypto_prefix').value = data.serverConfig.cryptoPrefix || '';
-                document.getElementById('srv_update_on_open').checked = data.serverConfig.updateOnOpen !== false;
-                document.getElementById('srv_direct_link').checked = data.serverConfig.directLink !== false;
-            }
-
-            if (data.links) applyLinksToInputs(data.links);
-
-            masterJsonCache = data.masterJson || null;
-            customFeatureJsonCache = data.customFeatureJson || {};
-            featureJsonCache = data.featureJson || {};
-            updateJsonStatusBadge();
-
-            if (!silentInputs) {
-                onTargetJsonChange();
-            }
+            const savedLink = data.link || (data.links && (data.links.master || Object.values(data.links).find(v => typeof v === 'string' && v.trim()))) || '';
+            const masterInput = document.getElementById('master_vault_link');
+            if (masterInput) masterInput.value = savedLink;
 
             allKeysCache = data.keys || [];
             updateStats(allKeysCache);
-            filterKeys();
+            renderKeys(allKeysCache);
             if (notify) showToast('تم تحديث البيانات');
             return true;
         } catch (e) {
             console.error(e);
             return false;
         }
-    }
-
-    async function saveJsonAndLinks(optionsOnly = false) {
-        const target = document.getElementById('jsonTargetSelect').value || 'all';
-        const rawJson = document.getElementById('jsonEditor').value.trim();
-
-        const serverConfig = {
-            cryptoRedirect: document.getElementById('srv_crypto_redirect').checked,
-            cryptoPrefix: document.getElementById('srv_crypto_prefix').value.trim(),
-            updateOnOpen: document.getElementById('srv_update_on_open').checked,
-            directLink: document.getElementById('srv_direct_link').checked
-        };
-
-        const payload = { serverConfig };
-
-        if (!optionsOnly) {
-            if (!rawJson) {
-                showToast('الصق كود JSON في المربع أولاً', true);
-                return;
-            }
-            try {
-                JSON.parse(rawJson);
-            } catch (err) {
-                showToast('خطأ في كود JSON: ' + err.message, true);
-                return;
-            }
-            payload.target = target;
-            payload.json = rawJson;
-            if (target === 'all') payload.overrideAllFeatures = true;
-        } else if (rawJson) {
-            try {
-                JSON.parse(rawJson);
-                payload.target = target;
-                payload.json = rawJson;
-            } catch (_) {}
-        }
-
-        try {
-            const res = await apiFetch('/api/admin/links', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-            if (res.status === 401) { showAuth(); showToast('انتهت الجلسة', true); return; }
-            const data = await res.json();
-            if (data.success) {
-                if (data.links) applyLinksToInputs(data.links);
-                if (data.masterJson !== undefined) masterJsonCache = data.masterJson;
-                if (data.featureJson) featureJsonCache = data.featureJson;
-                if (data.customFeatureJson) customFeatureJsonCache = data.customFeatureJson;
-                updateJsonStatusBadge();
-                showToast(optionsOnly ? 'تم تحديث توجيه happ://crypto والتحديث التلقائي' : 'تم حفظ كود JSON وربطه بجميع الأكواد بنجاح');
-            } else {
-                showToast(data.error || 'تعذر الحفظ', true);
-            }
-        } catch {
-            showToast('خطأ في الاتصال بالسيرفر', true);
-        }
-    }
-
-    async function triggerUpdateOnOpenNow() {
-        document.getElementById('srv_crypto_redirect').checked = true;
-        document.getElementById('srv_update_on_open').checked = true;
-        document.getElementById('srv_direct_link').checked = true;
-        await saveJsonAndLinks(true);
     }
 
     function updateStats(keys) {
@@ -998,22 +850,19 @@
 
     async function generateKey() {
         const hours = document.getElementById('duration').value;
-        try {
-            const res = await apiFetch('/api/admin/generate', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ hours: parseFloat(hours) })
-            });
-            if (res.status === 401) { showAuth(); showToast('انتهت الجلسة', true); return; }
-            const data = await res.json();
-            if (data.success) {
-                const box = document.getElementById('keyResult');
-                box.innerHTML = '<span>' + data.key + '</span>';
-                box.classList.add('ready');
-                showToast(data.hasJson ? 'تم توليد الكود وربطه بكود JSON تلقائياً' : 'تم توليد الكود (أضف كود JSON في تبويب السيرفر)');
-                loadSettings(false, true);
-            }
-        } catch { showToast('تعذر توليد المفتاح', true); }
+        const res = await fetch('/api/admin/generate', {
+            method: 'POST',
+            headers: apiHeaders(),
+            body: JSON.stringify({ hours: parseFloat(hours) })
+        });
+        const data = await res.json();
+        if (data.success) {
+            const box = document.getElementById('keyResult');
+            box.innerHTML = '<span>' + data.key + '</span>';
+            box.classList.add('ready');
+            showToast('تم توليد المفتاح بنجاح');
+            loadSettings();
+        }
     }
 
     function copyText(txt) {
@@ -1027,22 +876,33 @@
         if (txt.startsWith('CR7-')) copyText(txt);
     }
 
+    async function saveLink() {
+        const url = document.getElementById('master_vault_link').value.trim();
+        const res = await fetch('/api/admin/links', {
+            method: 'POST',
+            headers: apiHeaders(),
+            body: JSON.stringify({ link: url })
+        });
+        const data = await res.json();
+        if (data.success) {
+            showToast('تم حفظ الرابط بنجاح');
+        }
+    }
+
     async function toggleMaintenance() {
         isMaintenanceActive = !isMaintenanceActive;
         const msg = document.getElementById('maintenanceMsg').value;
-        try {
-            const res = await apiFetch('/api/admin/maintenance', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ on: isMaintenanceActive, msg })
-            });
-            if (res.status === 401) { showAuth(); showToast('انتهت الجلسة', true); return; }
-            const data = await res.json();
-            if (data.success) {
-                updateMaintenanceUI();
-                showToast(isMaintenanceActive ? 'تم تفعيل وضع الصيانة' : 'تم فتح الموقع للجميع');
-            }
-        } catch { showToast('تعذر التنفيذ', true); }
+
+        const res = await fetch('/api/admin/maintenance', {
+            method: 'POST',
+            headers: apiHeaders(),
+            body: JSON.stringify({ on: isMaintenanceActive, msg })
+        });
+        const data = await res.json();
+        if (data.success) {
+            updateMaintenanceUI();
+            showToast(isMaintenanceActive ? 'تم تفعيل وضع الصيانة' : 'تم فتح الموقع للجميع');
+        }
     }
 
     function updateMaintenanceUI() {
@@ -1083,70 +943,62 @@
             return;
         }
         keys.slice().reverse().forEach(k => {
-            const safeCode = String(k.code || '').replace(/[^A-Za-z0-9-]/g, '');
             const hrs = Math.round((k.durationMs || 0) / 3600000);
             const now = Date.now();
             let pillClass = 'pill-unused', pillText = 'غير مُفعّل';
             if (k.expiresAt) {
-                if (now < k.expiresAt) { pillClass = 'pill-active'; pillText = 'نشط'; }
-                else { pillClass = 'pill-expired'; pillText = 'منتهي'; }
+                if (now < k.expiresAt) {
+                    pillClass = 'pill-active';
+                    pillText = 'نشط';
+                } else {
+                    pillClass = 'pill-expired';
+                    pillText = 'منتهي';
+                }
             }
-            const devInfo = k.hwid ? ('الجهاز: <span class="mono">' + escapeHtml(String(k.hwid)) + '</span>') : 'غير مرتبط بجهاز';
+            const devInfo = k.hwid ? ('الجهاز: <span class="mono">' + k.hwid + '</span>') : 'غير مرتبط بجهاز';
             const div = document.createElement('div');
             div.className = 'key-item';
             div.innerHTML = `
                 <div class="key-top">
-                    <span class="key-code" onclick="copyText('${safeCode}')" title="اضغط للنسخ">${safeCode}</span>
+                    <span class="key-code" onclick="copyText('${k.code}')" title="اضغط للنسخ">${k.code}</span>
                     <span class="pill-state ${pillClass}">${pillText}</span>
                 </div>
                 <div class="key-meta">
                     <span>المدة: <b>${hrs} ساعة</b></span>
                     <span>•</span>
-                    <span>مرتبط بـ JSON</span>
-                    <span>•</span>
                     <span>${devInfo}</span>
                 </div>
                 <div class="key-actions">
-                    <button class="mini-btn" onclick="copyText('${safeCode}')">نسخ الكود</button>
-                    <button class="mini-btn" onclick="keyAction('${safeCode}','reset')">فك الجهاز</button>
-                    <button class="mini-btn del" onclick="keyAction('${safeCode}','delete')">حذف</button>
+                    <button class="mini-btn" onclick="copyText('${k.code}')">نسخ الكود</button>
+                    <button class="mini-btn" onclick="keyAction('${k.code}','reset')">فك الجهاز</button>
+                    <button class="mini-btn del" onclick="keyAction('${k.code}','delete')">حذف</button>
                 </div>
             `;
             list.appendChild(div);
         });
     }
 
-    function escapeHtml(s) {
-        return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-    }
-
     async function keyAction(code, action) {
-        try {
-            const res = await apiFetch('/api/admin/key-action', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ code, action })
-            });
-            if (res.status === 401) { showAuth(); showToast('انتهت الجلسة', true); return; }
-            showToast(action === 'reset' ? 'تم فك ارتباط الجهاز' : 'تم حذف المفتاح');
-            loadSettings(false, true);
-        } catch { showToast('تعذر التنفيذ', true); }
+        await fetch('/api/admin/key-action', {
+            method: 'POST',
+            headers: apiHeaders(),
+            body: JSON.stringify({ code, action })
+        });
+        showToast(action === 'reset' ? 'تم فك ارتباط الجهاز' : 'تم حذف المفتاح');
+        loadSettings();
     }
 
     async function downloadBackup() {
-        try {
-            const res = await apiFetch('/api/admin/backup');
-            if (res.status === 401) { showAuth(); showToast('انتهت الجلسة', true); return; }
-            const data = await res.json();
-            if (data.success) {
-                const blob = new Blob([JSON.stringify(data.backup, null, 2)], { type: 'application/json' });
-                const a = document.createElement('a');
-                a.href = URL.createObjectURL(blob);
-                a.download = 'cr7-backup-' + new Date().toISOString().slice(0, 10) + '.json';
-                a.click();
-                showToast('تم تحميل النسخة الاحتياطية');
-            }
-        } catch { showToast('تعذر التحميل', true); }
+        const res = await fetch('/api/admin/backup', { headers: { 'x-admin-pass': adminPass } });
+        const data = await res.json();
+        if (data.success) {
+            const blob = new Blob([JSON.stringify(data.backup, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'cr7-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+            a.click();
+            showToast('تم تحميل النسخة الاحتياطية');
+        }
     }
 
     function uploadBackup(event) {
@@ -1156,32 +1008,33 @@
         reader.onload = async (e) => {
             try {
                 const backup = JSON.parse(e.target.result);
-                const res = await apiFetch('/api/admin/restore', {
+                const res = await fetch('/api/admin/restore', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: apiHeaders(),
                     body: JSON.stringify({ backup })
                 });
-                if (res.status === 401) { showAuth(); showToast('انتهت الجلسة', true); return; }
                 const data = await res.json();
                 if (data.success) {
                     showToast('تمت استعادة البيانات بنجاح');
                     loadSettings();
                 } else {
-                    showToast(data.error || 'فشل الاستعادة', true);
+                    showToast(data.error || 'فشل الاستعادة');
                 }
-            } catch { showToast('ملف JSON غير صحيح', true); }
+            } catch {
+                showToast('ملف JSON غير صحيح');
+            }
         };
         reader.readAsText(file);
     }
 
-    (async () => {
-        const ok = await checkSession();
-        if (ok) {
-            document.getElementById('sessionUserBadge').textContent = '@' + currentAdminUser;
-            showPanel();
-            await loadSettings();
-        }
-    })();
+    if (adminPass) {
+        loadSettings().then(ok => {
+            if (ok) {
+                document.getElementById('authBox').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+            }
+        });
+    }
 </script>
 </body>
 </html>

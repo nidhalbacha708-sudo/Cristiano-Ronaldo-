@@ -95,13 +95,19 @@ app.get(['/assets/image_0_67715.webp', '/logo.webp', '/logo.png', '/logo.jpg', '
     for (const file of candidates) {
         const fullPath = path.join(publicDir, file);
         if (fs.existsSync(fullPath)) return res.sendFile(fullPath);
+        const rootPath = path.join(__dirname, file);
+        if (fs.existsSync(rootPath)) return res.sendFile(rootPath);
         const subAssetPath = path.join(publicDir, 'assets', file);
         if (fs.existsSync(subAssetPath)) return res.sendFile(subAssetPath);
+        const rootAssetPath = path.join(__dirname, 'assets', file);
+        if (fs.existsSync(rootAssetPath)) return res.sendFile(rootAssetPath);
     }
     try {
-        if (fs.existsSync(publicDir)) {
-            const img = fs.readdirSync(publicDir).find(f => /\.(webp|png|jpe?g|svg)$/i.test(f));
-            if (img) return res.sendFile(path.join(publicDir, img));
+        for (const dir of [publicDir, __dirname]) {
+            if (fs.existsSync(dir)) {
+                const img = fs.readdirSync(dir).find(f => /\.(webp|png|jpe?g|svg)$/i.test(f));
+                if (img) return res.sendFile(path.join(dir, img));
+            }
         }
     } catch (e) {}
     next();
@@ -177,7 +183,12 @@ app.post(['/api/redeem', '/api/login', '/api/verify'], (req, res) => {
         left: left,
         total: record.durationMs,
         link: activeLink,
-        links: new Proxy({}, { get: () => activeLink })
+        links: {
+            aim_gloo: activeLink,
+            hs_medkit_revive: activeLink,
+            aim_climb: activeLink,
+            neck_medkit_revive: activeLink
+        }
     });
 });
 

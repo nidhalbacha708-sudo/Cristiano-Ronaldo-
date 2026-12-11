@@ -177,7 +177,7 @@
             color: #fff; font-size: 14px; font-family: inherit;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
-        input.mono { font-family: var(--font-mono); direction: ltr; text-align: left; font-size: 13px; }
+        input.mono, textarea.mono { font-family: var(--font-mono); direction: ltr; text-align: left; font-size: 12px; }
         select:focus, input:focus, textarea:focus {
             outline: none; border-color: var(--accent);
             box-shadow: 0 0 0 2px rgba(0, 136, 255, 0.2);
@@ -245,18 +245,23 @@
             border-radius: 5px; background: rgba(0, 230, 118, 0.14);
             color: var(--green); border: 1px solid rgba(0, 230, 118, 0.35);
         }
+        .badge-warn {
+            font-family: var(--font-mono); font-size: 11px; padding: 3px 8px;
+            border-radius: 5px; background: rgba(240, 177, 60, 0.14);
+            color: var(--warn); border: 1px solid rgba(240, 177, 60, 0.35);
+        }
         .badge-admin {
             font-family: var(--font-mono); font-size: 11px; padding: 3px 8px;
             border-radius: 5px; background: rgba(0, 136, 255, 0.14);
             color: var(--accent-bright); border: 1px solid rgba(0, 136, 255, 0.35);
         }
-        .vault-desc { font-size: 12px; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
+        .vault-desc { font-size: 12px; color: var(--muted); margin-bottom: 12px; line-height: 1.55; }
         .collapsible-body.collapsed { display: none; }
 
         .toggle-row {
             display: flex; align-items: center; justify-content: space-between;
             background: #040913; border: 1px solid var(--line-strong);
-            border-radius: 9px; padding: 11px 13px; margin-top: 12px; gap: 10px;
+            border-radius: 9px; padding: 11px 13px; margin-top: 10px; gap: 10px;
         }
         .toggle-row-info b { display: block; font-size: 13px; color: #fff; }
         .toggle-row-info span { display: block; font-size: 11px; color: var(--muted); }
@@ -431,7 +436,7 @@
             <span>السيرفر</span>
         </button>
         <button class="nav-btn" data-tab="sys" onclick="switchTab('sys')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             <span>النظام</span>
         </button>
     </nav>
@@ -487,187 +492,135 @@
         </div>
     </div>
 
-    <!-- ==================== تبويب 3: السيرفر ==================== -->
+    <!-- ==================== تبويب 3: السيرفر (JSON فقط + happ://crypto + Update on Open) ==================== -->
     <div class="tab-pane" id="pane-links">
         <div class="card">
             <div class="card-head">
                 <h2 class="card-title">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    <span>إعداد السيرفر وكونفيغ Happ</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    <span>إعداد السيرفر عبر كود JSON</span>
                 </h2>
-                <button class="mini-btn accent" onclick="refreshConfigData()">تحديث الكونفيغ</button>
+                <span class="badge-warn" id="jsonStatusBadge">بانتظار JSON</span>
             </div>
 
             <div class="vault-box">
                 <div class="vault-head">
-                    <span>بيانات السيرفر (Server &amp; TLS)</span>
-                    <span class="badge-vault">TLS + FULL JSON</span>
+                    <span>كود JSON الخاص بك (مرتبط تلقائياً بكل كود يتولد)</span>
+                    <button type="button" class="mini-btn accent" onclick="formatJsonEditor()">تنسيق JSON</button>
                 </div>
                 <div class="vault-desc">
-                    أدخل بيانات السيرفر (بما في ذلك TLS / SNI / Fingerprint / ALPN لتشغيل اللعبة بدون حظر) وسيولّد النظام كود JSON كامل لكل ميزة.
+                    الصق كود JSON هنا واضغط حفظ؛ أي مفتاح يتم توليده أو تفعيله سيُربط تلقائياً بهذا الكونفيغ مع توجيه <b>happ://crypto</b> والتحديث التلقائي.
                 </div>
 
-                <div class="row-2">
-                    <div>
-                        <label>البروتوكول:</label>
-                        <select id="srv_protocol" class="mono">
-                            <option value="hysteria2" selected>HYSTERIA2 (TLS + H3)</option>
-                            <option value="vless">VLESS</option>
-                            <option value="vmess">VMess</option>
-                            <option value="trojan">Trojan</option>
-                            <option value="socks">SOCKS5</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label>نوع الشبكة:</label>
-                        <select id="srv_network" class="mono">
-                            <option value="hysteria" selected>Hysteria (UDP/QUIC)</option>
-                            <option value="ws">WebSocket (WS)</option>
-                            <option value="tcp">TCP</option>
-                            <option value="grpc">gRPC</option>
-                        </select>
-                    </div>
-                </div>
+                <label>نطاق تطبيق كود JSON:</label>
+                <select id="jsonTargetSelect" class="mono" onchange="onTargetJsonChange()">
+                    <option value="all" selected>الكونفيغ العام للجميع (كل الأكواد والميزات)</option>
+                    <option value="aim_gloo">aim_gloo — أيم بوت + ثلجة مقلوبة</option>
+                    <option value="hs_medkit_revive">hs_medkit_revive — هيد شوت + ميدكت + ريفايف</option>
+                    <option value="aim_climb">aim_climb — أيم بوت + تسلق الدروب</option>
+                    <option value="neck_medkit_revive">neck_medkit_revive — أيم نك + ميدكت + ريفايف</option>
+                </select>
 
-                <div class="row-2">
-                    <div>
-                        <label>التشفير (Security / TLS):</label>
-                        <select id="srv_security" class="mono">
-                            <option value="tls">TLS (مُفعّل للعبة)</option>
-                            <option value="reality">REALITY</option>
-                            <option value="none">بدون تشفير (None)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label>بصمة TLS (Fingerprint):</label>
-                        <select id="srv_fp" class="mono">
-                            <option value="chrome">chrome</option>
-                            <option value="android">android</option>
-                            <option value="ios">ios</option>
-                            <option value="randomized">randomized</option>
-                        </select>
-                    </div>
-                </div>
+                <label>كود JSON (الصق الكود الكامل هنا):</label>
+                <textarea id="jsonEditor" class="mono" rows="15" spellcheck="false" placeholder='{\n  "dns": { ... },\n  "routing": { ... },\n  "inbounds": [ ... ],\n  "outbounds": [ ... ]\n}'></textarea>
 
-                <div class="row-2">
-                    <div>
-                        <label>عنوان السيرفر (Host / IP):</label>
-                        <input type="text" class="mono" id="srv_host" value="proxy-eu.dripwire.cc" placeholder="proxy-eu.dripwire.cc">
-                    </div>
-                    <div>
-                        <label>المنفذ (Port):</label>
-                        <input type="text" class="mono" id="srv_port" value="443" placeholder="443">
-                    </div>
-                </div>
-
-                <div class="row-2">
-                    <div>
-                        <label>اسم المستخدم (Username):</label>
-                        <input type="text" class="mono" id="srv_username" value="4242787533" placeholder="4242787533">
-                    </div>
-                    <div>
-                        <label>كلمة المرور (Password / UUID):</label>
-                        <input type="text" class="mono" id="srv_password" value="9d2ace2a47e24284" placeholder="9d2ace2a47e24284">
-                    </div>
-                </div>
-
-                <div class="row-2">
-                    <div>
-                        <label>SNI / Host Header:</label>
-                        <input type="text" class="mono" id="srv_sni" value="proxy-eu.dripwire.cc" placeholder="proxy-eu.dripwire.cc">
-                    </div>
-                    <div>
-                        <label>المسار (WS Path / Service):</label>
-                        <input type="text" class="mono" id="srv_path" value="/" placeholder="/">
-                    </div>
-                </div>
-
-                <div class="toggle-row">
-                    <div class="toggle-row-info">
-                        <b>Update on Open (تحديث تلقائي عند الفتح)</b>
-                        <span>يجبر تطبيق Happ على تحديث الكونفيغ تلقائياً عند كل فتح للتطبيق</span>
-                    </div>
-                    <label class="switch">
-                        <input type="checkbox" id="srv_update_on_open" checked>
-                        <span class="slider"></span>
-                    </label>
-                </div>
-
-                <div class="toggle-row">
-                    <div class="toggle-row-info">
-                        <b>تحويل رابط الاشتراك إلى رابط مباشر (Direct Link)</b>
-                        <span>استيراد فوري بدون فتح صفحة الإعدادات أو إغلاقها يدوياً</span>
-                    </div>
-                    <label class="switch">
-                        <input type="checkbox" id="srv_direct_link" checked>
-                        <span class="slider"></span>
-                    </label>
+                <div class="row-2" style="margin-top:10px;">
+                    <button type="button" class="btn btn-secondary" onclick="clearJsonEditor()">
+                        <span>تفريغ المحرر</span>
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="saveJsonAndLinks()">
+                        <span>حفظ JSON وربطه بالأكواد</span>
+                    </button>
                 </div>
             </div>
 
-            
             <div class="vault-box">
                 <div class="vault-head">
-                    <span>معلومات الكونفيغ والروابط (Config Info)</span>
-                    <div style="display:flex; gap:6px; align-items:center;">
-                        <button type="button" class="mini-btn accent" onclick="refreshConfigData()">تحديث</button>
-                        <button type="button" class="mini-btn" id="toggleConfigBtn" onclick="toggleConfigSection()">إغلاق الكونفيغ</button>
-                    </div>
+                    <span>توجيه happ://crypto والتحديث التلقائي</span>
+                    <span class="badge-vault">HAPP CRYPTO + AUTO</span>
                 </div>
 
-                <div id="configDetailsBody" class="collapsible-body">
-                    <div class="vault-desc" style="margin-top:8px;">
-                        اختر الميزة لمعاينة كود JSON الكامل الخاص بحجب الاتصال وتوجيه اللعبة، أو انسخ الرابط المباشر:
+                <div class="toggle-row">
+                    <div class="toggle-row-info">
+                        <b>توجيه happ://crypto التلقائي</b>
+                        <span>يوجّه رابط الاشتراك مباشرة بصيغة <span class="mono">happ://crypto/...</span> عند فتح التطبيق</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="srv_crypto_redirect" checked onchange="saveJsonAndLinks(true)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <label>بادئة / رابط happ://crypto مخصص (اختياري):</label>
+                <input type="text" class="mono" id="srv_crypto_prefix" placeholder="happ://crypto/ (اتركه فارغاً للتوليد التلقائي)">
+
+                <div class="toggle-row">
+                    <div class="toggle-row-info">
+                        <b>Update on Open (تحديث مهم عند الفتح)</b>
+                        <span>يجبر تطبيق Happ على سحب آخر تحديث لكود JSON وانتهاء المدة تلقائياً عند كل فتح</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="srv_update_on_open" checked onchange="saveJsonAndLinks(true)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-row">
+                    <div class="toggle-row-info">
+                        <b>استيراد مباشر بدون تأكيد (Direct Link)</b>
+                        <span>تفعيل الإضافة الفورية داخل Happ عند إيقاف وضع crypto</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="srv_direct_link" checked onchange="saveJsonAndLinks(true)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="row-2" style="margin-top:12px;">
+                    <button class="btn btn-secondary" type="button" onclick="triggerUpdateOnOpenNow()">
+                        <span>تفعيل Update on Open الآن</span>
+                    </button>
+                    <button class="btn btn-primary" type="button" onclick="saveJsonAndLinks()">
+                        <span>حفظ الكل وتحديث الروابط</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="vault-box" style="margin-bottom:0;">
+                <div class="vault-head">
+                    <span>الروابط المربوطة بكود JSON (happ://crypto)</span>
+                    <button type="button" class="mini-btn" id="toggleLinksBtn" onclick="toggleLinksSection()">إخفاء الروابط</button>
+                </div>
+
+                <div id="linksDetailsBody" class="collapsible-body">
+                    <div class="vault-desc" style="margin-top:6px;">
+                        هذه الروابط مرتبطة تلقائياً بكود JSON الذي وضعته وبأي كود ترخيص يتم توليده:
                     </div>
 
                     <label>1. أيم بوت + ثلجة مقلوبة (aim_gloo):</label>
                     <div class="link-field-row">
-                        <input type="text" class="mono" id="link_aim_gloo" placeholder="يتم التوليد تلقائياً">
-                        <button type="button" class="mini-btn green" onclick="convertAndCopyDirect('link_aim_gloo')">نسخ مباشر</button>
+                        <input type="text" class="mono" id="link_aim_gloo" readonly>
+                        <button type="button" class="mini-btn green" onclick="copyInput('link_aim_gloo')">نسخ</button>
                     </div>
 
                     <label>2. هيد شوت + ميدكت + ريفايف (hs_medkit_revive):</label>
                     <div class="link-field-row">
-                        <input type="text" class="mono" id="link_hs_medkit_revive" placeholder="يتم التوليد تلقائياً">
-                        <button type="button" class="mini-btn green" onclick="convertAndCopyDirect('link_hs_medkit_revive')">نسخ مباشر</button>
+                        <input type="text" class="mono" id="link_hs_medkit_revive" readonly>
+                        <button type="button" class="mini-btn green" onclick="copyInput('link_hs_medkit_revive')">نسخ</button>
                     </div>
 
                     <label>3. أيم بوت + تسلق الدروب (aim_climb):</label>
                     <div class="link-field-row">
-                        <input type="text" class="mono" id="link_aim_climb" placeholder="يتم التوليد تلقائياً">
-                        <button type="button" class="mini-btn green" onclick="convertAndCopyDirect('link_aim_climb')">نسخ مباشر</button>
+                        <input type="text" class="mono" id="link_aim_climb" readonly>
+                        <button type="button" class="mini-btn green" onclick="copyInput('link_aim_climb')">نسخ</button>
                     </div>
 
                     <label>4. أيم نك + ميدكت + ريفايف (neck_medkit_revive):</label>
                     <div class="link-field-row">
-                        <input type="text" class="mono" id="link_neck_medkit_revive" placeholder="يتم التوليد تلقائياً">
-                        <button type="button" class="mini-btn green" onclick="convertAndCopyDirect('link_neck_medkit_revive')">نسخ مباشر</button>
-                    </div>
-
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; gap:8px; flex-wrap:wrap;">
-                        <label style="margin:0;" class="mono">CR7_HAPP_CONFIG (قابل للتعديل لكل ميزة):</label>
-                        <select id="previewFeatureSelect" class="mono" style="width:auto; padding:5px 8px; font-size:11px;" onchange="updateJsonPreviewBox()">
-                            <option value="aim_gloo">aim_gloo (أيم بوت + ثلجة)</option>
-                            <option value="hs_medkit_revive">hs_medkit_revive (هيد + ميدكت)</option>
-                            <option value="aim_climb">aim_climb (أيم + تسلق)</option>
-                            <option value="neck_medkit_revive">neck_medkit_revive (نك + ميدكت)</option>
-                        </select>
-                    </div>
-                    <textarea id="jsonPreview" class="mono" rows="14" spellcheck="false" style="font-size: 11px; direction: ltr; text-align: left; margin-top:6px; background:#02050a; color:#e6eef8;"></textarea>
-                    <div class="row-2" style="margin-top:8px;">
-                        <button type="button" class="btn btn-secondary" onclick="resetFeatureJsonDefault()">استعادة CR7_HAPP_CONFIG</button>
-                        <button type="button" class="btn btn-primary" onclick="saveFeatureJsonEdit()">حفظ تعديل JSON للميزة</button>
+                        <input type="text" class="mono" id="link_neck_medkit_revive" readonly>
+                        <button type="button" class="mini-btn green" onclick="copyInput('link_neck_medkit_revive')">نسخ</button>
                     </div>
                 </div>
-            </div>
-
-            <div class="row-2">
-                <button class="btn btn-secondary" type="button" onclick="triggerUpdateOnOpenNow()">
-                    <span>Update on Open</span>
-                </button>
-                <button class="btn btn-primary" type="button" onclick="saveLink()">
-                    <span>حفظ وتوليد JSON</span>
-                </button>
             </div>
         </div>
     </div>
@@ -736,7 +689,9 @@
     let authed = false;
     let isMaintenanceActive = false;
     let allKeysCache = [];
+    let masterJsonCache = null;
     let featureJsonCache = {};
+    let customFeatureJsonCache = {};
     let autoRefreshTimer = null;
     let currentAdminUser = '';
 
@@ -761,41 +716,68 @@
         document.getElementById('duration').value = el.dataset.hrs;
     }
 
-    function toggleConfigSection() {
-        const body = document.getElementById('configDetailsBody');
-        const btn = document.getElementById('toggleConfigBtn');
+    function toggleLinksSection() {
+        const body = document.getElementById('linksDetailsBody');
+        const btn = document.getElementById('toggleLinksBtn');
         const isCollapsed = body.classList.toggle('collapsed');
-        btn.textContent = isCollapsed ? 'إظهار الكونفيغ' : 'إغلاق الكونفيغ';
+        btn.textContent = isCollapsed ? 'إظهار الروابط' : 'إخفاء الروابط';
     }
 
-    function updateJsonPreviewBox() {
-        const feat = document.getElementById('previewFeatureSelect').value || 'aim_gloo';
-        if (featureJsonCache && featureJsonCache[feat]) {
-            document.getElementById('jsonPreview').value = JSON.stringify(featureJsonCache[feat], null, 2);
+    function updateJsonStatusBadge() {
+        const badge = document.getElementById('jsonStatusBadge');
+        const hasAny = !!(masterJsonCache || Object.keys(customFeatureJsonCache || {}).length);
+        if (hasAny) {
+            badge.textContent = 'JSON مربوط ونشط';
+            badge.className = 'badge-vault';
+        } else {
+            badge.textContent = 'بانتظار JSON';
+            badge.className = 'badge-warn';
         }
     }
 
-    function toDirectHappLink(url) {
-        if (!url) return '';
-        let clean = url.trim();
-        if (clean.startsWith('http://') || clean.startsWith('https://')) {
-            return 'happ://add/' + clean;
+    function onTargetJsonChange() {
+        const target = document.getElementById('jsonTargetSelect').value || 'all';
+        const editor = document.getElementById('jsonEditor');
+        if (target === 'all') {
+            editor.value = masterJsonCache ? JSON.stringify(masterJsonCache, null, 2) : '';
+        } else {
+            const obj = (customFeatureJsonCache && customFeatureJsonCache[target]) ||
+                        (featureJsonCache && featureJsonCache[target]) ||
+                        masterJsonCache;
+            editor.value = obj ? JSON.stringify(obj, null, 2) : '';
         }
-        return clean;
     }
 
-    function convertAndCopyDirect(inputId) {
-        const el = document.getElementById(inputId);
-        if (!el || !el.value.trim()) {
-            showToast('لا يوجد رابط بعد، احفظ السيرفر أولاً', true);
+    function formatJsonEditor() {
+        const editor = document.getElementById('jsonEditor');
+        const raw = editor.value.trim();
+        if (!raw) {
+            showToast('مربع JSON فارغ', true);
             return;
         }
-        const direct = toDirectHappLink(el.value);
-        el.value = direct;
-        copyText(direct);
+        try {
+            const parsed = JSON.parse(raw);
+            editor.value = JSON.stringify(parsed, null, 2);
+            showToast('تم تنسيق كود JSON بنجاح');
+        } catch (err) {
+            showToast('صيغة JSON غير صحيحة: ' + err.message, true);
+        }
     }
 
-    /* الكوكي cr7_admin (HttpOnly) يُرسل تلقائياً مع كل طلب من نفس النطاق — لا حاجة لأي هيدر */
+    function clearJsonEditor() {
+        document.getElementById('jsonEditor').value = '';
+        showToast('تم تفريغ محرر JSON');
+    }
+
+    function copyInput(inputId) {
+        const el = document.getElementById(inputId);
+        if (!el || !el.value.trim()) {
+            showToast('لا يوجد رابط بعد', true);
+            return;
+        }
+        copyText(el.value.trim());
+    }
+
     function apiFetch(url, opts = {}) {
         return fetch(url, { credentials: 'same-origin', cache: 'no-store', ...opts });
     }
@@ -882,6 +864,14 @@
         showToast('تم تسجيل الخروج');
     }
 
+    function applyLinksToInputs(links) {
+        if (!links) return;
+        document.getElementById('link_aim_gloo').value = links.aim_gloo || '';
+        document.getElementById('link_hs_medkit_revive').value = links.hs_medkit_revive || '';
+        document.getElementById('link_aim_climb').value = links.aim_climb || '';
+        document.getElementById('link_neck_medkit_revive').value = links.neck_medkit_revive || '';
+    }
+
     async function loadSettings(notify = false, silentInputs = false) {
         try {
             const res = await apiFetch('/api/admin/settings');
@@ -901,32 +891,21 @@
             updateMaintenanceUI();
 
             if (!silentInputs && data.serverConfig) {
-                document.getElementById('srv_protocol').value = (data.serverConfig.protocol === 'hysteria' ? 'hysteria2' : (data.serverConfig.protocol || 'hysteria2'));
-                document.getElementById('srv_network').value = data.serverConfig.network || 'hysteria';
-                document.getElementById('srv_security').value = data.serverConfig.security || 'tls';
-                document.getElementById('srv_fp').value = data.serverConfig.fp || 'chrome';
-                document.getElementById('srv_host').value = data.serverConfig.host || '';
-                document.getElementById('srv_port').value = data.serverConfig.port || '443';
-                document.getElementById('srv_username').value = data.serverConfig.username || '';
-                document.getElementById('srv_password').value = data.serverConfig.password || data.serverConfig.uuid || '';
-                document.getElementById('srv_sni').value = data.serverConfig.sni || '';
-                document.getElementById('srv_path').value = data.serverConfig.path || '/';
+                document.getElementById('srv_crypto_redirect').checked = data.serverConfig.cryptoRedirect !== false;
+                document.getElementById('srv_crypto_prefix').value = data.serverConfig.cryptoPrefix || '';
                 document.getElementById('srv_update_on_open').checked = data.serverConfig.updateOnOpen !== false;
                 document.getElementById('srv_direct_link').checked = data.serverConfig.directLink !== false;
             }
 
-            if (!silentInputs && data.links) {
-                document.getElementById('link_aim_gloo').value = data.links.aim_gloo || '';
-                document.getElementById('link_hs_medkit_revive').value = data.links.hs_medkit_revive || '';
-                document.getElementById('link_aim_climb').value = data.links.aim_climb || '';
-                document.getElementById('link_neck_medkit_revive').value = data.links.neck_medkit_revive || '';
-            }
-            if (data.customFeatureJson) {
-                customFeatureJsonCache = data.customFeatureJson;
-            }
-            if (data.featureJson) {
-                featureJsonCache = data.featureJson;
-                updateJsonPreviewBox();
+            if (data.links) applyLinksToInputs(data.links);
+
+            masterJsonCache = data.masterJson || null;
+            customFeatureJsonCache = data.customFeatureJson || {};
+            featureJsonCache = data.featureJson || {};
+            updateJsonStatusBadge();
+
+            if (!silentInputs) {
+                onTargetJsonChange();
             }
 
             allKeysCache = data.keys || [];
@@ -940,74 +919,69 @@
         }
     }
 
+    async function saveJsonAndLinks(optionsOnly = false) {
+        const target = document.getElementById('jsonTargetSelect').value || 'all';
+        const rawJson = document.getElementById('jsonEditor').value.trim();
 
-    let customFeatureJsonCache = {};
+        const serverConfig = {
+            cryptoRedirect: document.getElementById('srv_crypto_redirect').checked,
+            cryptoPrefix: document.getElementById('srv_crypto_prefix').value.trim(),
+            updateOnOpen: document.getElementById('srv_update_on_open').checked,
+            directLink: document.getElementById('srv_direct_link').checked
+        };
 
-    async function saveFeatureJsonEdit() {
-        const feat = document.getElementById('previewFeatureSelect').value || 'aim_gloo';
-        const rawText = document.getElementById('jsonPreview').value;
-        try {
-            JSON.parse(rawText);
-        } catch (err) {
-            showToast('خطأ في صيغة JSON: ' + err.message, true);
-            return;
+        const payload = { serverConfig };
+
+        if (!optionsOnly) {
+            if (!rawJson) {
+                showToast('الصق كود JSON في المربع أولاً', true);
+                return;
+            }
+            try {
+                JSON.parse(rawJson);
+            } catch (err) {
+                showToast('خطأ في كود JSON: ' + err.message, true);
+                return;
+            }
+            payload.target = target;
+            payload.json = rawJson;
+            if (target === 'all') payload.overrideAllFeatures = true;
+        } else if (rawJson) {
+            try {
+                JSON.parse(rawJson);
+                payload.target = target;
+                payload.json = rawJson;
+            } catch (_) {}
         }
+
         try {
-            const res = await apiFetch('/api/admin/feature-json', {
+            const res = await apiFetch('/api/admin/links', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ feature: feat, json: rawText })
+                body: JSON.stringify(payload)
             });
             if (res.status === 401) { showAuth(); showToast('انتهت الجلسة', true); return; }
             const data = await res.json();
             if (data.success) {
-                featureJsonCache = data.featureJson || featureJsonCache;
-                customFeatureJsonCache = data.customFeatureJson || customFeatureJsonCache;
-                if (data.links && data.links[feat]) {
-                    const inp = document.getElementById('link_' + feat);
-                    if (inp) inp.value = data.links[feat];
-                }
-                showToast('تم حفظ تعديل JSON للميزة: ' + feat);
+                if (data.links) applyLinksToInputs(data.links);
+                if (data.masterJson !== undefined) masterJsonCache = data.masterJson;
+                if (data.featureJson) featureJsonCache = data.featureJson;
+                if (data.customFeatureJson) customFeatureJsonCache = data.customFeatureJson;
+                updateJsonStatusBadge();
+                showToast(optionsOnly ? 'تم تحديث توجيه happ://crypto والتحديث التلقائي' : 'تم حفظ كود JSON وربطه بجميع الأكواد بنجاح');
             } else {
-                showToast(data.error || 'تعذر حفظ JSON', true);
+                showToast(data.error || 'تعذر الحفظ', true);
             }
         } catch {
             showToast('خطأ في الاتصال بالسيرفر', true);
         }
-    }
-
-    async function resetFeatureJsonDefault() {
-        const feat = document.getElementById('previewFeatureSelect').value || 'aim_gloo';
-        try {
-            const res = await apiFetch('/api/admin/feature-json', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ feature: feat, resetDefault: true })
-            });
-            if (res.status === 401) { showAuth(); showToast('انتهت الجلسة', true); return; }
-            const data = await res.json();
-            if (data.success) {
-                featureJsonCache = data.featureJson || featureJsonCache;
-                customFeatureJsonCache = data.customFeatureJson || customFeatureJsonCache;
-                updateJsonPreviewBox();
-                showToast('تمت استعادة CR7_HAPP_CONFIG للميزة: ' + feat);
-            } else {
-                showToast(data.error || 'تعذر الاستعادة', true);
-            }
-        } catch {
-            showToast('خطأ في الاتصال بالسيرفر', true);
-        }
-    }
-
-    async function refreshConfigData() {
-        const ok = await loadSettings(false, false);
-        if (ok) showToast('تم تحديث بيانات السيرفر والكونفيغ');
     }
 
     async function triggerUpdateOnOpenNow() {
+        document.getElementById('srv_crypto_redirect').checked = true;
         document.getElementById('srv_update_on_open').checked = true;
         document.getElementById('srv_direct_link').checked = true;
-        await saveLink(true);
+        await saveJsonAndLinks(true);
     }
 
     function updateStats(keys) {
@@ -1036,7 +1010,7 @@
                 const box = document.getElementById('keyResult');
                 box.innerHTML = '<span>' + data.key + '</span>';
                 box.classList.add('ready');
-                showToast('تم توليد المفتاح بنجاح');
+                showToast(data.hasJson ? 'تم توليد الكود وربطه بكود JSON تلقائياً' : 'تم توليد الكود (أضف كود JSON في تبويب السيرفر)');
                 loadSettings(false, true);
             }
         } catch { showToast('تعذر توليد المفتاح', true); }
@@ -1051,65 +1025,6 @@
     function copyKey() {
         const txt = document.getElementById('keyResult').innerText.trim();
         if (txt.startsWith('CR7-')) copyText(txt);
-    }
-
-    async function saveLink(isUpdateOnOpenAction = false) {
-        const username = document.getElementById('srv_username').value.trim();
-        const password = document.getElementById('srv_password').value.trim();
-        const directLink = document.getElementById('srv_direct_link').checked;
-        const updateOnOpen = document.getElementById('srv_update_on_open').checked;
-
-        const serverConfig = {
-            protocol: document.getElementById('srv_protocol').value,
-            network: document.getElementById('srv_network').value,
-            security: document.getElementById('srv_security').value,
-            fp: document.getElementById('srv_fp').value,
-            host: document.getElementById('srv_host').value.trim(),
-            port: document.getElementById('srv_port').value.trim() || '443',
-            username: username,
-            password: password,
-            auth: (username && password) ? (username + ':' + password) : password,
-            uuid: password,
-            sni: document.getElementById('srv_sni').value.trim(),
-            path: document.getElementById('srv_path').value.trim() || '/',
-            updateOnOpen: updateOnOpen,
-            directLink: directLink
-        };
-
-        const rawLinks = {
-            aim_gloo: document.getElementById('link_aim_gloo').value.trim(),
-            hs_medkit_revive: document.getElementById('link_hs_medkit_revive').value.trim(),
-            aim_climb: document.getElementById('link_aim_climb').value.trim(),
-            neck_medkit_revive: document.getElementById('link_neck_medkit_revive').value.trim()
-        };
-
-        const links = {};
-        for (const [k, v] of Object.entries(rawLinks)) {
-            links[k] = directLink ? toDirectHappLink(v) : v;
-        }
-
-        try {
-            const res = await apiFetch('/api/admin/links', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ serverConfig, links })
-            });
-            if (res.status === 401) { showAuth(); showToast('انتهت الجلسة', true); return; }
-            const data = await res.json();
-            if (data.success) {
-                if (data.links) {
-                    document.getElementById('link_aim_gloo').value = data.links.aim_gloo || '';
-                    document.getElementById('link_hs_medkit_revive').value = data.links.hs_medkit_revive || '';
-                    document.getElementById('link_aim_climb').value = data.links.aim_climb || '';
-                    document.getElementById('link_neck_medkit_revive').value = data.links.neck_medkit_revive || '';
-                }
-                if (data.featureJson) {
-                    featureJsonCache = data.featureJson;
-                    updateJsonPreviewBox();
-                }
-                showToast(isUpdateOnOpenAction ? 'تم تفعيل Update on Open وتحديث الروابط' : 'تم حفظ السيرفر وتوليد كود JSON الكامل بنجاح');
-            }
-        } catch { showToast('تعذر الحفظ', true); }
     }
 
     async function toggleMaintenance() {
@@ -1187,6 +1102,8 @@
                 <div class="key-meta">
                     <span>المدة: <b>${hrs} ساعة</b></span>
                     <span>•</span>
+                    <span>مرتبط بـ JSON</span>
+                    <span>•</span>
                     <span>${devInfo}</span>
                 </div>
                 <div class="key-actions">
@@ -1257,7 +1174,6 @@
         reader.readAsText(file);
     }
 
-    /* عند فتح الصفحة: نتحقق من الكوكي (HttpOnly) مباشرة */
     (async () => {
         const ok = await checkSession();
         if (ok) {
